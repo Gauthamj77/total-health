@@ -1,7 +1,7 @@
 // Tiny promise wrapper around IndexedDB. All data stays on this device.
 const DB_NAME = 'total-health';
-const DB_VERSION = 1;
-const STORES = ['items', 'days', 'settings'];
+const DB_VERSION = 2;
+const STORES = ['items', 'days', 'settings', 'lists'];
 
 let dbPromise;
 

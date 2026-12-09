@@ -4,6 +4,8 @@ import {
   loadPlan, mealFor, timelineFor, itemKey, minutesOf
 } from './plan.js';
 import { buildIcs } from './ics.js';
+import { $, h, toast } from './ui.js';
+import * as kitchen from './kitchen.js';
 
 const DEFAULT_SETTINGS = { diet: 'nonveg', people: 1, reminderMinutes: 10 };
 const STATUS_MARK = { done: '✓', swapped: '⇄', skipped: '✕' };
@@ -18,19 +20,7 @@ const state = {
   sheetCtx: null
 };
 
-const $ = (sel, root = document) => root.querySelector(sel);
 const view = $('#view');
-
-// Escape text before it goes into an HTML string.
-const h = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
-const toast = (msg) => {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.remove('show'), 2600);
-};
 
 /* ---------- data access ---------- */
 
@@ -173,6 +163,7 @@ const renderDiet = async () => {
   const plan = state.plan;
   const rules = plan.rules;
   const ticked = rules.filter((r) => day.rules?.[r.id]).length;
+  const recipes = await kitchen.loadRecipes();
 
   const rows = plan.slots.map((slot) => {
     const text = mealFor(plan, dk, slot.id, state.settings.diet);
@@ -186,7 +177,7 @@ const renderDiet = async () => {
           <button type="button" class="linklike" data-open="${slot.id}" data-date="${key}">
             ${office ? `<span class="tag office">Canteen</span> <span class="muted small">Home menu: ${h(text)}</span>` : h(text)}
           </button>
-          ${office ? officeOptions(plan.office[slot.id]) : ''}
+          ${office ? officeOptions(plan.office[slot.id]) : kitchen.recipeChips(plan, recipes, text)}
         </td>
         <td class="st ${st ? `st-${h(st.status)}` : ''}">${st ? h(STATUS_LABEL[st.status]) : ''}</td>
       </tr>`;
@@ -287,21 +278,32 @@ const renderSettings = async () => {
       <p class="small muted">Export and backup arrive in phase 3.</p>
     </section>
 
-    <p class="small muted">Total Health, phase 1. Plan data from ${h(state.plan.version)}.</p>`;
+    <p class="small muted">Total Health, phase 2. Plan data from ${h(state.plan.version)}.</p>`;
 };
 
 /* ---------- router ---------- */
 
-const ROUTES = { today: renderToday, diet: renderDiet, settings: renderSettings };
+const ctx = () => ({ plan: state.plan, settings: state.settings, toast });
+
+const ROUTES = {
+  today: renderToday,
+  diet: renderDiet,
+  cook: () => kitchen.renderCook(view, ctx()),
+  shop: () => kitchen.renderShop(view, ctx()),
+  settings: renderSettings
+};
 
 const render = async () => {
   const route = location.hash.slice(1);
-  state.route = route in ROUTES ? route : 'today';
+  const recipeId = route.startsWith('recipe-') ? route.slice(7) : null;
+  state.route = recipeId ? 'recipe' : route in ROUTES ? route : 'today';
+  const tab = recipeId ? 'cook' : state.route;
   for (const a of document.querySelectorAll('.tabs a')) {
-    if (a.dataset.tab === state.route) a.setAttribute('aria-current', 'page');
+    if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  await ROUTES[state.route]();
+  if (recipeId) await kitchen.renderRecipe(view, ctx(), recipeId);
+  else await ROUTES[state.route]();
 };
 
 const go = async () => {
@@ -374,6 +376,7 @@ const confirmDialog = (title, text) => new Promise((resolve) => {
 view.addEventListener('click', async (e) => {
   const t = e.target.closest('button, [role="button"]');
   if (!t) return;
+  if (await kitchen.onClick(t, ctx())) return render();
   if (t.dataset.open) return openSheet(t.dataset.date, t.dataset.open);
   if (t.dataset.pick) { state.dietDate = t.dataset.pick; return render(); }
   if (t.dataset.week) {
@@ -402,6 +405,7 @@ view.addEventListener('click', async (e) => {
 
 view.addEventListener('change', async (e) => {
   const t = e.target;
+  if (await kitchen.onChange(t, ctx())) return render();
   if (t.dataset.office) {
     const day = await getDay(t.dataset.office);
     await saveDay(t.dataset.office, { ...day, office: t.checked });
@@ -422,6 +426,16 @@ view.addEventListener('change', async (e) => {
   }
   if (t.id === 'lead') { await saveSettings({ reminderMinutes: Number(t.value) }); return toast('Saved. Download the calendar file again to update alarms.'); }
 });
+
+view.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (await kitchen.onSubmit(e.target, ctx())) {
+    await render();
+    view.querySelector(`#${e.target.id} input[name="name"]`)?.focus();
+  }
+});
+
+view.addEventListener('input', (e) => kitchen.onInput(e.target));
 
 view.addEventListener('keydown', (e) => {
   const t = e.target.closest('[role="button"][data-open]');

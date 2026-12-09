@@ -1,6 +1,6 @@
 # Total Health
 
-Installable PWA for the Lipid Reset Plan. Phase 1: Today timeline, Diet plan with office-day canteen picks, daily rules, Settings, calendar reminders file, offline support.
+Installable PWA for the Lipid Reset Plan. Today timeline, Diet plan with office-day canteen picks, daily rules, Cooking planner with recipes and fridge tracker, Groceries (weekly fresh, monthly dry), Settings, calendar reminders file, offline support.
 
 All recorded data stays on the phone (IndexedDB). No server, no tracking.
 
