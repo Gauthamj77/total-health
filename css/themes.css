@@ -231,14 +231,19 @@ html[data-look="plain"] body {
 [data-look="plain"] .entry .timeline .item { margin: 0; padding: 13px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; grid-template-columns: 62px minmax(0, 1fr) 26px; }
 [data-look="plain"] .entry .timeline li:first-child .item { border-top: 0; }
 [data-look="plain"] .entry .timeline .item.now { margin: 0 -16px; padding: 13px 16px 13px 13px; border-left: 3px solid var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 75%); }
-[data-look="plain"] .entry .timeline .item[data-status] { border-left: 0; }
 [data-look="plain"] .entry .timeline .item.now[data-status] { border-left: 3px solid var(--accent); }
 [data-look="plain"] .item .t small { font-family: "Red Hat Text", system-ui, sans-serif; }
 [data-look="plain"] .item .name { font-weight: 500; }
-[data-look="plain"] .item[data-status="done"] .name { color: var(--muted); text-decoration: line-through; }
+/* Status like the original: coloured bar on the left and a coloured mark (no strikeout) */
+[data-look="plain"] .entry .timeline .item[data-status] { padding-left: 10px; }
+[data-look="plain"] .entry .timeline .item[data-status="done"] { border-left: 4px solid var(--done); }
+[data-look="plain"] .entry .timeline .item[data-status="swapped"] { border-left: 4px solid var(--swap); }
+[data-look="plain"] .entry .timeline .item[data-status="skipped"] { border-left: 4px solid var(--skip); }
 [data-look="plain"] .item .mark { width: 24px; height: 24px; border-radius: var(--key); border: 1px solid var(--muted); font-size: 13px; }
-[data-look="plain"] .item[data-status] .mark { color: var(--brand-ink); }
-[data-look="plain"] .item[data-status="done"] .mark { background: var(--brand); border-color: var(--brand); }
+[data-look="plain"] .item[data-status] .mark { color: #fff; }
+[data-look="plain"] .item[data-status="done"] .mark { background: var(--done); border-color: var(--done); }
+[data-look="plain"] .item[data-status="swapped"] .mark { background: var(--swap); border-color: var(--swap); }
+[data-look="plain"] .item[data-status="skipped"] .mark { background: var(--skip); border-color: var(--skip); }
 [data-look="plain"] .kind-prep { background: transparent; }
 
 /* Checkboxes: ruled squares, filled with the key colour when ticked */
@@ -266,3 +271,10 @@ html[data-look="plain"] body {
 [data-look="plain"] .entry-head .fig { gap: 0; }
 [data-look="plain"] .entry-head .fig small { margin: 0 12px 0 4px; }
 [data-look="plain"] .entry-head .fig small:last-child { margin-right: 0; }
+
+/* Ticked checklist rows keep their text as is (no strikeout) */
+[data-look="plain"] .checks input:checked + span,
+[data-look="plain"] .checks input:checked + .gname > span,
+[data-look="plain"] .checks input:checked ~ .qty,
+[data-look="plain"] .due li.done b { text-decoration: none; color: inherit; }
+[data-look="plain"] .entry .timeline .item.now { width: calc(100% + 32px); }
