@@ -248,13 +248,22 @@ const renderToday = async () => {
 
 const weekStart = (d) => addDays(d, -((d.getDay() + 6) % 7)); // Monday
 
+// Day strip on the Diet page: about two months either side of today, swipe left and right.
+let stripLeft = null;
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 const renderDiet = async () => {
   const sel = parseKey(state.dietDate);
   const key = state.dietDate;
-  const start = weekStart(sel);
-  const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
-  const dayRecs = await Promise.all(days.map((d) => getDay(dateKey(d))));
-  const day = dayRecs[days.findIndex((d) => dateKey(d) === key)];
+  const today = parseKey(state.today);
+  let from = addDays(weekStart(today), -56);
+  let to = addDays(weekStart(today), 62);
+  if (sel < from) from = weekStart(sel);
+  if (sel > to) to = addDays(weekStart(sel), 6);
+  const days = Array.from({ length: Math.round((to - from) / 86_400_000) + 1 }, (_, i) => addDays(from, i));
+  const saved = new Map(await db.entriesWithPrefix('days', ''));
+  const dayRecs = days.map((d) => saved.get(dateKey(d)) ?? { office: false, rules: {} });
+  const day = await getDay(key);
   const statuses = await getStatuses(key);
   const dk = DAY_KEYS[sel.getDay()];
   const plan = state.plan;
@@ -281,14 +290,12 @@ const renderDiet = async () => {
   }).join('');
 
   view.innerHTML = `
-    <div class="week" role="group" aria-label="Pick a day">
-      <button type="button" class="nav" data-week="-1" aria-label="Previous week">‹</button>
+    <div class="week daystrip" id="daystrip" role="group" aria-label="Pick a day. Swipe left or right for more days.">
       ${days.map((d, i) => `
-        <button type="button" data-pick="${dateKey(d)}" aria-pressed="${dateKey(d) === key}"
-          class="${dateKey(d) === state.today ? 'is-today' : ''} ${dayRecs[i].office ? 'office' : ''}">
-          <small>${h(DAY_NAMES[d.getDay()].slice(0, 3))}</small><b>${d.getDate()}</b>
+        <button type="button" data-pick="${dateKey(d)}" aria-pressed="${dateKey(d) === key}" aria-label="${h(fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' }))}"
+          class="${dateKey(d) === state.today ? 'is-today' : ''} ${dayRecs[i].office ? 'office' : ''} ${d.getDay() === 1 ? 'wk' : ''}">
+          <small>${d.getDate() === 1 || i === 0 ? `<em>${MONTHS_SHORT[d.getMonth()]}</em>` : h(DAY_NAMES[d.getDay()].slice(0, 3))}</small><b>${d.getDate()}</b>
         </button>`).join('')}
-      <button type="button" class="nav" data-week="1" aria-label="Next week">›</button>
     </div>
 
     <h2 style="margin-top:16px">${h(fmtDate(sel, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</h2>
@@ -314,6 +321,18 @@ const renderDiet = async () => {
       <p style="margin:0 0 6px"><b>Targets:</b> ${h(plan.targets)}</p>
       <p style="margin:0">${h(plan.calories)}</p>
     </section>`;
+
+  // Keep the strip where it was, then bring the chosen day into view.
+  const strip = $('#daystrip');
+  const btn = strip.querySelector('[aria-pressed="true"]');
+  const centre = btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2;
+  if (stripLeft == null) strip.scrollLeft = centre;
+  else {
+    strip.scrollLeft = stripLeft;
+    const visible = btn.offsetLeft >= strip.scrollLeft && btn.offsetLeft + btn.offsetWidth <= strip.scrollLeft + strip.clientWidth;
+    if (!visible) strip.scrollTo({ left: centre, behavior: 'smooth' });
+  }
+  stripLeft = null;
 };
 
 /* ---------- Settings ---------- */
@@ -615,7 +634,11 @@ view.addEventListener('click', async (e) => {
     return render();
   }
   if (t.dataset.open) return openSheet(t.dataset.date, t.dataset.open);
-  if (t.dataset.pick) { state.dietDate = t.dataset.pick; return render(); }
+  if (t.dataset.pick) {
+    stripLeft = $('#daystrip')?.scrollLeft ?? null;
+    state.dietDate = t.dataset.pick;
+    return render();
+  }
   if (t.dataset.week) {
     state.dietDate = dateKey(addDays(parseKey(state.dietDate), Number(t.dataset.week) * 7));
     return render();

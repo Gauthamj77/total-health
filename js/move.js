@@ -1,6 +1,6 @@
 // Move: badminton routines with timers, and the strength workout log.
 import * as db from './db.js';
-import { DAY_KEYS, dateKey, parseKey, fmtDate, isWeekend } from './plan.js';
+import { DAY_KEYS, DAY_NAMES, dateKey, parseKey, fmtDate, fmtTime, addDays } from './plan.js';
 import { h, startTimer } from './ui.js';
 import { openGuide } from './howto.js';
 
@@ -22,6 +22,50 @@ const datePicker = (key) => `
     <input type="date" id="move-date" value="${key}" max="${dateKey(new Date())}">
   </label>`;
 
+/* ---------- schedule banner ---------- */
+
+const activityOn = (plan, d, kind) => (plan.activities[DAY_KEYS[d.getDay()]] ?? []).find((a) => a.kind === kind);
+const STRENGTH_LEN = { short: 'Short session, 25 to 30 min', full: 'Full session, 40 to 45 min' };
+
+// Is this kind of session in the plan for the date? Returns { on, when, what } for the banner and tab dots.
+const scheduleFor = (plan, d, kind) => {
+  const act = activityOn(plan, d, kind);
+  if (!act) return { on: false };
+  const what = kind === 'strength'
+    ? STRENGTH_LEN[plan.strength.schedule[DAY_KEYS[d.getDay()]]] ?? act.title
+    : act.title.replace(/^Badminton,\s*/, '').replace(/\bhr\b/, 'hour');
+  return { on: true, time: fmtTime(act.time), what };
+};
+
+const nextScheduled = (plan, d, kind) => {
+  for (let i = 1; i <= 7; i++) {
+    const n = addDays(d, i);
+    if (activityOn(plan, n, kind)) return DAY_NAMES[n.getDay()];
+  }
+  return null;
+};
+
+const dayWord = (key) => (key === dateKey(new Date()) ? 'Today' : DAY_NAMES[parseKey(key).getDay()]);
+
+const schedBanner = (plan, key, kind) => {
+  const d = parseKey(key);
+  const s = scheduleFor(plan, d, kind);
+  const label = kind === 'strength' ? 'strength day' : 'badminton day';
+  if (s.on) {
+    return `
+    <div class="sched on" role="status">
+      <span class="sched-ic" aria-hidden="true">✓</span>
+      <div><b>${dayWord(key)} is a ${label}</b><small>${h(s.time)} · ${h(s.what)}</small></div>
+    </div>`;
+  }
+  const next = nextScheduled(plan, d, kind);
+  return `
+    <div class="sched off" role="status">
+      <span class="sched-ic" aria-hidden="true">–</span>
+      <div><b>${dayWord(key)}: not scheduled</b><small>No ${kind === 'strength' ? 'strength session' : 'badminton'} in your plan${next ? `. Next: ${next}` : ''}. You can still log one.</small></div>
+    </div>`;
+};
+
 /* ---------- Badminton ---------- */
 
 const stepList = (steps, rec, part, key) => `
@@ -41,7 +85,6 @@ const renderBadminton = async (plan, key) => {
   const b = plan.badminton;
   const rec = await getList(`bad:${key}`, { pre: {}, post: {} });
   const d = parseKey(key);
-  const isPlayDay = !isWeekend(d);
   const history = (await db.entriesWithPrefix('lists', 'bad:'))
     .filter(([, v]) => v.played)
     .map(([k, v]) => [k.slice(4), v])
@@ -52,7 +95,7 @@ const renderBadminton = async (plan, key) => {
 
   return `
     ${datePicker(key)}
-    ${!isPlayDay ? '<p class="muted small">Weekends are rest days in your plan, but you can still log a session.</p>' : ''}
+    ${schedBanner(plan, key, 'badminton')}
 
     <section class="card">
       <h3>Before play <span class="tag">${preDone}/${b.pre.length}</span></h3>
@@ -133,7 +176,7 @@ const renderWorkout = async (plan, settings, key) => {
 
   return `
     ${datePicker(key)}
-    <p class="muted small">${scheduled ? `Scheduled today: ${scheduled === 'short' ? 'short session, 25 to 30 min' : 'full session, 40 to 45 min'}.` : 'Not a scheduled strength day. You can still log one.'}</p>
+    ${schedBanner(plan, key, 'strength')}
 
     <div class="grid2">
       <div class="seg" role="radiogroup" aria-label="Session length">
@@ -197,11 +240,14 @@ export const renderMove = async (view, { plan, settings }) => {
   const key = moveState.date ?? dateKey(new Date());
   const tab = moveState.tab;
   const body = tab === 'badminton' ? await renderBadminton(plan, key) : await renderWorkout(plan, settings, key);
+  const d = parseKey(key);
+  const dot = (kind) => (scheduleFor(plan, d, kind).on
+    ? `<i class="schdot" title="Scheduled ${key === dateKey(new Date()) ? 'today' : 'this day'}"></i><span class="sr-only"> (scheduled)</span>` : '');
   view.innerHTML = `
     <h2>Move</h2>
     <div class="seg" role="radiogroup" aria-label="Section">
-      <label><input type="radio" name="movetab" value="badminton" ${tab === 'badminton' ? 'checked' : ''}><span>Badminton</span></label>
-      <label><input type="radio" name="movetab" value="workout" ${tab === 'workout' ? 'checked' : ''}><span>Strength</span></label>
+      <label><input type="radio" name="movetab" value="badminton" ${tab === 'badminton' ? 'checked' : ''}><span>Badminton${dot('badminton')}</span></label>
+      <label><input type="radio" name="movetab" value="workout" ${tab === 'workout' ? 'checked' : ''}><span>Strength${dot('strength')}</span></label>
     </div>
     ${body}`;
 };

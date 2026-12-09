@@ -539,3 +539,39 @@ label.ghostbtn { min-height: 44px; padding: 0 18px; border-radius: 12px; border:
 .hist.rep td.small { white-space: nowrap; font-size: 13px; }
 .hist.rep td:first-child { font-size: 14px; }
 .back { display: flex; width: fit-content; }
+
+/* v12: scrollable Diet day strip */
+.daystrip {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  position: relative;
+  grid-auto-columns: calc((100% - 24px) / 7);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+.daystrip::-webkit-scrollbar { display: none; }
+.daystrip button { scroll-snap-align: start; }
+.daystrip em { font-style: normal; font-weight: 700; color: var(--brand); }
+.daystrip button[aria-pressed="true"] em { color: inherit; }
+
+/* v12: Move schedule banner */
+.sched { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; margin: 10px 0 14px; }
+.sched b { display: block; font-size: 16px; }
+.sched small { display: block; font-size: 13px; margin-top: 2px; }
+.sched-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 800; }
+.sched.on { background: color-mix(in srgb, var(--done) 14%, var(--card)); border: 1.5px solid var(--done); color: var(--ink); }
+.sched.on .sched-ic { background: var(--done); color: #fff; }
+.sched.on small { color: color-mix(in srgb, var(--ink) 80%, var(--done)); }
+.sched.off { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--muted) 70%, transparent); color: var(--muted); }
+.sched.off b { color: var(--ink); opacity: .8; }
+.sched.off .sched-ic { border: 1.5px solid currentColor; }
+.seg span:has(.schdot) { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.schdot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--done); box-shadow: 0 0 0 2px var(--card); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.seg input:checked + span .schdot { background: color-mix(in srgb, var(--done) 55%, #fff); box-shadow: none; }
