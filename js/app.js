@@ -118,6 +118,84 @@ const heroHtml = (items, statuses) => {
     </section>`;
 };
 
+const isPlain = () => document.documentElement.dataset.look === 'plain';
+
+// Countdown split into a big figure and a small unit, e.g. "59" + "min".
+const figHtml = (txt) => {
+  const parts = String(txt).match(/\d+|[^\d\s]+/g) ?? [txt];
+  return parts.map((p) => (/^\d+$/.test(p) ? h(p) : `<small>${h(p)}</small>`)).join('');
+};
+
+// Plain look: the head of the Next up notebook card.
+const plainHeroHead = (items, statuses) => {
+  const mins = nowMinutes();
+  const next = nextUp(items, statuses, mins);
+  if (!next) {
+    const tomorrow = addDays(new Date(), 1);
+    const first = timelineFor(state.plan, tomorrow, { diet: state.settings.diet, office: false })[0];
+    return `
+      <p class="kind">All done for today</p>
+      <p class="fig">✓</p>
+      <p class="lbl">Tomorrow starts at ${h(fmtTime(first.time))}: ${h(first.title)}</p>`;
+  }
+  const diff = minutesOf(next.time) - mins;
+  return `
+    <p class="kind">Next up at ${h(fmtTime(next.time))}${diff < 0 ? `, ${-diff} min ago` : ''}</p>
+    <p class="fig">${diff < 0 ? 'Now' : figHtml(fmtCountdown(diff))}</p>
+    <p class="lbl"><b>${h(next.title)}</b>: ${h(next.office ? 'canteen today' : next.detail)}</p>`;
+};
+
+const renderTodayPlain = async ({ date, key, day, statuses, items, meals, doneMeals, note, habits, habDone, habCount, backupNudge }) => {
+  const mins = nowMinutes();
+  const next = nextUp(items, statuses, mins);
+  const officeSeg = isWeekend(date) ? '' : `
+    <div class="seg" role="radiogroup" aria-label="Day type">
+      <label><input type="radio" name="dayType" value="home" data-daytype="${key}" ${day.office ? '' : 'checked'}><span>Home day</span></label>
+      <label><input type="radio" name="dayType" value="office" data-daytype="${key}" ${day.office ? 'checked' : ''}><span>Office day</span></label>
+    </div>`;
+  const keys = next ? `
+    <div class="keys">
+      <button type="button" class="primary" data-quick="done" data-key="${h(itemKey(next))}" data-date="${key}">Done</button>
+      <button type="button" class="ghost" data-quick="swapped" data-key="${h(itemKey(next))}" data-date="${key}">Swapped</button>
+      <button type="button" class="ghost" data-quick="skipped" data-key="${h(itemKey(next))}" data-date="${key}">Skipped</button>
+    </div>` : '';
+  view.innerHTML = `
+    <h2>${h(fmtDate(date))}</h2>
+    <p class="lead">${h(note)} ${h(state.plan.afterMealWalk)}</p>
+
+    <section class="entry" aria-live="polite">
+      <div class="entry-head" id="hero">${plainHeroHead(items, statuses)}</div>
+      <div class="entry-body">
+        ${officeSeg}
+        ${keys}
+        <div class="progress">
+          <span class="small">Meals on plan</span>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${meals.length}" aria-valuenow="${doneMeals}"><i style="width:${meals.length ? (doneMeals / meals.length) * 100 : 0}%"></i></div>
+          <b>${doneMeals}/${meals.length}</b>
+        </div>
+      </div>
+    </section>
+
+    ${habits.length ? `
+    <details class="entry habits-today" ${habCount < habits.length ? 'open' : ''}>
+      <summary class="entry-head"><span class="kind">Habits</span><span class="count">${habCount}/${habits.length}</span></summary>
+      <div class="entry-body">${health.habitChecklist(habits, habDone, key, true)}</div>
+    </details>` : ''}
+
+    ${backupNudge}
+
+    <section class="entry">
+      <div class="entry-head"><p class="kind">Today's plan</p></div>
+      <ol class="timeline">
+        ${items.map((it) => {
+          const cls = [it === next ? 'now' : '', minutesOf(it.time) < mins - 15 ? 'past' : ''].join(' ');
+          return itemButton(it, statuses[itemKey(it)], key, cls);
+        }).join('')}
+      </ol>
+    </section>
+    <p class="muted small">Tap any item to mark it done, swapped or skipped, or add a note.</p>`;
+};
+
 const renderToday = async () => {
   const date = new Date();
   const key = dateKey(date);
@@ -142,6 +220,8 @@ const renderToday = async () => {
     <section class="card nudge"><b>Sunday backup</b>
       <p class="small" style="margin:4px 0 10px">Save a copy of your data in case this phone is lost or reset.</p>
       <button type="button" class="primary" id="backup">Back up now</button></section>` : '';
+
+  if (isPlain()) return renderTodayPlain({ date, key, day, statuses, items, meals, doneMeals, note, habits, habDone, habCount, backupNudge });
 
   view.innerHTML = `
     <h2>${h(fmtDate(date))}</h2>
@@ -487,6 +567,11 @@ view.addEventListener('click', async (e) => {
   if (t.dataset.export) return exportSection(t.dataset.export);
   if (t.id === 'export-all-csv') return exportAllCsv();
   if (t.id === 'backup') return exportBackup();
+  if (t.dataset.quick) {
+    await db.put('items', `${t.dataset.date}|${t.dataset.key}`, { status: t.dataset.quick, note: '', at: new Date().toISOString() });
+    toast(`Marked ${STATUS_LABEL[t.dataset.quick].toLowerCase()}. Tap the item below to add a note.`);
+    return render();
+  }
   if (t.dataset.open) return openSheet(t.dataset.date, t.dataset.open);
   if (t.dataset.pick) { state.dietDate = t.dataset.pick; return render(); }
   if (t.dataset.week) {
@@ -523,10 +608,18 @@ view.addEventListener('change', async (e) => {
   if (t.name === 'theme') {
     const id = applyTheme(t.value);
     await saveSettings({ theme: id });
-    return toast('Theme changed');
+    toast('Theme changed');
+    return render();
   }
   if (t.id === 'restore' && t.files?.[0]) return restore(t.files[0]);
   if (t.id === 'plan-start') { await saveSettings({ planStart: t.value }); return toast('Saved'); }
+  if (t.dataset.daytype) {
+    const office = t.value === 'office';
+    const day = await getDay(t.dataset.daytype);
+    await saveDay(t.dataset.daytype, { ...day, office });
+    toast(office ? 'Office day: canteen picks shown' : 'Home menu shown');
+    return render();
+  }
   if (t.dataset.office) {
     const day = await getDay(t.dataset.office);
     await saveDay(t.dataset.office, { ...day, office: t.checked });
@@ -591,7 +684,7 @@ const refreshHero = async () => {
   const key = dateKey(date);
   const day = await getDay(key);
   const items = timelineFor(state.plan, date, { diet: state.settings.diet, office: day.office });
-  hero.innerHTML = heroHtml(items, await getStatuses(key));
+  hero.innerHTML = (isPlain() ? plainHeroHead : heroHtml)(items, await getStatuses(key));
 };
 
 /* ---------- service worker ---------- */

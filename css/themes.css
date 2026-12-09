@@ -174,3 +174,95 @@ html[data-look="plain"] body {
 .themes .sw u { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); }
 .themes input:checked + .tp { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
 .themes input:focus-visible + .tp { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+
+/* ---------- Plain tools layout (v2): notebook entries everywhere ---------- */
+
+[data-look="plain"] main { padding: 20px 16px 28px; }
+[data-look="plain"] h2 { font-size: clamp(2.1rem, 9.5vw, 2.75rem); line-height: 1; margin: 10px 0 10px; text-wrap: balance; }
+[data-look="plain"] .lead { margin: 0 0 22px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+[data-look="plain"] :is(b, strong) { font-weight: 600; }
+[data-look="plain"] h3 { font-weight: 600; }
+
+/* Every card is a notebook entry: paper, ink hairline, soft lift */
+[data-look="plain"] :is(.card, .entry),
+[data-look="plain"] .card:has(> h3:first-child) {
+  background: var(--card); border: 0; border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--ink), var(--lift);
+  margin: 0 0 20px; overflow: hidden;
+}
+[data-look="plain"] .entry { display: block; }
+
+/* Head band: the card's title strip (first h3, a summary, or .entry-head) */
+[data-look="plain"] .entry-head,
+[data-look="plain"] .card > h3:first-child,
+[data-look="plain"] details.card > summary {
+  background: linear-gradient(135deg in oklab, var(--head-1) 10%, var(--head-2) 100%);
+  color: var(--head-ink);
+}
+[data-look="plain"] .entry-head { display: block; padding: 14px 16px 12px; margin: 0; }
+[data-look="plain"] .entry-head p { margin: 0; }
+[data-look="plain"] .entry-head .kind,
+[data-look="plain"] details.card > summary b { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+[data-look="plain"] .entry-head .kind::before,
+[data-look="plain"] details.card > summary b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+[data-look="plain"] .entry-head .fig { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; font: 600 58px/1.08 var(--disp); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+[data-look="plain"] .entry-head .fig small { font-size: 24px; letter-spacing: -0.01em; margin-right: 6px; }
+[data-look="plain"] .entry-head .lbl { margin-top: 2px; font-size: 14px; opacity: 0.88; }
+[data-look="plain"] .entry-head .lbl b { font-weight: 600; }
+[data-look="plain"] .entry-body { display: grid; gap: 14px; padding: 14px 16px 16px; }
+[data-look="plain"] .entry .keys { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 8px; }
+[data-look="plain"] .entry .keys button { min-width: 0; padding: 0 6px; }
+[data-look="plain"] .entry .progress .small { color: var(--muted); }
+
+/* Card headings that are plain h3: same band as .entry-head */
+[data-look="plain"] .card > h3:first-child { margin: -16px -16px 14px; padding: 13px 16px 11px; border-radius: 0; font-size: 14px; font-weight: 500; }
+
+/* Collapsible cards (Habits): the summary is the band */
+[data-look="plain"] details.card { padding: 0; }
+[data-look="plain"] details.card > summary { display: flex; align-items: center; gap: 8px; padding: 12px 16px; min-height: 48px; list-style: none; }
+[data-look="plain"] details.card > summary .count,
+[data-look="plain"] details.card > summary .tag { margin-left: auto; background: none; color: inherit; padding: 0; font: 500 14px var(--mono); }
+[data-look="plain"] details.card > summary::after { margin-left: 8px; color: inherit; }
+[data-look="plain"] details.card > :not(summary) { padding: 4px 16px 8px; }
+[data-look="plain"] details.card .entry-body { padding: 4px 16px 8px; display: block; }
+
+/* Timeline as ruled rows inside its entry */
+[data-look="plain"] .entry .timeline { padding: 0 16px; margin: 0; }
+[data-look="plain"] .entry .timeline .item { margin: 0; padding: 13px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; grid-template-columns: 62px minmax(0, 1fr) 26px; }
+[data-look="plain"] .entry .timeline li:first-child .item { border-top: 0; }
+[data-look="plain"] .entry .timeline .item.now { margin: 0 -16px; padding: 13px 16px 13px 13px; border-left: 3px solid var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 75%); }
+[data-look="plain"] .entry .timeline .item[data-status] { border-left: 0; }
+[data-look="plain"] .entry .timeline .item.now[data-status] { border-left: 3px solid var(--accent); }
+[data-look="plain"] .item .t small { font-family: "Red Hat Text", system-ui, sans-serif; }
+[data-look="plain"] .item .name { font-weight: 500; }
+[data-look="plain"] .item[data-status="done"] .name { color: var(--muted); text-decoration: line-through; }
+[data-look="plain"] .item .mark { width: 24px; height: 24px; border-radius: var(--key); border: 1px solid var(--muted); font-size: 13px; }
+[data-look="plain"] .item[data-status] .mark { color: var(--brand-ink); }
+[data-look="plain"] .item[data-status="done"] .mark { background: var(--brand); border-color: var(--brand); }
+[data-look="plain"] .kind-prep { background: transparent; }
+
+/* Checkboxes: ruled squares, filled with the key colour when ticked */
+[data-look="plain"] input[type="checkbox"]:not(.toggle input) {
+  appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; margin: 0;
+  border: 1px solid var(--muted); border-radius: var(--key); background: color-mix(in srgb, var(--card) 60%, #fff); cursor: pointer;
+}
+[data-look="plain"] input[type="checkbox"]:not(.toggle input):checked {
+  border-color: var(--brand);
+  background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+[data-look="plain"] input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-look="plain"] .checks label { min-height: 48px; }
+
+/* Office day switch card and other toggle rows */
+[data-look="plain"] .toggle.card { box-shadow: 0 0 0 1px var(--ink), var(--lift); }
+
+/* Fix: the small "to go" under the classic hero count must not inherit tight tracking */
+.hero .count small { letter-spacing: normal; }
+[data-look="plain"] details.entry > summary { display: flex; align-items: center; gap: 8px; padding: 12px 16px; min-height: 48px; list-style: none; cursor: pointer; }
+[data-look="plain"] details.entry > summary::-webkit-details-marker { display: none; }
+[data-look="plain"] details.entry > summary .count { margin-left: auto; font: 500 14px var(--mono); }
+[data-look="plain"] details.entry > summary::after { margin-left: 8px; color: inherit; }
+[data-look="plain"] details.entry .entry-body { display: block; padding: 4px 16px 8px; }
+[data-look="plain"] .entry-head .fig { gap: 0; }
+[data-look="plain"] .entry-head .fig small { margin: 0 12px 0 4px; }
+[data-look="plain"] .entry-head .fig small:last-child { margin-right: 0; }
