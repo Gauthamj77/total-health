@@ -2,11 +2,16 @@
 import * as db from './db.js';
 import { DAY_KEYS, dateKey, parseKey, fmtDate, isWeekend } from './plan.js';
 import { h, startTimer } from './ui.js';
+import { openGuide } from './howto.js';
 
 export const moveState = { tab: 'badminton', date: null };
 
 const getList = async (key, fallback) => (await db.get('lists', key)) ?? fallback;
 const putList = (key, value) => db.put('lists', key, value);
+
+const FEEL = ['Very easy', 'Easy', 'Moderate', 'Hard', 'Very hard'];
+const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>';
+const howBtn = (id, label) => (id ? `<button type="button" class="howbtn" data-guide="${h(id)}" data-label="${h(label)}" aria-label="How to do ${h(label)}">${PLAY}How</button>` : '');
 
 const fmtSecs = (s) => (s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s} s`);
 const shortDate = (key) => fmtDate(parseKey(key), { weekday: 'short', day: 'numeric', month: 'short' });
@@ -27,6 +32,7 @@ const stepList = (steps, rec, part, key) => `
           <input type="checkbox" data-bstep="${part}" data-i="${i}" data-date="${key}" ${rec[part]?.[i] ? 'checked' : ''}>
           <span>${h(s.text)}</span>
         </label>
+        ${howBtn(s.guide, s.text.replace(/, each side$/, ''))}
         ${s.secs ? `<button type="button" class="chip" data-btimer="${part}" data-i="${i}" data-date="${key}">▶ ${h(fmtSecs(s.secs))}${s.sides ? ' × 2' : ''}</button>` : ''}
       </li>`).join('')}
   </ul>`;
@@ -60,14 +66,14 @@ const renderBadminton = async (plan, key) => {
         <span><b>Played today</b></span>
         <input type="checkbox" data-bfield="played" data-date="${key}" ${rec.played ? 'checked' : ''}>
       </label>
-      <div class="grid2">
-        <label class="field"><span>Minutes played</span>
-          <input type="number" inputmode="numeric" min="0" max="300" data-bfield="minutes" data-date="${key}" value="${h(rec.minutes ?? 60)}"></label>
-        <div class="field"><span>How did you feel?</span>
-          <div class="feel" role="radiogroup" aria-label="Feel, 1 to 5">
-            ${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="feel" value="${n}" data-bfield="feel" data-date="${key}" ${Number(rec.feel) === n ? 'checked' : ''}><span>${n}</span></label>`).join('')}
-          </div>
+      <label class="field"><span>Minutes played</span>
+        <input type="number" inputmode="numeric" min="0" max="300" data-bfield="minutes" data-date="${key}" value="${h(rec.minutes ?? 60)}"></label>
+      <div class="field"><span>How hard did the session feel?</span>
+        <div class="feel" role="radiogroup" aria-label="Effort, 1 very easy to 5 very hard">
+          ${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="feel" value="${n}" data-bfield="feel" data-date="${key}" ${Number(rec.feel) === n ? 'checked' : ''} aria-label="${n}, ${FEEL[n - 1]}"><span>${n}</span></label>`).join('')}
         </div>
+        <div class="feel-hint" aria-hidden="true"><span>1 very easy</span><span>3 moderate</span><span>5 very hard</span></div>
+        <p class="feel-now">${rec.feel ? `You chose <b>${h(rec.feel)}, ${h(FEEL[rec.feel - 1].toLowerCase())}</b>.` : '1 is a gentle hit, 3 is a good workout, 5 is all out.'}</p>
       </div>
       <label class="field"><span>Any pain or niggle?</span>
         <textarea rows="2" maxlength="300" data-bfield="pain" data-date="${key}" placeholder="For example: slight left calf tightness">${h(rec.pain ?? '')}</textarea></label>
@@ -85,7 +91,7 @@ const renderBadminton = async (plan, key) => {
       <h3>Recent sessions</h3>
       ${history.length ? `<table class="hist"><thead><tr><th>Date</th><th>Min</th><th>Feel</th><th>Warm-up</th><th>Cool-down</th></tr></thead><tbody>
         ${history.map(([k, v]) => `<tr>
-          <td>${h(shortDate(k))}</td><td>${h(v.minutes ?? '')}</td><td>${h(v.feel ?? '')}</td>
+          <td>${h(shortDate(k))}</td><td>${h(v.minutes ?? '')}</td><td>${v.feel ? `${h(v.feel)} <small class="muted">${h(FEEL[v.feel - 1].toLowerCase())}</small>` : ''}</td>
           <td>${b.pre.filter((_, i) => v.pre?.[i]).length}/${b.pre.length}</td>
           <td>${b.post.filter((_, i) => v.post?.[i]).length}/${b.post.length}</td></tr>
           ${v.pain ? `<tr class="sub"><td colspan="5">${h(v.pain)}</td></tr>` : ''}`).join('')}
@@ -159,7 +165,7 @@ const renderWorkout = async (plan, settings, key) => {
       const unit = e.timed ? 'sec' : 'reps';
       return `
       <section class="card ex">
-        <h3><span class="exn">${e.n}</span> ${h(gym ? e.gym : e.home)}</h3>
+        <h3><span class="exn">${e.n}</span> <span class="exname">${h(gym ? e.gym : e.home)}</span> ${howBtn(gym ? e.guideGym : e.guideHome, gym ? e.gym : e.home)}</h3>
         <p class="muted small" style="margin:0 0 8px">${h(e.move)}${prevText ? `. Last time (${h(shortDate(last.key))}): ${h(prevText)} ${unit}` : ''}</p>
         <div class="sets">
           ${[0, 1, 2].map((i) => {
@@ -251,6 +257,7 @@ export const onChange = async (t, ctx) => {
 };
 
 export const onClick = async (t, ctx) => {
+  if (t.dataset.guide) { openGuide(t.dataset.guide, t.dataset.label); return false; }
   if (t.dataset.btimer) {
     const steps = ctx.plan.badminton[t.dataset.btimer];
     const i = Number(t.dataset.i);

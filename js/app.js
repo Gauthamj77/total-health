@@ -21,7 +21,8 @@ const state = {
   route: 'today',
   dietDate: dateKey(new Date()),
   today: dateKey(new Date()),
-  sheetCtx: null
+  sheetCtx: null,
+  tab: 'today'
 };
 
 const view = $('#view');
@@ -476,23 +477,66 @@ const ROUTES = {
   settings: renderSettings
 };
 
+// Where a page was opened from (kept on its history entry), so the on-screen
+// back button and the tab highlight follow the way you came in.
+const fromRoute = () => {
+  const from = history.state?.from;
+  return from && from in ROUTES ? from : null;
+};
+
 const render = async () => {
   const route = location.hash.slice(1);
   const recipeId = route.startsWith('recipe-') ? route.slice(7) : null;
   state.route = recipeId ? 'recipe' : route in ROUTES ? route : 'today';
-  const tab = recipeId ? 'cook' : state.route;
+  const tab = recipeId ? (fromRoute() ?? 'cook') : state.route;
+  state.tab = tab;
   for (const a of document.querySelectorAll('.tabs a')) {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  if (recipeId) await kitchen.renderRecipe(view, ctx(), recipeId);
+  if (recipeId) await kitchen.renderRecipe(view, ctx(), recipeId, fromRoute());
   else await ROUTES[state.route]();
 };
 
+/* ---------- history: each page remembers its own scroll position ---------- */
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const scrollMemo = new Map();
+let entryId = null;
+let navigating = false;
+
+// Give the current history entry an id (and where it was opened from) if it has none.
+const claimEntry = (from) => {
+  const st = history.state;
+  if (st?.id) return { id: st.id, fresh: false };
+  const id = crypto.randomUUID();
+  history.replaceState({ id, from: from ?? null }, '');
+  return { id, fresh: true };
+};
+
+let scrollQueued = false;
+addEventListener('scroll', () => {
+  if (navigating || scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    scrollQueued = false;
+    if (!navigating && entryId) scrollMemo.set(entryId, scrollY);
+  });
+}, { passive: true });
+
 const go = async () => {
-  await render();
-  view.focus({ preventScroll: true });
-  scrollTo(0, 0);
+  navigating = true;
+  const { id, fresh } = claimEntry(state.tab);
+  entryId = id;
+  const y = fresh ? 0 : scrollMemo.get(id) ?? 0;
+  try {
+    await render();
+    view.focus({ preventScroll: true });
+    scrollTo(0, y);
+  } finally {
+    // Let the browser settle the new layout before recording scrolls again.
+    requestAnimationFrame(() => { navigating = false; });
+  }
 };
 
 /* ---------- sheet (mark an item) ---------- */
@@ -560,6 +604,7 @@ const confirmDialog = (title, text, okLabel = 'Yes, erase') => new Promise((reso
 view.addEventListener('click', async (e) => {
   const t = e.target.closest('button, [role="button"]');
   if (!t) return;
+  if (t.dataset.back) return history.back();
   for (const m of MODULES) if (await m.onClick(t, ctx())) return render();
   if (t.dataset.export) return exportSection(t.dataset.export);
   if (t.id === 'export-all-csv') return exportAllCsv();
@@ -648,7 +693,10 @@ view.addEventListener('submit', async (e) => {
   }
 });
 
-view.addEventListener('input', (e) => kitchen.onInput(e.target));
+view.addEventListener('input', (e) => {
+  kitchen.onInput(e.target);
+  health.onInput(e.target, ctx());
+});
 
 view.addEventListener('keydown', (e) => {
   const t = e.target.closest('[role="button"][data-open]');
@@ -725,7 +773,8 @@ try {
   let saved = null;
   try { saved = localStorage.getItem('th-theme'); } catch { /* private mode */ }
   applyTheme(saved ?? state.settings.theme ?? DEFAULT_THEME);
-  if (!location.hash) history.replaceState(null, '', '#today');
+  if (!location.hash) history.replaceState(history.state, '', '#today');
+  entryId = claimEntry(null).id;
   await render();
   db.requestPersist();
   setInterval(tick, 30_000);

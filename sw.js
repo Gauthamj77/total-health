@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell so Total Health works fully offline.
 // Bump VERSION whenever any file below changes, so phones pick up the update.
-const VERSION = 'th-v10';
+const VERSION = 'th-v11';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,6 @@ const SHELL = [
   './js/theme.js',
   './vendor/fonts/redhat-display-600.woff2',
   './vendor/fonts/redhat-text.woff2',
-  './vendor/fonts/redhat-mono-500.woff2',
   './js/app.js',
   './js/db.js',
   './js/plan.js',
@@ -21,6 +20,7 @@ const SHELL = [
   './js/health.js',
   './js/reports.js',
   './js/exporter.js',
+  './js/howto.js',
   './data/plan.json',
   './data/recipes.json',
   './icons/icon.svg',

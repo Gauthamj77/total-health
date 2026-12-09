@@ -405,12 +405,6 @@ input[type="date"], input[type="text"] { font-size: 16px; padding: 10px 12px; bo
 .chart .line { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
 .chart .pt { fill: var(--brand); }
 .chart .lbl { font-size: 10px; fill: var(--muted); }
-.review { display: grid; gap: 6px; margin: 12px 0; }
-.rv { display: grid; grid-template-columns: minmax(0, 1.4fr) 76px 70px minmax(0, 1.4fr) 36px; gap: 6px; align-items: center; }
-.rv.head span { font-size: 12px; color: var(--muted); }
-.rv input { min-height: 40px; padding: 6px 8px; font-size: 16px; }
-.rv .rn { font-size: 14px; font-weight: 600; }
-.rv .rr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .results { list-style: none; margin: 0; padding: 0; }
 .results li { display: grid; grid-template-columns: minmax(0, 1fr) 80px auto; grid-template-areas: "n s v" "n s f"; gap: 2px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .results li:first-child { border-top: 0; }
@@ -459,13 +453,89 @@ label.ghostbtn { min-height: 44px; padding: 0 18px; border-radius: 12px; border:
   .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 }
 
-/* Review rows on phones: name on top, then value, unit and range. */
-@media (max-width: 560px) {
-  .rv { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 36px; row-gap: 4px; }
-  .rv input { padding: 6px; }
-  .rv:not(.head) { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-  .rv .rn { grid-column: 1 / 5; grid-row: 1; }
-  .rv > button.icon { grid-column: 5; grid-row: 1; }
-  .rv .rr, .rv.head span:nth-child(4) { grid-column: span 2; }
-  .rv.head span:nth-child(1), .rv.head span:nth-child(5) { display: none; }
-}
+
+
+/* ---------- v11 polish ---------- */
+
+/* Bottom tabs: the bar runs to the screen edge (behind the gesture pill),
+   and the icons sit in one row just above the pill. */
+:root { --tabs-h: 56px; }
+.tabs { padding: 0 0 env(safe-area-inset-bottom); align-items: end; }
+.tabs a { align-content: end; gap: 1px; padding: 0 0 6px; height: var(--tabs-h); }
+
+/* Sub-tabs and other two/three-way switches: a clear track with a filled choice */
+.seg { margin: 12px 0 16px; border: 1px solid var(--line); }
+.seg span { color: var(--muted); }
+.seg input:checked + span { background: var(--brand); color: var(--brand-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }
+.entry-body .seg, .grid2 .seg, .card .seg { margin: 0; }
+.card .seg + * { margin-top: 12px; }
+
+/* Breathing room so borders never touch */
+.row.end { margin-top: 16px; }
+.addrow + .row, .review + .row { margin-top: 14px; }
+.field.inline + .card, .field.inline + p + .card { margin-top: 14px; }
+
+/* Today's plan items: a light card each, so they read as separate pieces */
+.item { box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+
+/* Feel scale */
+.feel-hint { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.feel-now { font-size: 13px; margin: 4px 0 0; color: var(--ink); min-height: 1.4em; }
+
+/* Recipe header */
+.rtitle { margin-bottom: 2px; }
+.rserve { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
+.recipe .ing h4 { margin: 0 0 4px; font-size: 14px; }
+.recipe .ing h4 + ul { margin-top: 0; }
+.recipe .ing ul { margin: 0 0 8px; padding-left: 18px; }
+.recipe .ing ul:last-child { margin-bottom: 0; }
+.recipe .ing li { margin: 2px 0; }
+.recipe h4.part { margin: 14px 0 6px; font-size: 15px; }
+
+/* Exercise guides (js/howto.js) */
+.howto-svg { width: 100%; height: auto; display: block; max-height: 42vh; }
+.h-gnd { stroke: color-mix(in srgb, var(--muted) 55%, transparent); stroke-width: 1.2; }
+.h-near, .h-far { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.h-far { opacity: 0.38; }
+.h-head { fill: var(--card); stroke: var(--ink); stroke-width: 2.6; }
+.h-pline { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.h-pfill { fill: color-mix(in srgb, var(--muted) 45%, transparent); }
+.h-acc { fill: none; stroke: var(--accent, var(--brand)); stroke-width: 1.6; stroke-linecap: round; }
+.h-racket { fill: none; stroke: var(--accent, var(--brand)); stroke-width: 1.4; }
+.howto { width: min(520px, calc(100vw - 24px)); }
+.howto-fig { background: var(--soft); border-radius: 12px; padding: 6px 6px 2px; margin-bottom: 12px; }
+.howto-title { font-size: 20px; margin: 0 0 4px; }
+.howto-cues { padding-left: 20px; margin: 8px 0 0; }
+.howto-cues li { margin: 0 0 6px; }
+.howbtn { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--brand); font-size: 13px; font-weight: 650; cursor: pointer; }
+.howbtn svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* Lab report review: one block per test, name and flag on top, numbers below */
+.review { display: grid; gap: 0; margin: 14px 0 6px; }
+.rv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 36px; grid-template-areas: "n n n f x" "v u l h ."; gap: 6px; align-items: end; padding: 10px 0 12px; border-top: 1px solid var(--line); }
+.rv:first-child { border-top: 0; padding-top: 0; }
+.rv input { min-height: 40px; padding: 6px 8px; font-size: 16px; width: 100%; }
+.rv input.rn { grid-area: n; font-weight: 600; }
+.rv > .icon { grid-area: x; align-self: center; }
+.rv .rflag { grid-area: f; align-self: center; justify-self: end; }
+.rv .rf { display: grid; gap: 2px; }
+.rv .rf span { font-size: 11px; color: var(--muted); }
+.rv .rf:nth-of-type(1) { grid-area: v; }
+.rv .rf:nth-of-type(2) { grid-area: u; }
+.rv .rf:nth-of-type(3) { grid-area: l; }
+.rv .rf:nth-of-type(4) { grid-area: h; }
+.addtest { width: 100%; justify-content: center; }
+.hist.rep tr.off td { background: color-mix(in srgb, var(--skip) 7%, transparent); }
+.hist.rep tr.off td:first-child { box-shadow: inset 3px 0 0 var(--skip); padding-left: 8px; }
+.hist.rep tr.grp th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding-top: 14px; border-top: 0; text-transform: uppercase; letter-spacing: 0.04em; }
+.rowlink > span { display: grid; padding: 6px 0; }
+.rowlink small { font-size: 12px; }
+.ex h3 .howbtn { margin-left: auto; }
+.ex h3 .exname { flex: 1; min-width: 0; }
+.steps-list li { flex-wrap: nowrap; }
+.rv input[type="number"] { appearance: textfield; -moz-appearance: textfield; padding: 6px; }
+.rv input[type="number"]::-webkit-inner-spin-button, .rv input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.rv { gap: 6px 5px; }
+.hist.rep td.small { white-space: nowrap; font-size: 13px; }
+.hist.rep td:first-child { font-size: 14px; }
+.back { display: flex; width: fit-content; }

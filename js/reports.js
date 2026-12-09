@@ -65,25 +65,89 @@ const PRIORITY = ['nonhdl', 'vldl', 'ldl', 'hdl', 'tc', 'tg', 'apob', 'lpa', 'hb
 
 const UNIT_RE = /^(mg\/dl|g\/dl|g\/l|mmol\/l|nmol\/l|mg\/l|%|µiu\/ml|uiu\/ml|miu\/l|μiu\/ml|iu\/ml|ng\/dl|ng\/ml|pg\/ml|pmol\/l|u\/l|iu\/l|mm\/hr|mm\/1st hr|cells\/cumm|\/cumm|\/µl|\/ul|10\^3\/µl|lakhs\/cumm|thou\/mm3|x10\^3\/ul)/i;
 
+const NUM_G = String.raw`\d[\d,]*(?:\.\d+)?`;
+
+// Reference range in the text after the value: "70 - 100", "< 150", "> 40", "Up to 41".
+const parseRange = (tail) => {
+  const range = new RegExp(String.raw`(${NUM_G})\s*(?:-|–|to)\s*(${NUM_G})`).exec(tail);
+  const lt = new RegExp(String.raw`(?:<=?|≤|less than|below|upto|up to)\s*(${NUM_G})`, 'i').exec(tail);
+  const gt = new RegExp(String.raw`(?:>=?|≥|more than|greater than|above)\s*(${NUM_G})`, 'i').exec(tail);
+  // Several ranges on one line (desirable, borderline, high): the first one wins.
+  const first = [range, lt, gt].filter(Boolean).toSorted((a, b) => a.index - b.index)[0];
+  if (!first) return {};
+  if (first === range) return { low: toNum(range[1]), high: toNum(range[2]) };
+  if (first === lt) return { high: toNum(lt[1]) };
+  return { low: toNum(gt[1]) };
+};
+
 const parseRest = (raw) => {
   // Drop labels in brackets, such as "(25-OH)" or "(HbA1c)", so their digits are not read as the value.
   const rest = raw.replace(/\([^)]*[A-Za-z][^)]*\)/g, ' ');
   const m = NUM.exec(rest);
   if (!m) return null;
   const value = toNum(m[1]);
-  const after = rest.slice(m.index + m[0].length).trim();
+  const after = rest.slice(m.index + m[0].length).replace(/^\s*(?:H|L|High|Low|\*)(?=\s|$)/i, '').trim();
   const unit = (UNIT_RE.exec(after) ?? [])[0] ?? '';
-  const tail = after.slice(unit.length);
-  let low; let high;
-  const range = /(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(\d+(?:\.\d+)?)/.exec(tail);
-  if (range) { low = Number(range[1]); high = Number(range[2]); }
-  else {
-    const lt = /(?:<|less than|upto|up to)\s*=?\s*(\d+(?:\.\d+)?)/i.exec(tail);
-    const gt = /(?:>|more than|greater than)\s*=?\s*(\d+(?:\.\d+)?)/i.exec(tail);
-    if (lt) high = Number(lt[1]);
-    if (gt) low = Number(gt[1]);
+  return { value, unit, ...parseRange(after.slice(unit.length)) };
+};
+
+/* Any other test on the report: "Name  value  unit  range". */
+const GENERIC_SKIP = /interpretation|note\s*:|calculated as|method\s*:|reference\s*(?:range|interval)\s*:|comments?\s*:/i;
+const NAME_STOP = /^(?:patient|name|age|sex|gender|ref(?:erred)?\b|dr\.?\s|doctor|sample|collected|received|registered|reported|printed|date|time|page|barcode|lab\s*(?:no|id)|id\b|uhid|mobile|phone|address|specimen|test\s*name|investigation|parameter|results?\b|units?\b|bio|method|end of report|remarks?|signature|pin|report)/i;
+const METHOD_WORDS = /\b(?:photometry|spectrophotometry|enzymatic|colou?rimetric|calculated|calc|derived|direct|clia|eclia|cmia|elisa|elfa|hplc|immunoturbidimetry|turbidimetry|immunoassay|ise|indirect|kinetic|uv|gpo[- ]?pap|chod[- ]?pod|hexokinase|god[- ]?pod|ifcc|jaffe|biuret|westergren|flow cytometry|impedance|automated|serum|plasma|whole blood|edta|fluoride)\b/gi;
+const GEN_UNIT = /^(?:fl|pg|ratio|sec|secs|seconds|index|u|iu|g|mg|ng|cells)$/i;
+
+const ACRONYMS = new Set(['HDL', 'LDL', 'VLDL', 'TSH', 'RBC', 'WBC', 'MCV', 'MCH', 'MCHC', 'RDW', 'ALT', 'AST', 'ALP', 'GGT', 'GGTP', 'ESR', 'CRP', 'HS', 'BUN', 'PCV', 'HCT', 'MPV', 'PDW', 'INR', 'PT', 'APTT', 'CK', 'LDH', 'PSA', 'IGE', 'TPO', 'SGPT', 'SGOT', 'APOB', 'HB', 'CV', 'SD', 'NRBC', 'TIBC', 'UIBC', 'EGFR', 'HOMA', 'IR', 'TG', 'DHEA', 'FSH', 'LH', 'PTH', 'ACR', 'HPF', 'II', 'III', 'A/G', 'B/C']);
+
+const cleanName = (raw) => {
+  // Columns arrive separated by wide gaps: the first column is the name. Bracketed labels stay with it.
+  const cols = raw.split(/\s{2,}/);
+  let first = cols[0];
+  for (const c of cols.slice(1)) {
+    if (/^\(/.test(c)) first += ` ${c}`;
+    else break;
   }
-  return { value, unit, low, high };
+  if ((first.match(/[A-Za-z]/g) ?? []).length >= 3) raw = first;
+  const name = raw.replace(METHOD_WORDS, ' ').replace(/\(\s*\)/g, ' ').replace(/[\s:\-.,]+$/g, '').replace(/^[\s:\-.,]+/, '').replace(/\s{2,}/g, ' ').trim();
+  // "TOTAL WBC COUNT" reads better as "Total WBC count"; known codes and words with digits stay as they are.
+  const allCaps = !/[a-z]/.test(name);
+  const words = name.split(' ').map((w) => {
+    const bare = w.replace(/[^A-Za-z0-9/-]/g, '');
+    if (!/[A-Z]/.test(w) || /\d/.test(w) || w.includes('-') || ACRONYMS.has(bare.toUpperCase()) || /^\(.*\)$/.test(w)) return w;
+    if (allCaps || (w.length >= 5 && w === w.toUpperCase())) return w.toLowerCase();
+    return w;
+  });
+  const out = words.join(' ');
+  return out.charAt(0).toUpperCase() + out.slice(1);
+};
+
+const genericRow = (line) => {
+  if (GENERIC_SKIP.test(line)) return null;
+  const m = new RegExp(String.raw`^\s*(.*?[A-Za-z)%].*?)\s+[:\-]?\s*([<>]?\s*${NUM_G})(?![\w/])\s*(.*)$`).exec(line);
+  if (!m) return null;
+  const name = cleanName(m[1]);
+  if (name.length < 3 || name.length > 60 || (name.match(/[A-Za-z]/g) ?? []).length < 3 || NAME_STOP.test(name)) return null;
+  const value = toNum(m[2].replace(/[<>\s]/g, ''));
+  if (!Number.isFinite(value)) return null;
+  const after = m[3].replace(/^(?:H|L|High|Low|\*)(?=\s|$)/i, '').trim();
+  const tok = after.split(/\s+/)[0] ?? '';
+  const known = (UNIT_RE.exec(after) ?? [])[0];
+  const unit = known ?? (tok && (/[/%]/.test(tok) || GEN_UNIT.test(tok)) && !/^\d/.test(tok) ? tok : '');
+  const range = parseRange(after.slice(unit.length));
+  // A test row has a unit or a reference range; anything else is probably not a result.
+  if (!unit && range.low == null && range.high == null) return null;
+  return { name, value, unit, ...range };
+};
+
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+
+// Matches a typed or read test name to one of the plan's known tests.
+export const matchParam = (name, params) => {
+  const n = name.trim().toLowerCase();
+  if (!n) return null;
+  return params.find((p) => p.name.toLowerCase() === n)
+    ?? params.find((p) => new RegExp(p.re, 'i').test(name) && !NOT[p.id]?.test(name))
+    ?? null;
 };
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -113,21 +177,41 @@ export const parseReport = (lines, params) => {
   const byId = new Map(params.map((p) => [p.id, { ...p, rx: new RegExp(p.re, 'i') }]));
   const order = PRIORITY.filter((id) => byId.has(id)).map((id) => byId.get(id));
   const found = new Map();
+  const rows = [];
+  const names = new Set();
   lines.forEach((line, i) => {
-    if (SKIP_LINE.test(line)) return;
-    for (const p of order) {
-      if (found.has(p.id)) continue;
-      if (NOT[p.id]?.test(line)) continue;
-      const m = p.rx.exec(line);
-      if (!m) continue;
-      let r = parseRest(line.slice(m.index + m[0].length));
-      if (!r && lines[i + 1] && !order.some((q) => q.rx.test(lines[i + 1]))) r = parseRest(lines[i + 1]);
-      if (r) found.set(p.id, { param: p.id, name: p.name, value: r.value, unit: r.unit || p.unit, low: r.low, high: r.high });
-      break;
+    // The plan's own tests first, so they keep their ids for trends and targets.
+    if (!SKIP_LINE.test(line)) {
+      for (const p of order) {
+        if (found.has(p.id)) continue;
+        if (NOT[p.id]?.test(line)) continue;
+        const m = p.rx.exec(line);
+        if (!m) continue;
+        let r = parseRest(line.slice(m.index + m[0].length));
+        if (!r && lines[i + 1] && !order.some((q) => q.rx.test(lines[i + 1]))) r = parseRest(lines[i + 1]);
+        if (r) {
+          const row = { param: p.id, name: p.name, value: r.value, unit: r.unit || p.unit, low: r.low, high: r.high, at: i };
+          found.set(p.id, row);
+          rows.push(row);
+          names.add(p.name.toLowerCase());
+          return;
+        }
+        break;
+      }
     }
+    // Then every other test on the report.
+    const g = genericRow(line);
+    if (!g) return;
+    const key = g.name.toLowerCase();
+    if (names.has(key)) return;
+    const known = matchParam(g.name, params);
+    if (known && found.has(known.id)) return;
+    names.add(key);
+    rows.push({ param: known && !found.has(known.id) ? known.id : `x:${slug(g.name)}`, ...g, name: known ? known.name : g.name, at: i });
+    if (known) found.set(known.id, rows.at(-1));
   });
   const lab = lines.find((l) => /lab|diagnostic|patholog|health|clinic|hospital/i.test(l) && l.length < 60) ?? '';
-  return { date: findDate(lines), lab: lab.trim(), results: PRIORITY.filter((id) => found.has(id)).map((id) => found.get(id)) };
+  return { date: findDate(lines), lab: lab.trim(), results: rows.toSorted((a, b) => a.at - b.at).map(({ at, ...r }) => r) };
 };
 
 /* ---------- flags and targets ---------- */
@@ -160,38 +244,76 @@ const allReports = async () => (await db.entriesWithPrefix('lists', 'rep:'))
   .map(([k, v]) => ({ id: k.slice(4), ...v }))
   .toSorted((a, b) => a.date.localeCompare(b.date));
 
+const flagLabel = { high: 'High', low: 'Low', ok: 'Normal' };
+const flagHtml = (r) => {
+  const f = flagFor(r);
+  return `<span class="flag ${f}">${f ? flagLabel[f] : ''}</span>`;
+};
+const outOfRange = (r) => ['high', 'low'].includes(flagFor(r));
+
 const reviewHtml = (params) => {
-  const opts = params.map((p) => `<option value="${p.id}">${h(p.name)}</option>`).join('');
+  const n = draft.results.length;
+  const off = draft.results.filter((r) => r.value !== '' && outOfRange(r)).length;
+  const intro = draft.manual
+    ? 'Type each test as it appears on your report. Known tests are suggested as you type.'
+    : n ? `Found ${n} tests${draft.file ? ` in ${h(draft.file)}` : ''}${off ? `, ${off} outside the range` : ''}. Compare with your report, fix anything wrong, then save.`
+      : 'No values were read automatically. Add them below.';
   return `
     <section class="card">
-      <h3>Check the values</h3>
-      <p class="muted small" style="margin-top:0">${draft.results.length ? `Found ${draft.results.length} values${draft.file ? ` in ${h(draft.file)}` : ''}. Compare with your report, fix anything wrong, then save.` : 'No values were read automatically. Add them below.'}</p>
-      <form id="review-form">
+      <h3>${draft.manual ? 'Enter a report' : 'Check the values'}</h3>
+      <p class="muted small" style="margin-top:0">${intro}</p>
+      <form id="review-form" autocomplete="off">
         <div class="grid2">
           <label class="field"><span>Report date</span><input type="date" name="date" value="${h(draft.date)}" required></label>
           <label class="field"><span>Lab</span><input type="text" name="lab" value="${h(draft.lab)}" maxlength="60"></label>
         </div>
         <div class="review">
-          <div class="rv head"><span>Test</span><span>Value</span><span>Unit</span><span>Range</span><span></span></div>
           ${draft.results.map((r, i) => `
-            <div class="rv">
-              <span class="rn">${h(r.name)}</span>
-              <input type="number" step="any" inputmode="decimal" name="v${i}" value="${h(r.value)}" aria-label="${h(r.name)} value" required>
-              <input type="text" name="u${i}" value="${h(r.unit)}" aria-label="${h(r.name)} unit" maxlength="15">
-              <span class="rr"><input type="number" step="any" name="lo${i}" value="${h(r.low ?? '')}" aria-label="${h(r.name)} range low" placeholder="low"><input type="number" step="any" name="hi${i}" value="${h(r.high ?? '')}" aria-label="${h(r.name)} range high" placeholder="high"></span>
-              <button type="button" class="icon" data-rv-del="${i}" aria-label="Remove ${h(r.name)}">✕</button>
+            <div class="rv" data-row="${i}">
+              <input type="text" class="rn" name="n${i}" value="${h(r.name)}" list="lab-names" aria-label="Test name" placeholder="Test name" maxlength="60">
+              <button type="button" class="icon" data-rv-del="${i}" aria-label="Remove ${h(r.name || 'this test')}">✕</button>
+              <label class="rf"><span>Value</span><input type="number" step="any" inputmode="decimal" name="v${i}" value="${h(r.value)}"></label>
+              <label class="rf"><span>Unit</span><input type="text" name="u${i}" value="${h(r.unit)}" maxlength="15"></label>
+              <label class="rf"><span>Range low</span><input type="number" step="any" inputmode="decimal" name="lo${i}" value="${h(r.low ?? '')}"></label>
+              <label class="rf"><span>Range high</span><input type="number" step="any" inputmode="decimal" name="hi${i}" value="${h(r.high ?? '')}"></label>
+              <span class="rflag" data-flag="${i}">${r.value === '' ? '' : flagHtml(r)}</span>
             </div>`).join('')}
         </div>
-        <div class="row addrow">
-          <select id="rv-add" aria-label="Add a test">${opts}</select>
-          <button type="button" class="ghost" data-rv-add="1">Add value</button>
-        </div>
+        <button type="button" class="ghost addtest" data-rv-add="1">+ Add another test</button>
         ${draft.blob ? `<label class="toggle"><span>Keep the original PDF in the app</span><input type="checkbox" name="keep" ${draft.keep ? 'checked' : ''}></label>` : ''}
         <div class="row end">
           <button type="button" class="ghost" data-rv-cancel="1">Cancel</button>
           <button type="submit" class="primary">Save report</button>
         </div>
       </form>
+      <datalist id="lab-names">${params.map((p) => `<option value="${h(p.name)}"></option>`).join('')}</datalist>
+    </section>`;
+};
+
+// One report: every test, out-of-range ones first.
+const reportPage = (r) => {
+  const off = r.results.filter(outOfRange);
+  const okRows = r.results.filter((x) => !outOfRange(x));
+  const row = (x) => `<tr class="${outOfRange(x) ? 'off' : ''}">
+    <td>${h(x.name)}</td>
+    <td class="num"><b>${h(x.value)}</b> <span class="muted small">${h(x.unit)}</span></td>
+    <td class="small">${h(rangeText(x))}</td>
+    <td>${flagHtml(x)}</td></tr>`;
+  return `
+    <button type="button" class="back linklike" data-rep-close="1">‹ All reports</button>
+    <section class="card">
+      <h3>${h(fmtDate(parseKey(r.date), { day: 'numeric', month: 'long', year: 'numeric' }))}${r.lab ? `, ${h(r.lab)}` : ''}</h3>
+      <p class="small" style="margin-top:0">${r.results.length} tests. ${off.length ? `<b class="warn-text">${off.length} outside the reference range.</b>` : 'All within the reference range or no range given.'}</p>
+      <table class="hist rep"><thead><tr><th>Test</th><th class="num">Value</th><th>Range</th><th></th></tr></thead><tbody>
+        ${off.length ? `<tr class="grp"><th colspan="4">Outside the range</th></tr>${off.map(row).join('')}` : ''}
+        ${okRows.length ? `<tr class="grp"><th colspan="4">${off.length ? 'Everything else' : 'Results'}</th></tr>${okRows.map(row).join('')}` : ''}
+      </tbody></table>
+      <p class="muted small">Ranges come from your report. Your doctor interprets the results.</p>
+      <div class="row">
+        ${r.pdf ? `<button type="button" class="ghost" data-rep-pdf="${h(r.id)}">Open original PDF</button>` : ''}
+        <button type="button" class="ghost" data-rep-edit="${h(r.id)}">Edit values</button>
+        <button type="button" class="danger" data-rep-del="${h(r.id)}">Delete report</button>
+      </div>
     </section>`;
 };
 
@@ -223,20 +345,7 @@ export const renderReports = async ({ plan, settings }) => {
 
   if (openReport) {
     const r = reps.find((x) => x.id === openReport);
-    if (r) {
-      return `
-        <button type="button" class="back linklike" data-rep-close="1">‹ All reports</button>
-        <section class="card">
-          <h3>${h(fmtDate(parseKey(r.date), { day: 'numeric', month: 'long', year: 'numeric' }))}${r.lab ? `, ${h(r.lab)}` : ''}</h3>
-          <table class="hist"><thead><tr><th>Test</th><th class="num">Value</th><th>Range</th><th></th></tr></thead><tbody>
-            ${r.results.map((x) => `<tr><td>${h(x.name)}</td><td class="num"><b>${h(x.value)}</b> <span class="muted small">${h(x.unit)}</span></td><td class="small">${h(rangeText(x))}</td><td><span class="flag ${flagFor(x)}">${h(flagFor(x))}</span></td></tr>`).join('')}
-          </tbody></table>
-          <div class="row" style="margin-top:12px">
-            ${r.pdf ? `<button type="button" class="ghost" data-rep-pdf="${h(r.id)}">Open original PDF</button>` : ''}
-            <button type="button" class="danger" data-rep-del="${h(r.id)}">Delete report</button>
-          </div>
-        </section>`;
-    }
+    if (r) return reportPage(r);
     openReport = null;
   }
 
@@ -258,7 +367,7 @@ export const renderReports = async ({ plan, settings }) => {
   return `
     <section class="card">
       <h3>Add a lab report</h3>
-      <p class="muted small" style="margin-top:0">Pick the PDF your lab sent. It is read on this phone only. You check the values before they are saved.</p>
+      <p class="muted small" style="margin-top:0">Pick the PDF your lab sent. Every test on it is read on this phone only, and you check the values before they are saved. Or type them in by hand.</p>
       <div class="row">
         <label class="button primary filebtn">Choose PDF<input type="file" id="pdf-input" accept="application/pdf,.pdf" hidden></label>
         <button type="button" class="ghost" data-rv-manual="1">Enter by hand</button>
@@ -285,6 +394,18 @@ export const renderReports = async ({ plan, settings }) => {
           </li>`;
         }).join('')}</ul>`;
       }).join('')}
+      ${(() => {
+        // Tests the plan does not track by name: latest report only.
+        const other = (latest?.results ?? []).filter((x) => !pById.has(x.param));
+        if (!other.length) return '';
+        return `<h4 class="sec">Other tests, ${h(fmtDate(parseKey(latest.date), { day: 'numeric', month: 'short', year: 'numeric' }))}</h4>
+          <ul class="results">${other.toSorted((a, b) => outOfRange(b) - outOfRange(a)).map((x) => `<li>
+            <span class="rname">${h(x.name)}${rangeText(x) ? `<small>Range ${h(rangeText(x))}</small>` : ''}</span>
+            <span></span>
+            <span class="rval"><b>${h(x.value)}</b> <small>${h(x.unit)}</small></span>
+            ${flagHtml(x)}
+          </li>`).join('')}</ul>`;
+      })()}
       ${homa != null ? `<p class="small"><b>HOMA-IR</b> from the latest glucose and insulin: ${h(homa)}. Ask your doctor what this means for you.</p>` : ''}
       <p class="muted small">The app shows ranges and plan targets only. Your doctor interprets the results.</p>
     </section>` : ''}
@@ -292,7 +413,10 @@ export const renderReports = async ({ plan, settings }) => {
     ${reps.length ? `
     <section class="card">
       <h3>Reports</h3>
-      <ul class="rlist">${reps.toReversed().map((r) => `<li><button type="button" class="rowlink" data-rep-open="${h(r.id)}">${h(fmtDate(parseKey(r.date), { day: 'numeric', month: 'short', year: 'numeric' }))}${r.lab ? `, ${h(r.lab)}` : ''} <span class="muted small">&nbsp;${r.results.length} values</span></button></li>`).join('')}</ul>
+      <ul class="rlist">${reps.toReversed().map((r) => {
+        const off = r.results.filter(outOfRange).length;
+        return `<li><button type="button" class="rowlink" data-rep-open="${h(r.id)}"><span>${h(fmtDate(parseKey(r.date), { day: 'numeric', month: 'short', year: 'numeric' }))}${r.lab ? `, ${h(r.lab)}` : ''}<small class="muted">${r.results.length} tests${off ? `, <b class="warn-text">${off} outside the range</b>` : ''}</small></span></button></li>`;
+      }).join('')}</ul>
     </section>` : ''}
 
     ${testsDue(plan, settings, reps)}`;
@@ -308,7 +432,32 @@ const syncDraftFromForm = () => {
   draft.date = f.date.value || draft.date;
   draft.lab = f.lab.value;
   draft.keep = f.keep ? f.keep.checked : draft.keep;
-  draft.results = draft.results.map((r, i) => ({ ...r, value: num(f[`v${i}`]) ?? r.value, unit: f[`u${i}`]?.value ?? r.unit, low: num(f[`lo${i}`]), high: num(f[`hi${i}`]) }));
+  draft.results = draft.results.map((r, i) => ({
+    ...r,
+    name: f[`n${i}`]?.value.trim() ?? r.name,
+    value: f[`v${i}`]?.value === '' ? '' : num(f[`v${i}`]) ?? r.value,
+    unit: f[`u${i}`]?.value.trim() ?? r.unit,
+    low: num(f[`lo${i}`]),
+    high: num(f[`hi${i}`])
+  }));
+};
+
+const blankRow = () => ({ param: null, name: '', value: '', unit: '' });
+
+// Live flag and unit hints while the review form is edited.
+export const onInput = (t, ctx) => {
+  const row = t.closest?.('#review-form .rv');
+  if (!row) return;
+  const i = row.dataset.row;
+  const f = row.closest('form').elements;
+  const get = (k) => (f[`${k}${i}`]?.value === '' ? undefined : Number(f[`${k}${i}`]?.value));
+  if (t.name === `n${i}` && ctx) {
+    const p = ctx.plan.labParams.find((x) => x.name.toLowerCase() === t.value.trim().toLowerCase());
+    if (p && !f[`u${i}`].value) f[`u${i}`].value = p.unit;
+  }
+  const value = get('v');
+  const cell = row.querySelector(`[data-flag="${i}"]`);
+  cell.innerHTML = value == null ? '' : flagHtml({ value, low: get('lo'), high: get('hi') });
 };
 
 export const onChange = async (t, ctx) => {
@@ -332,19 +481,26 @@ export const onChange = async (t, ctx) => {
 };
 
 export const onClick = async (t, ctx) => {
-  if (t.dataset.rvManual) { draft = { date: dateKey(new Date()), lab: '', results: [], blob: null, keep: false }; return true; }
+  if (t.dataset.rvManual) {
+    toTop = true;
+    draft = { date: dateKey(new Date()), lab: '', results: [blankRow(), blankRow(), blankRow()], blob: null, keep: false, manual: true };
+    return true;
+  }
   if (t.dataset.rvCancel) { draft = null; return true; }
   if (t.dataset.rvDel != null) { syncDraftFromForm(); draft.results.splice(Number(t.dataset.rvDel), 1); return true; }
   if (t.dataset.rvAdd) {
     syncDraftFromForm();
-    const id = document.querySelector('#rv-add').value;
-    const p = ctx.plan.labParams.find((x) => x.id === id);
-    const existing = draft.results.findIndex((r) => r.param === id);
-    if (existing < 0) draft.results.push({ param: p.id, name: p.name, value: '', unit: p.unit });
+    draft.results.push(blankRow());
+    draft.focusLast = true;
     return true;
   }
-  if (t.dataset.repOpen) { openReport = t.dataset.repOpen; return true; }
+  if (t.dataset.repOpen) { openReport = t.dataset.repOpen; toTop = true; return true; }
   if (t.dataset.repClose) { openReport = null; return true; }
+  if (t.dataset.repEdit) {
+    const r = await getList(`rep:${t.dataset.repEdit}`, null);
+    if (r) draft = { date: r.date, lab: r.lab ?? '', results: r.results.map((x) => ({ ...x })), blob: r.pdf ?? null, keep: Boolean(r.pdf), editId: t.dataset.repEdit, manual: false };
+    return true;
+  }
   if (t.dataset.repPdf) {
     const r = await getList(`rep:${t.dataset.repPdf}`, null);
     if (r?.pdf) {
@@ -368,15 +524,39 @@ export const onClick = async (t, ctx) => {
 export const onSubmit = async (form, ctx) => {
   if (form.id !== 'review-form') return false;
   syncDraftFromForm();
-  const results = draft.results.filter((r) => r.value !== '' && r.value != null && !Number.isNaN(Number(r.value)))
-    .map((r) => ({ ...r, value: Number(r.value) }));
-  if (!results.length) { ctx.toast('Add at least one value'); return false; }
+  const params = ctx.plan.labParams;
+  const used = new Set();
+  const results = draft.results
+    .filter((r) => r.name && r.value !== '' && r.value != null && !Number.isNaN(Number(r.value)))
+    .map((r) => {
+      // Known tests keep the plan's id (for trends and targets); any other test gets its own.
+      const known = r.param && !r.param.startsWith('x:') && params.find((p) => p.id === r.param && p.name === r.name)
+        ? params.find((p) => p.id === r.param)
+        : matchParam(r.name, params);
+      let param = known ? known.id : `x:${slug(r.name)}`;
+      if (used.has(param)) param = `x:${slug(r.name)}`;
+      used.add(param);
+      return { param, name: known ? known.name : r.name, value: Number(r.value), unit: r.unit || known?.unit || '', low: r.low, high: r.high };
+    });
+  if (!results.length) { ctx.toast('Add at least one test with a name and a value'); return false; }
   const now = new Date();
-  const id = `${draft.date}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-  await putList(`rep:${id}`, { date: draft.date, lab: draft.lab.trim(), results, pdf: draft.keep ? draft.blob : null, savedAt: now.toISOString() });
+  const id = draft.editId ?? `${draft.date}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  const prev = draft.editId ? await getList(`rep:${id}`, {}) : {};
+  await putList(`rep:${id}`, { ...prev, date: draft.date, lab: draft.lab.trim(), results, pdf: draft.keep ? draft.blob : null, savedAt: now.toISOString() });
   draft = null;
-  ctx.toast(`Saved ${results.length} values`);
+  openReport = id; // show the saved report straight away
+  toTop = true;
+  ctx.toast(`Saved ${results.length} tests`);
   return true;
+};
+
+let toTop = false;
+export const afterRender = () => {
+  if (toTop) { toTop = false; scrollTo(0, 0); }
+  if (!draft?.focusLast) return;
+  draft.focusLast = false;
+  const inputs = document.querySelectorAll('#review-form input.rn');
+  inputs[inputs.length - 1]?.focus();
 };
 
 // Used by the Today link: opens Reports directly.

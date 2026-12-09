@@ -146,7 +146,10 @@ export const renderHealth = async (view, ctx) => {
       <label><input type="radio" name="healthtab" value="reports" ${tab === 'reports' ? 'checked' : ''}><span>Reports</span></label>
     </div>
     <div id="health-body">${body}</div>`;
+  if (tab === 'reports') reports.afterRender();
 };
+
+export const onInput = (t, ctx) => reports.onInput(t, ctx);
 
 /* ---------- events ---------- */
 

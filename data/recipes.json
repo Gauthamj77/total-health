@@ -12,7 +12,23 @@
     },
     {
      "type": "ing",
-     "text": "Ingredients: 4 medium onions, 5 medium tomatoes, 2 tbsp ginger-garlic paste, 2 green chillies, 1 tsp cumin seeds, 1 tsp turmeric, 2 tsp Kashmiri red chilli powder, 2 tbsp coriander powder, 1 tsp salt, 2 tsp oil."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "4 medium onions",
+        "5 medium tomatoes",
+        "2 tbsp ginger-garlic paste",
+        "2 green chillies",
+        "1 tsp cumin seeds",
+        "1 tsp turmeric",
+        "2 tsp Kashmiri red chilli powder",
+        "2 tbsp coriander powder",
+        "1 tsp salt",
+        "2 tsp oil"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -47,13 +63,29 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Tomato-onion masala base",
+   "serves": "Batch, about 14 cubes"
   },
   {
    "id": "ginger-garlic-paste",
    "title": "Ginger-garlic paste (batch, 1 week)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g ginger",
+        "50 g garlic",
+        "A pinch of salt",
+        "1 to 2 tsp water"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -71,13 +103,27 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Ginger-garlic paste",
+   "serves": "Batch, keeps 1 week"
   },
   {
    "id": "homemade-curd",
    "title": "Homemade curd (batch)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "1.5 L toned milk",
+        "2 tbsp curd from the last batch (or plain store-bought curd) as a starter"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -99,13 +145,27 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Homemade curd",
+   "serves": "Batch, about 1.5 L"
   },
   {
    "id": "white-rice",
    "title": "White rice (1 cup cooked)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "1/3 cup (about 65 g) raw white rice",
+        "2/3 cup water"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -123,13 +183,28 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "White rice",
+   "serves": "1 cup cooked"
   },
   {
    "id": "brown-rice",
    "title": "Brown rice (1 cup cooked)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "1/3 cup (about 60 g) brown rice",
+        "1 cup water",
+        "A pinch of salt"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -147,13 +222,28 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Brown rice",
+   "serves": "1 cup cooked"
   },
   {
    "id": "phulka",
    "title": "Phulka (2 phulkas)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g whole wheat atta",
+        "About 30 ml water",
+        "A little dry atta for dusting"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -181,15 +271,31 @@
     },
     {
      "type": "p",
-     "text": "Multigrain roti: same method with 60 g multigrain atta for 2 rotis."
+     "text": "Multigrain roti: use 60 g multigrain atta and about 35 ml water in place of the wheat atta, and follow the steps above for 2 rotis."
     }
-   ]
+   ],
+   "name": "Phulka",
+   "serves": "2 phulkas"
   },
   {
    "id": "jowar-roti",
    "title": "Jowar roti (2 rotis)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "70 g jowar flour",
+        "1/2 cup boiling water",
+        "A pinch of salt",
+        "A little dry jowar flour for rolling"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -219,13 +325,27 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Jowar roti",
+   "serves": "2 rotis"
   },
   {
    "id": "sprouts",
    "title": "Sprouts (batch, 150 g dry gives about 3 cups)",
    "section": "Basics",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "150 g whole green moong",
+        "Water for soaking and rinsing"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -255,7 +375,9 @@
      "type": "p",
      "text": "Sprout chaat (1 serving): mix 1 cup steamed sprouts with chopped onion, tomato and cucumber, 1 tsp lemon juice, a pinch of chaat masala and coriander. No oil."
     }
-   ]
+   ],
+   "name": "Sprouts",
+   "serves": "Batch: 150 g dry gives about 3 cups"
   },
   {
    "id": "vegetable-oats-upma",
@@ -264,7 +386,26 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 50 g rolled oats, 1/2 small onion, 1/4 cup mixed carrot, beans and peas, 1 green chilli, 1/2 tsp mustard seeds, 1/2 tsp urad dal, 6 curry leaves, 1/2 tsp grated ginger, salt, 1 tsp oil, 1 cup hot water, lemon and coriander."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g rolled oats",
+        "1/2 small onion",
+        "1/4 cup mixed carrot",
+        "Beans and peas",
+        "1 green chilli",
+        "1/2 tsp mustard seeds",
+        "1/2 tsp urad dal",
+        "6 curry leaves",
+        "1/2 tsp grated ginger",
+        "Salt",
+        "1 tsp oil",
+        "1 cup hot water",
+        "Lemon and coriander"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -298,12 +439,14 @@
        "sub": []
       },
       {
-       "text": "Finish with lemon juice and coriander. Serve with a glass of buttermilk (recipe below) or 2 eggs.",
+       "text": "Finish with lemon juice and coriander. Serve with a glass of buttermilk or 2 eggs.",
        "sub": []
       }
      ]
     }
-   ]
+   ],
+   "name": "Vegetable oats upma",
+   "serves": "1 serving"
   },
   {
    "id": "moong-dal-chilla",
@@ -316,7 +459,20 @@
     },
     {
      "type": "ing",
-     "text": "Ingredients: 60 g yellow moong dal, 1/2 inch ginger, 1 green chilli, 1/4 tsp cumin seeds, salt, 2 tbsp each chopped onion and coriander, 1/2 tsp oil."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g yellow moong dal",
+        "1/2 inch ginger",
+        "1 green chilli",
+        "1/4 tsp cumin seeds",
+        "Salt",
+        "2 tbsp each chopped onion and coriander",
+        "1/2 tsp oil"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -351,7 +507,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Moong dal chilla",
+   "serves": "2 chillas"
   },
   {
    "id": "ragi-dosa",
@@ -360,7 +518,23 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 60 g ragi flour, 1 tbsp rice flour, 2 tbsp curd, about 3/4 cup water, 2 tbsp finely chopped onion, 1 green chilli, 1/4 tsp cumin seeds, a few curry leaves, salt, 1/2 tsp oil."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g ragi flour",
+        "1 tbsp rice flour",
+        "2 tbsp curd",
+        "About 3/4 cup water",
+        "2 tbsp finely chopped onion",
+        "1 green chilli",
+        "1/4 tsp cumin seeds",
+        "A few curry leaves",
+        "Salt",
+        "1/2 tsp oil"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -391,7 +565,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Ragi dosa",
+   "serves": "2 dosas, instant"
   },
   {
    "id": "sambar",
@@ -404,7 +580,31 @@
     },
     {
      "type": "ing",
-     "text": "Ingredients: 60 g toor dal, 1/4 tsp turmeric, 1 small onion, 1 tomato, 1 1/2 cups vegetables (drumstick, lauki, carrot, brinjal or pumpkin), tamarind the size of a small lime, 1 1/2 tbsp sambar powder, salt. Tempering: 1 tsp oil, 1/2 tsp mustard seeds, 1 dried red chilli, a pinch of hing, 8 curry leaves."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g toor dal",
+        "1/4 tsp turmeric",
+        "1 small onion",
+        "1 tomato",
+        "1 1/2 cups vegetables (drumstick, lauki, carrot, brinjal or pumpkin)",
+        "Tamarind the size of a small lime",
+        "1 1/2 tbsp sambar powder",
+        "Salt"
+       ]
+      },
+      {
+       "label": "Tempering",
+       "items": [
+        "1 tsp oil",
+        "1/2 tsp mustard seeds",
+        "1 dried red chilli",
+        "A pinch of hing",
+        "8 curry leaves"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -439,7 +639,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Sambar",
+   "serves": "Batch, 2 meals"
   },
   {
    "id": "paneer-bhurji",
@@ -448,7 +650,23 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 75 g paneer, 1/4 onion, 1/2 tomato, 2 tbsp chopped capsicum, 1/4 tsp cumin seeds, a pinch of turmeric, 1/4 tsp chilli powder, salt, coriander, 1/2 tsp oil."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "75 g paneer",
+        "1/4 onion",
+        "1/2 tomato",
+        "2 tbsp chopped capsicum",
+        "1/4 tsp cumin seeds",
+        "A pinch of turmeric",
+        "1/4 tsp chilli powder",
+        "Salt",
+        "Coriander",
+        "1/2 tsp oil"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -479,7 +697,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Paneer bhurji",
+   "serves": "Breakfast portion"
   },
   {
    "id": "eggs",
@@ -487,14 +707,72 @@
    "section": "Breakfasts",
    "blocks": [
     {
-     "type": "p",
-     "text": "Boiled: bring water to a boil, lower the eggs in with a spoon, and boil 10 minutes for hard-boiled. Move them to cold water for 2 minutes, then peel."
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Boiled",
+       "items": [
+        "2 eggs",
+        "Water to cover"
+       ]
+      },
+      {
+       "label": "Scrambled",
+       "items": [
+        "2 eggs",
+        "2 tbsp chopped onion",
+        "2 tbsp chopped tomato",
+        "1/2 tsp oil",
+        "Salt and pepper"
+       ]
+      }
+     ]
     },
     {
-     "type": "p",
-     "text": "Scrambled: whisk 2 eggs with salt and pepper. Cook chopped onion and tomato in 1/2 tsp oil for 2 minutes, add the eggs, and stir gently on low heat until just set."
+     "type": "part",
+     "text": "Boiled"
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "text": "Bring a small pot of water to a boil.",
+       "sub": []
+      },
+      {
+       "text": "Lower the eggs in with a spoon. Boil 10 minutes for hard-boiled.",
+       "sub": []
+      },
+      {
+       "text": "Move them to cold water for 2 minutes, then peel.",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "text": "Scrambled"
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "text": "Whisk the eggs with salt and pepper.",
+       "sub": []
+      },
+      {
+       "text": "Heat 1/2 tsp oil. Cook the onion and tomato for 2 minutes.",
+       "sub": []
+      },
+      {
+       "text": "Pour in the eggs on low heat and stir gently until just set.",
+       "sub": []
+      }
+     ]
     }
-   ]
+   ],
+   "name": "Eggs",
+   "serves": "2 eggs"
   },
   {
    "id": "vegetable-poha-with-peanuts",
@@ -503,7 +781,28 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 50 g thick poha, 1 tbsp peanuts, 1/2 onion, 2 tbsp green peas, 1 green chilli, 1/2 tsp mustard seeds, 6 curry leaves, 1/4 tsp turmeric, salt, lemon and coriander, 1 tsp oil. No sugar."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g thick poha",
+        "1 tbsp peanuts",
+        "1/2 onion",
+        "2 tbsp green peas",
+        "1 green chilli",
+        "1/2 tsp mustard seeds",
+        "6 curry leaves",
+        "1/4 tsp turmeric",
+        "Salt",
+        "Lemon and coriander",
+        "1 tsp oil"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "No sugar."
     },
     {
      "type": "ol",
@@ -534,7 +833,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Vegetable poha with peanuts",
+   "serves": "1 serving"
   },
   {
    "id": "besan-chilla",
@@ -543,7 +844,23 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 60 g besan, about 1/2 cup water, 2 tbsp each chopped onion, tomato and grated carrot, 1 green chilli, coriander, a pinch each of ajwain and turmeric, 1/4 tsp chilli powder, salt, 1/2 tsp oil."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g besan",
+        "About 1/2 cup water",
+        "2 tbsp each chopped onion",
+        "Tomato and grated carrot",
+        "1 green chilli",
+        "Coriander",
+        "A pinch each of ajwain and turmeric",
+        "1/4 tsp chilli powder",
+        "Salt",
+        "1/2 tsp oil"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -574,7 +891,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Besan chilla",
+   "serves": "2 chillas"
   },
   {
    "id": "idli",
@@ -582,8 +901,35 @@
    "section": "Breakfasts",
    "blocks": [
     {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Batter (makes about 30 idlis)",
+       "items": [
+        "2 cups idli rice",
+        "1/2 cup whole urad dal",
+        "1/4 tsp methi seeds",
+        "1 1/2 tsp salt",
+        "Cold water for grinding"
+       ]
+      },
+      {
+       "label": "To steam 3 idlis",
+       "items": [
+        "About 3/4 cup batter",
+        "A drop of oil for the plates",
+        "2 cups water for the steamer"
+       ]
+      }
+     ]
+    },
+    {
      "type": "p",
-     "text": "Easiest: buy fresh idli batter. To make your own (batch, about 30 idlis):"
+     "text": "Easiest: buy fresh idli batter and go straight to steaming."
+    },
+    {
+     "type": "part",
+     "text": "Make the batter"
     },
     {
      "type": "ol",
@@ -611,8 +957,8 @@
      ]
     },
     {
-     "type": "p",
-     "text": "To steam:"
+     "type": "part",
+     "text": "Steam 3 idlis"
     },
     {
      "type": "ol",
@@ -635,13 +981,32 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Idli",
+   "serves": "3 idlis (batter recipe makes about 30)"
   },
   {
    "id": "overnight-oats-with-curd-chia-apple-and-walnuts",
    "title": "Overnight oats with curd, chia, apple and walnuts",
    "section": "Breakfasts",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g rolled oats",
+        "100 g curd",
+        "1/4 cup milk or water",
+        "1 tsp chia seeds",
+        "A pinch of cinnamon (optional)",
+        "1 apple",
+        "4 to 5 walnut halves"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -663,7 +1028,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Overnight oats with curd, chia, apple and walnuts",
+   "serves": "1 serving"
   },
   {
    "id": "rajma",
@@ -676,7 +1043,19 @@
     },
     {
      "type": "ing",
-     "text": "Ingredients: 60 g dry rajma, salt, 2 to 3 masala cubes, 1/2 tsp garam masala, 1/2 tsp kasuri methi, coriander."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g dry rajma",
+        "Salt",
+        "2 to 3 masala cubes",
+        "1/2 tsp garam masala",
+        "1/2 tsp kasuri methi",
+        "Coriander"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -706,8 +1085,14 @@
        "sub": []
       }
      ]
+    },
+    {
+     "type": "p",
+     "text": "No masala cubes ready? Make a quick base instead: heat 1 tsp oil, cook 1 chopped onion for 8 minutes until golden, add 1 tsp ginger-garlic paste for 1 minute, then 1/4 tsp turmeric, 1/2 tsp chilli powder and 1 tsp coriander powder for 30 seconds, then 1 pureed tomato for 6 to 8 minutes until thick. Use it wherever the steps say masala cubes."
     }
-   ]
+   ],
+   "name": "Rajma",
+   "serves": "1 serving"
   },
   {
    "id": "chana-masala-and-chole",
@@ -716,7 +1101,20 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 60 g dry kabuli chana, 1 tea bag (optional, for the dark colour of chole), salt, 2 to 3 masala cubes, 1 tsp chana or chole masala, 1/2 tsp amchur, coriander and onion rings."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g dry kabuli chana",
+        "1 tea bag (optional, for the dark colour of chole)",
+        "Salt",
+        "2 to 3 masala cubes",
+        "1 tsp chana or chole masala",
+        "1/2 tsp amchur",
+        "Coriander and onion rings"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -749,9 +1147,15 @@
     },
     {
      "type": "p",
-     "text": "Chana masala (Tuesday) is the same recipe without the tea bag."
+     "text": "For chana masala (Tuesday), leave out the tea bag. Everything else stays as written."
+    },
+    {
+     "type": "p",
+     "text": "No masala cubes ready? Make a quick base instead: heat 1 tsp oil, cook 1 chopped onion for 8 minutes until golden, add 1 tsp ginger-garlic paste for 1 minute, then 1/4 tsp turmeric, 1/2 tsp chilli powder and 1 tsp coriander powder for 30 seconds, then 1 pureed tomato for 6 to 8 minutes until thick. Use it wherever the steps say masala cubes."
     }
-   ]
+   ],
+   "name": "Chana masala and chole",
+   "serves": "1 serving"
   },
   {
    "id": "dal-tadka",
@@ -760,7 +1164,30 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 40 g toor dal (or half toor, half masoor), 1/4 tsp turmeric, salt. Tadka: 1/2 tsp oil or ghee, 1/2 tsp cumin seeds, 2 garlic cloves, 1/4 onion, 1/2 tomato, 1 green chilli, a pinch of hing, 1/4 tsp chilli powder, coriander."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "40 g toor dal (or half toor, half masoor)",
+        "1/4 tsp turmeric",
+        "Salt"
+       ]
+      },
+      {
+       "label": "Tadka",
+       "items": [
+        "1/2 tsp oil or ghee",
+        "1/2 tsp cumin seeds",
+        "2 garlic cloves",
+        "1/4 onion",
+        "1/2 tomato",
+        "1 green chilli",
+        "A pinch of hing",
+        "1/4 tsp chilli powder",
+        "Coriander"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -791,7 +1218,9 @@
      "type": "p",
      "text": "Plain dal (Thursday dinner, Sunday lunch): steps 1 and 5 only, with a tempering of cumin and hing in 1/2 tsp oil."
     }
-   ]
+   ],
+   "name": "Dal tadka",
+   "serves": "1 serving"
   },
   {
    "id": "dal-khichdi",
@@ -800,7 +1229,22 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 50 g yellow moong dal, 30 g rice, 1/2 cup chopped vegetables (carrot, peas, beans, lauki), 1/2 tsp ghee, 1/2 tsp cumin seeds, a pinch of hing, 1/2 tsp grated ginger, 1/4 tsp turmeric, salt."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g yellow moong dal",
+        "30 g rice",
+        "1/2 cup chopped vegetables (carrot, peas, beans, lauki)",
+        "1/2 tsp ghee",
+        "1/2 tsp cumin seeds",
+        "A pinch of hing",
+        "1/2 tsp grated ginger",
+        "1/4 tsp turmeric",
+        "Salt"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -831,7 +1275,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Dal khichdi",
+   "serves": "1 serving"
   },
   {
    "id": "millet-bisi-bele-bath",
@@ -840,7 +1286,29 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 60 g foxtail or little millet, 30 g toor dal, 1 cup mixed vegetables (beans, carrot, peas, capsicum, onion), tamarind the size of a marble, 1 1/2 tbsp bisi bele bath powder, 1/4 tsp turmeric, salt. Tempering: 1/2 tsp oil, 1/2 tsp mustard seeds, 8 curry leaves, 1 dried red chilli."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "60 g foxtail or little millet",
+        "30 g toor dal",
+        "1 cup mixed vegetables (beans, carrot, peas, capsicum, onion)",
+        "Tamarind the size of a marble",
+        "1 1/2 tbsp bisi bele bath powder",
+        "1/4 tsp turmeric",
+        "Salt"
+       ]
+      },
+      {
+       "label": "Tempering",
+       "items": [
+        "1/2 tsp oil",
+        "1/2 tsp mustard seeds",
+        "8 curry leaves",
+        "1 dried red chilli"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -875,7 +1343,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Millet bisi bele bath",
+   "serves": "1 serving"
   },
   {
    "id": "beans-poriyal",
@@ -884,7 +1354,21 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 150 g French beans, 1/2 tsp oil, 1/2 tsp mustard seeds, 1/2 tsp urad dal, 6 curry leaves, 1 dried red chilli, salt, 1 tbsp grated coconut."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "150 g French beans",
+        "1/2 tsp oil",
+        "1/2 tsp mustard seeds",
+        "1/2 tsp urad dal",
+        "6 curry leaves",
+        "1 dried red chilli",
+        "Salt",
+        "1 tbsp grated coconut"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -911,7 +1395,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Beans poriyal",
+   "serves": "1 serving"
   },
   {
    "id": "cabbage-poriyal",
@@ -919,16 +1405,77 @@
    "section": "Vegetables and sides",
    "blocks": [
     {
-     "type": "p",
-     "text": "Same as beans poriyal with 200 g finely shredded cabbage and 1 green chilli. Cabbage cooks faster, so cover for 4 to 5 minutes only."
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "200 g cabbage",
+        "1 green chilli",
+        "1/2 tsp oil",
+        "1/2 tsp mustard seeds",
+        "1/2 tsp urad dal",
+        "6 curry leaves",
+        "1 dried red chilli",
+        "Salt",
+        "1 tbsp grated coconut"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "text": "Shred the cabbage finely. Slit the green chilli.",
+       "sub": []
+      },
+      {
+       "text": "Heat 1/2 tsp oil in a pan. Add mustard seeds, and when they splutter add urad dal, red chilli, green chilli and curry leaves. Fry until the dal is light golden.",
+       "sub": []
+      },
+      {
+       "text": "Add the cabbage and salt. Sprinkle 1 tbsp water and mix.",
+       "sub": []
+      },
+      {
+       "text": "Cover and cook on low for 4 to 5 minutes, stirring once. Cabbage cooks fast, so take it off while it still has a little crunch.",
+       "sub": []
+      },
+      {
+       "text": "Add the coconut and stir for 1 minute.",
+       "sub": []
+      }
+     ]
     }
-   ]
+   ],
+   "name": "Cabbage poriyal",
+   "serves": "1 serving"
   },
   {
    "id": "everyday-dry-sabzi",
    "title": "Everyday dry sabzi (bhindi, lauki, cauliflower, capsicum)",
    "section": "Vegetables and sides",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "200 g of one vegetable: bhindi, lauki, cauliflower or capsicum",
+        "1/2 tsp oil",
+        "1/2 tsp cumin seeds",
+        "1/4 onion (optional)",
+        "1/4 tsp turmeric",
+        "1/2 tsp coriander powder",
+        "1/4 tsp chilli powder",
+        "Salt",
+        "A pinch of amchur or garam masala"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -958,13 +1505,31 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Everyday dry sabzi",
+   "serves": "1 serving, with bhindi, lauki, cauliflower or capsicum"
   },
   {
    "id": "stir-fried-vegetables",
    "title": "Stir-fried vegetables",
    "section": "Vegetables and sides",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "200 g mixed vegetables (capsicum, carrot, beans, cabbage, broccoli, mushroom)",
+        "1/2 tsp oil",
+        "2 garlic cloves",
+        "Salt",
+        "Black pepper",
+        "1/2 tsp soy sauce (optional)"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -986,13 +1551,30 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Stir-fried vegetables",
+   "serves": "1 serving"
   },
   {
    "id": "sauteed-greens",
    "title": "Sauteed greens",
    "section": "Vegetables and sides",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "1 bunch (about 250 g) spinach, amaranth or methi",
+        "1/2 tsp oil",
+        "2 garlic cloves",
+        "1 dried red chilli",
+        "Salt"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -1010,7 +1592,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Sauteed greens",
+   "serves": "1 serving"
   },
   {
    "id": "salad",
@@ -1018,10 +1602,42 @@
    "section": "Vegetables and sides",
    "blocks": [
     {
-     "type": "p",
-     "text": "Chop 1 cucumber, 1 small carrot, 1 tomato and a little onion. Add lemon juice, salt, pepper and coriander. Make it just before eating so it stays crisp."
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "1 cucumber",
+        "1 small carrot",
+        "1 tomato",
+        "2 tbsp chopped onion",
+        "1 tsp lemon juice",
+        "Salt and pepper",
+        "Coriander"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "text": "Wash the vegetables. Peel the carrot.",
+       "sub": []
+      },
+      {
+       "text": "Chop the cucumber, carrot, tomato and onion into small pieces.",
+       "sub": []
+      },
+      {
+       "text": "Just before eating, add lemon juice, salt, pepper and coriander and toss. Making it at the last minute keeps it crisp.",
+       "sub": []
+      }
+     ]
     }
-   ]
+   ],
+   "name": "Salad",
+   "serves": "1 serving"
   },
   {
    "id": "raita",
@@ -1029,10 +1645,40 @@
    "section": "Vegetables and sides",
    "blocks": [
     {
-     "type": "p",
-     "text": "Whisk 100 g curd until smooth. Add 1/2 grated cucumber (squeeze out the water), a pinch of roasted cumin powder, salt and chopped mint or coriander."
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "100 g curd",
+        "1/2 cucumber",
+        "A pinch of roasted cumin powder",
+        "Salt",
+        "A few mint or coriander leaves"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "text": "Grate the cucumber and squeeze out the water with your hands.",
+       "sub": []
+      },
+      {
+       "text": "Whisk the curd until smooth.",
+       "sub": []
+      },
+      {
+       "text": "Mix in the cucumber, cumin powder, salt and chopped mint or coriander.",
+       "sub": []
+      }
+     ]
     }
-   ]
+   ],
+   "name": "Raita",
+   "serves": "1 serving"
   },
   {
    "id": "buttermilk",
@@ -1040,16 +1686,63 @@
    "section": "Vegetables and sides",
    "blocks": [
     {
-     "type": "p",
-     "text": "Blend or whisk 100 g curd with 200 ml cold water, salt, a pinch of roasted cumin powder, a little grated ginger and coriander."
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "100 g curd",
+        "200 ml cold water",
+        "Salt",
+        "A pinch of roasted cumin powder",
+        "1/4 tsp grated ginger",
+        "A few coriander leaves"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "text": "Put the curd and cold water in a jug or blender.",
+       "sub": []
+      },
+      {
+       "text": "Add salt, cumin powder, ginger and chopped coriander.",
+       "sub": []
+      },
+      {
+       "text": "Blend for 10 seconds, or whisk well, until smooth and frothy. Drink it cold.",
+       "sub": []
+      }
+     ]
     }
-   ]
+   ],
+   "name": "Buttermilk",
+   "serves": "1 serving"
   },
   {
    "id": "vegetable-soup",
    "title": "Vegetable soup (dinner portion)",
    "section": "Vegetables and sides",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "1 1/2 cups mixed vegetables (carrot, beans, cabbage, pumpkin, tomato, a little onion)",
+        "2 garlic cloves",
+        "1/2 tsp oil (optional)",
+        "2 cups water or dal water",
+        "Salt and pepper",
+        "Lemon"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -1075,7 +1768,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Vegetable soup",
+   "serves": "Dinner portion"
   },
   {
    "id": "palak-paneer",
@@ -1084,7 +1779,21 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 250 g spinach (1 large bunch), 1 green chilli, 2 masala cubes, 100 g paneer, 1/4 tsp garam masala, 1/2 tsp kasuri methi, salt, 2 tbsp milk (optional)."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "250 g spinach (1 large bunch)",
+        "1 green chilli",
+        "2 masala cubes",
+        "100 g paneer",
+        "1/4 tsp garam masala",
+        "1/2 tsp kasuri methi",
+        "Salt",
+        "2 tbsp milk (optional)"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -1114,8 +1823,14 @@
        "sub": []
       }
      ]
+    },
+    {
+     "type": "p",
+     "text": "No masala cubes ready? Make a quick base instead: heat 1 tsp oil, cook 1 chopped onion for 8 minutes until golden, add 1 tsp ginger-garlic paste for 1 minute, then 1/4 tsp turmeric, 1/2 tsp chilli powder and 1 tsp coriander powder for 30 seconds, then 1 pureed tomato for 6 to 8 minutes until thick. Use it wherever the steps say masala cubes."
     }
-   ]
+   ],
+   "name": "Palak paneer",
+   "serves": "1 serving"
   },
   {
    "id": "chicken-curry",
@@ -1124,7 +1839,25 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 120 g skinless boneless chicken (or 150 g with bone), 2 tbsp curd, 1/4 tsp turmeric, 1/2 tsp chilli powder, salt, 1/2 tsp oil, 1 bay leaf, 2 cloves, 1 small cinnamon stick, 3 masala cubes, 1/2 tsp garam masala, coriander."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "120 g skinless boneless chicken (or 150 g with bone)",
+        "2 tbsp curd",
+        "1/4 tsp turmeric",
+        "1/2 tsp chilli powder",
+        "Salt",
+        "1/2 tsp oil",
+        "1 bay leaf",
+        "2 cloves",
+        "1 small cinnamon stick",
+        "3 masala cubes",
+        "1/2 tsp garam masala",
+        "Coriander"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -1158,14 +1891,36 @@
        "sub": []
       }
      ]
+    },
+    {
+     "type": "p",
+     "text": "No masala cubes ready? Make a quick base instead: heat 1 tsp oil, cook 1 chopped onion for 8 minutes until golden, add 1 tsp ginger-garlic paste for 1 minute, then 1/4 tsp turmeric, 1/2 tsp chilli powder and 1 tsp coriander powder for 30 seconds, then 1 pureed tomato for 6 to 8 minutes until thick. Use it wherever the steps say masala cubes."
     }
-   ]
+   ],
+   "name": "Chicken curry",
+   "serves": "1 serving"
   },
   {
    "id": "soya-chunk-curry",
    "title": "Soya chunk curry",
    "section": "Protein mains",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "40 g soya chunks",
+        "Salt",
+        "2 to 3 masala cubes (or the quick base below)",
+        "1/2 cup water",
+        "1/4 tsp garam masala",
+        "Coriander"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -1190,8 +1945,14 @@
        "sub": []
       }
      ]
+    },
+    {
+     "type": "p",
+     "text": "No masala cubes ready? Make a quick base instead: heat 1 tsp oil, cook 1 chopped onion for 8 minutes until golden, add 1 tsp ginger-garlic paste for 1 minute, then 1/4 tsp turmeric, 1/2 tsp chilli powder and 1 tsp coriander powder for 30 seconds, then 1 pureed tomato for 6 to 8 minutes until thick. Use it wherever the steps say masala cubes."
     }
-   ]
+   ],
+   "name": "Soya chunk curry",
+   "serves": "1 serving"
   },
   {
    "id": "grilled-tofu-paneer-chicken-or-fish",
@@ -1200,7 +1961,36 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Marinade for one portion: 2 tbsp thick curd, 1 tsp lemon juice, 1 tsp ginger-garlic paste, 1/2 tsp Kashmiri chilli powder, 1/4 tsp turmeric, 1/4 tsp garam masala, salt."
+     "groups": [
+      {
+       "label": "Protein, pick one",
+       "items": [
+        "200 g firm tofu",
+        "100 g paneer",
+        "120 g boneless chicken thigh or breast",
+        "150 g fish fillets or steaks"
+       ]
+      },
+      {
+       "label": "Marinade",
+       "items": [
+        "2 tbsp thick curd",
+        "1 tsp lemon juice",
+        "1 tsp ginger-garlic paste",
+        "1/2 tsp Kashmiri chilli powder",
+        "1/4 tsp turmeric",
+        "1/4 tsp garam masala",
+        "Salt"
+       ]
+      },
+      {
+       "label": "To cook",
+       "items": [
+        "1/2 tsp oil",
+        "Lemon"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -1236,7 +2026,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Grilled tofu, paneer, chicken or fish",
+   "serves": "1 serving"
   },
   {
    "id": "paneer-tikka-or-chicken-tikka",
@@ -1244,18 +2036,62 @@
    "section": "Protein mains",
    "blocks": [
     {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Main",
+       "items": [
+        "100 g paneer or 120 g boneless chicken",
+        "1/2 onion",
+        "1/2 capsicum"
+       ]
+      },
+      {
+       "label": "Marinade",
+       "items": [
+        "2 tbsp thick curd",
+        "1 tsp lemon juice",
+        "1 tsp ginger-garlic paste",
+        "1/2 tsp Kashmiri chilli powder",
+        "1/4 tsp turmeric",
+        "1/4 tsp garam masala",
+        "Salt",
+        "1/2 tsp besan (for paneer only)"
+       ]
+      },
+      {
+       "label": "To finish",
+       "items": [
+        "A pinch of chaat masala",
+        "Lemon",
+        "1/2 tsp oil (pan method only)"
+       ]
+      },
+      {
+       "label": "Mint chutney",
+       "items": [
+        "A handful of mint",
+        "A handful of coriander",
+        "1 green chilli",
+        "2 tbsp curd",
+        "Salt"
+       ]
+      }
+     ]
+    },
+    {
      "type": "ol",
      "items": [
       {
-       "text": "Use the grilled marinade above. Add 1/2 tsp besan for paneer so it sticks better.",
+       "text": "Mix all the marinade ingredients in a bowl. Add the besan only if you are making paneer, so the coating sticks.",
        "sub": []
       },
       {
-       "text": "Cut 100 g paneer or 120 g boneless chicken into 1 inch cubes. Cut onion and capsicum into squares.",
+       "text": "Cut the paneer or chicken into 1 inch cubes. Cut the onion and capsicum into squares.",
        "sub": []
       },
       {
-       "text": "Marinate 30 minutes for paneer and 1 hour or overnight for chicken.",
+       "text": "Coat everything in the marinade. Rest 30 minutes for paneer, and 1 hour or overnight in the fridge for chicken.",
        "sub": []
       },
       {
@@ -1263,16 +2099,22 @@
        "sub": []
       },
       {
-       "text": "Air fryer at 200 C: paneer 10 to 12 minutes, chicken 15 to 18 minutes, turning halfway. Oven at 220 C: add about 5 minutes. On a pan: cook with 1/2 tsp oil, turning, until charred.",
+       "text": "Air fryer at 200 C: paneer 10 to 12 minutes, chicken 15 to 18 minutes, turning halfway. Oven at 220 C: add about 5 minutes. On a pan: cook with 1/2 tsp oil, turning, until charred. Chicken must have no pink inside.",
        "sub": []
       },
       {
-       "text": "Sprinkle chaat masala and lemon. Serve with mint chutney (blend mint, coriander, green chilli and curd).",
+       "text": "For the chutney, blend mint, coriander, green chilli, curd and salt until smooth.",
+       "sub": []
+      },
+      {
+       "text": "Sprinkle chaat masala and squeeze lemon on the tikka. Serve with the chutney.",
        "sub": []
       }
      ]
     }
-   ]
+   ],
+   "name": "Paneer tikka or chicken tikka",
+   "serves": "1 serving"
   },
   {
    "id": "tofu-bhurji",
@@ -1280,10 +2122,31 @@
    "section": "Protein mains",
    "blocks": [
     {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "200 g firm tofu",
+        "1/2 tsp oil",
+        "1/2 tsp cumin seeds",
+        "1/2 onion",
+        "1 tomato",
+        "1 green chilli",
+        "1/4 tsp turmeric",
+        "1/2 tsp chilli powder",
+        "Salt",
+        "A pinch of black salt (kala namak)",
+        "Coriander"
+       ]
+      }
+     ]
+    },
+    {
      "type": "ol",
      "items": [
       {
-       "text": "Crumble 200 g pressed tofu with your hands.",
+       "text": "Press the tofu: wrap it in a clean towel and put a heavy pan on top for 15 minutes. Then crumble it with your hands.",
        "sub": []
       },
       {
@@ -1304,13 +2167,33 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Tofu bhurji",
+   "serves": "1 serving"
   },
   {
    "id": "egg-bhurji",
    "title": "Egg bhurji",
    "section": "Protein mains",
    "blocks": [
+    {
+     "type": "ing",
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "2 to 3 eggs",
+        "1/2 tsp oil",
+        "1/2 onion",
+        "1/2 tomato",
+        "1 green chilli",
+        "A pinch each of turmeric and chilli powder",
+        "Salt and pepper",
+        "Coriander"
+       ]
+      }
+     ]
+    },
     {
      "type": "ol",
      "items": [
@@ -1332,7 +2215,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Egg bhurji",
+   "serves": "1 serving"
   },
   {
    "id": "mackerel-curry",
@@ -1341,7 +2226,27 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 2 medium mackerel (about 300 g, cleaned and cut into pieces), turmeric and salt for rubbing, tamarind the size of a gooseberry, 1/2 small onion, 2 tbsp grated coconut, 1 1/2 tsp Kashmiri chilli powder, 1 tsp coriander powder, 1/4 tsp turmeric, 3 garlic cloves, 1/2 inch ginger, 1 tsp oil, 1/2 tsp mustard seeds, 8 curry leaves, salt."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "2 medium mackerel (about 300 g, cleaned and cut into pieces)",
+        "Turmeric and salt for rubbing",
+        "Tamarind the size of a gooseberry",
+        "1/2 small onion",
+        "2 tbsp grated coconut",
+        "1 1/2 tsp Kashmiri chilli powder",
+        "1 tsp coriander powder",
+        "1/4 tsp turmeric",
+        "3 garlic cloves",
+        "1/2 inch ginger",
+        "1 tsp oil",
+        "1/2 tsp mustard seeds",
+        "8 curry leaves",
+        "Salt"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -1380,7 +2285,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Mackerel curry",
+   "serves": "2 portions"
   },
   {
    "id": "brown-rice-vegetable-pulao",
@@ -1389,7 +2296,26 @@
    "blocks": [
     {
      "type": "ing",
-     "text": "Ingredients: 50 g brown rice, 1 cup mixed vegetables (carrot, beans, peas, cauliflower), 1/2 onion, 1 tsp oil, 1 bay leaf, 2 cloves, 2 cardamom, 1 small cinnamon stick, 1/2 tsp cumin seeds, 1 tsp ginger-garlic paste, 1 green chilli, a handful of mint, salt."
+     "groups": [
+      {
+       "label": "Ingredients",
+       "items": [
+        "50 g brown rice",
+        "1 cup mixed vegetables (carrot, beans, peas, cauliflower)",
+        "1/2 onion",
+        "1 tsp oil",
+        "1 bay leaf",
+        "2 cloves",
+        "2 cardamom",
+        "1 small cinnamon stick",
+        "1/2 tsp cumin seeds",
+        "1 tsp ginger-garlic paste",
+        "1 green chilli",
+        "A handful of mint",
+        "Salt"
+       ]
+      }
+     ]
     },
     {
      "type": "ol",
@@ -1428,7 +2354,9 @@
       }
      ]
     }
-   ]
+   ],
+   "name": "Brown rice vegetable pulao",
+   "serves": "1 serving"
   },
   {
    "id": "food-safety",
@@ -1445,7 +2373,8 @@
       "Reheat leftovers until steaming hot all the way through."
      ]
     }
-   ]
+   ],
+   "name": "Food safety"
   }
  ]
 }

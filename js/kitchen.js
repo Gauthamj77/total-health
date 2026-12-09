@@ -41,11 +41,11 @@ export const recipeChips = (plan, recipes, text) => {
   if (!ids.length) return '';
   const byId = new Map(recipes.map((r) => [r.id, r]));
   return `<span class="chips">${ids.map((id) => byId.has(id)
-    ? `<a class="chip" href="#recipe-${h(id)}">${h(shortTitle(byId.get(id).title))}</a>`
+    ? `<a class="chip" href="#recipe-${h(id)}">${h(shortTitle(byId.get(id)))}</a>`
     : '').join('')}</span>`;
 };
 
-const shortTitle = (t) => t.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+const shortTitle = (r) => r.name ?? r.title.replace(/\s*\(.*?\)\s*/g, ' ').trim();
 
 /* ---------- Cooking planner ---------- */
 
@@ -153,7 +153,7 @@ export const renderCook = async (view, { plan, settings }) => {
       <div id="recipe-list">
         ${sections.map((s) => `
           <h4 class="sec">${h(s)}</h4>
-          <ul class="rlist">${recipes.filter((r) => r.section === s).map((r) => `<li data-name="${h(r.title.toLowerCase())}"><a href="#recipe-${h(r.id)}">${h(r.title)}</a></li>`).join('')}</ul>`).join('')}
+          <ul class="rlist">${recipes.filter((r) => r.section === s).map((r) => `<li data-name="${h(r.title.toLowerCase())}"><a href="#recipe-${h(r.id)}">${h(r.name ?? r.title)}${r.serves ? ` <span class="muted small">${h(r.serves)}</span>` : ''}</a></li>`).join('')}</ul>`).join('')}
       </div>
     </section>`;
 };
@@ -162,11 +162,23 @@ export const renderCook = async (view, { plan, settings }) => {
 
 const inline = (s) => h(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
-export const renderRecipe = async (view, { plan, settings }, id) => {
+const BACK_LABEL = { today: 'Today', diet: 'Diet plan', cook: 'Cooking planner', shop: 'Groceries', move: 'Move', health: 'Health', settings: 'Settings' };
+
+const ingHtml = (b) => `<div class="ing">${b.groups.map((g) => `
+  ${g.label ? `<h4>${h(g.label)}</h4>` : ''}
+  <ul>${g.items.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>`).join('')}</div>`;
+
+const stepsHtml = (b) => `<ol class="steps">${b.items.map((it) => `<li>${inline(it.text)}${it.sub?.length ? `<ul>${it.sub.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>`;
+
+export const renderRecipe = async (view, { plan, settings }, id, from = null) => {
   const recipes = await loadRecipes();
   const r = recipes.find((x) => x.id === id);
+  // Back goes to the page you came from: the Diet plan, the Cooking planner, and so on.
+  const back = from
+    ? `<button type="button" class="back linklike" data-back="1">‹ Back to ${h(BACK_LABEL[from] ?? 'previous page')}</button>`
+    : '<a href="#cook" class="back">‹ Cooking planner</a>';
   if (!r) {
-    view.innerHTML = '<p>Recipe not found. <a href="#cook">Back to cooking</a></p>';
+    view.innerHTML = `${back}<p>Recipe not found.</p>`;
     return;
   }
   const uses = [];
@@ -177,19 +189,18 @@ export const renderRecipe = async (view, { plan, settings }, id) => {
     }
   }
   const body = r.blocks.map((b) => {
-    if (b.type === 'ing') {
-      const [label, rest] = b.text.split(/:(.*)/s);
-      return `<div class="ing"><b>${h(label)}</b><p>${inline(rest ?? '')}</p></div>`;
-    }
+    if (b.type === 'ing') return ingHtml(b);
+    if (b.type === 'part') return `<h4 class="part">${h(b.text)}</h4>`;
     if (b.type === 'p') return `<p>${inline(b.text)}</p>`;
     if (b.type === 'ul') return `<ul>${b.items.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>`;
-    return `<ol class="steps">${b.items.map((it) => `<li>${inline(it.text)}${it.sub.length ? `<ul>${it.sub.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>`;
+    return stepsHtml(b);
   }).join('');
 
   view.innerHTML = `
-    <a href="#cook" class="back">‹ Cooking planner</a>
+    ${back}
     <p class="tag" style="margin:12px 0 0">${h(r.section)}</p>
-    <h2>${h(r.title)}</h2>
+    <h2 class="rtitle">${h(r.name ?? r.title)}</h2>
+    ${r.serves ? `<p class="rserve">${h(r.serves)}</p>` : ''}
     ${uses.length ? `<p class="muted small">On your menu: ${h(uses.join(', '))}</p>` : ''}
     ${settings.people > 1 ? `<p class="small"><b>Cooking for ${h(settings.people)}:</b> multiply the amounts by ${h(settings.people)}.</p>` : ''}
     <article class="card recipe">${body}</article>`;

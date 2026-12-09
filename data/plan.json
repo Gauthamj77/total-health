@@ -1,1553 +1,1588 @@
 {
-  "version": "2026-12-09c",
-  "source": "Lipid Reset Plan Diet, Badminton and Tests.md",
-  "targets": "Fasting triglycerides under 150 mg/dL, HDL above 40 mg/dL, steady weight of 60 to 62 kg.",
-  "calories": "About 2,300 kcal on badminton days and 2,100 kcal on weekends, with 80 to 95 g of protein and 30 g or more of fiber daily.",
-  "slots": [
-    {
-      "id": "wake",
-      "time": "07:00",
-      "name": "Morning"
-    },
-    {
-      "id": "breakfast",
-      "time": "08:30",
-      "name": "Breakfast"
-    },
-    {
-      "id": "mid",
-      "time": "11:00",
-      "name": "Mid-morning"
-    },
-    {
-      "id": "lunch",
-      "time": "13:30",
-      "name": "Lunch"
-    },
-    {
-      "id": "tea",
-      "time": "16:30",
-      "name": "Evening tea"
-    },
-    {
-      "id": "pre",
-      "time": "17:45",
-      "name": "Pre-badminton"
-    },
-    {
-      "id": "dinner",
-      "time": "20:15",
-      "name": "Dinner"
-    }
+ "version": "2026-12-09c",
+ "source": "Lipid Reset Plan Diet, Badminton and Tests.md",
+ "targets": "Fasting triglycerides under 150 mg/dL, HDL above 40 mg/dL, steady weight of 60 to 62 kg.",
+ "calories": "About 2,300 kcal on badminton days and 2,100 kcal on weekends, with 80 to 95 g of protein and 30 g or more of fiber daily.",
+ "slots": [
+  {
+   "id": "wake",
+   "time": "07:00",
+   "name": "Morning"
+  },
+  {
+   "id": "breakfast",
+   "time": "08:30",
+   "name": "Breakfast"
+  },
+  {
+   "id": "mid",
+   "time": "11:00",
+   "name": "Mid-morning"
+  },
+  {
+   "id": "lunch",
+   "time": "13:30",
+   "name": "Lunch"
+  },
+  {
+   "id": "tea",
+   "time": "16:30",
+   "name": "Evening tea"
+  },
+  {
+   "id": "pre",
+   "time": "17:45",
+   "name": "Pre-badminton"
+  },
+  {
+   "id": "dinner",
+   "time": "20:15",
+   "name": "Dinner"
+  }
+ ],
+ "everyday": {
+  "wake": "Water + psyllium",
+  "mid": "1 fruit + 15 almonds",
+  "tea": "Unsweetened tea + 30 g roasted chana or sprouts",
+  "pre": "1 banana or 2 dates"
+ },
+ "days": {
+  "mon": {
+   "breakfast": {
+    "veg": "Vegetable oats upma + buttermilk",
+    "nonveg": "Vegetable oats upma + 2 eggs"
+   },
+   "lunch": {
+    "veg": "1 cup brown rice, rajma, salad, curd"
+   },
+   "dinner": {
+    "veg": "2 jowar rotis, palak paneer, sabzi",
+    "nonveg": "2 jowar rotis, chicken curry, sabzi"
+   }
+  },
+  "tue": {
+   "breakfast": {
+    "veg": "2 moong dal chillas + curd"
+   },
+   "lunch": {
+    "veg": "2 phulkas, chana masala, beans poriyal, salad"
+   },
+   "dinner": {
+    "veg": "1 cup rice, grilled tofu, stir-fried vegetables",
+    "nonveg": "1 cup rice, grilled fish, stir-fried vegetables"
+   }
+  },
+  "wed": {
+   "breakfast": {
+    "veg": "2 ragi dosas, sambar + paneer bhurji",
+    "nonveg": "2 ragi dosas, sambar + 2 eggs"
+   },
+   "lunch": {
+    "veg": "1 cup rice, sambar, cabbage poriyal, curd"
+   },
+   "dinner": {
+    "veg": "2 phulkas, soya chunk curry, salad",
+    "nonveg": "2 phulkas, chicken curry, salad"
+   }
+  },
+  "thu": {
+   "breakfast": {
+    "veg": "Vegetable poha with peanuts + sprouts",
+    "nonveg": "Vegetable poha with peanuts + 2 boiled eggs"
+   },
+   "lunch": {
+    "veg": "Millet bisi bele bath, raita, salad"
+   },
+   "dinner": {
+    "veg": "2 phulkas, dal, paneer tikka, sabzi",
+    "nonveg": "2 phulkas, dal, grilled chicken, sabzi"
+   }
+  },
+  "fri": {
+   "breakfast": {
+    "veg": "2 besan chillas with vegetables + curd"
+   },
+   "lunch": {
+    "veg": "1 cup rice, dal tadka, sabzi",
+    "nonveg": "1 cup rice, mackerel curry, sabzi"
+   },
+   "dinner": {
+    "veg": "2 multigrain rotis, tofu bhurji, salad",
+    "nonveg": "2 multigrain rotis, egg bhurji, salad"
+   }
+  },
+  "sat": {
+   "breakfast": {
+    "veg": "3 idlis, sambar + sprouts",
+    "nonveg": "3 idlis, sambar + 2 eggs"
+   },
+   "lunch": {
+    "veg": "2 phulkas, chole, salad, curd",
+    "nonveg": "2 phulkas, chicken, salad, curd"
+   },
+   "pre": null,
+   "dinner": {
+    "veg": "Vegetable soup, grilled paneer, sauteed greens",
+    "nonveg": "Vegetable soup, grilled chicken, sauteed greens"
+   }
+  },
+  "sun": {
+   "breakfast": {
+    "veg": "Overnight oats with curd, chia, apple, walnuts"
+   },
+   "lunch": {
+    "veg": "Brown rice vegetable pulao, dal, raita"
+   },
+   "pre": null,
+   "dinner": {
+    "veg": "Dal khichdi (more dal than rice), sabzi, salad"
+   }
+  }
+ },
+ "dayNotes": {
+  "weekday": "Eat dinner within 1 hour of finishing badminton.",
+  "weekend": "No pre-badminton snack today. Use the smaller rice or roti portion at dinner."
+ },
+ "office": {
+  "intro": "Canteen breakfast and lunch replace the home ones. Keep the 7:00 AM, 11:00 AM, 4:30 PM and 5:45 PM items the same, and carry the nuts, fruit and roasted chana from home.",
+  "breakfast": [
+   {
+    "pick": "Best pick: non-veg combo of omelette, 1 toast, grilled tomato, sauteed vegetables, salad, fruit bowl",
+    "tip": "Skip the jam and the juice. The fruit bowl counts as your 11:00 AM fruit, so have only the nuts then."
+   },
+   {
+    "pick": "Other days: 2 idlis, 2 bowls of sambar, chutney",
+    "tip": "Add protein from home: 2 boiled eggs, sprouts or 50 g paneer. 1 to 2 tbsp coconut chutney, or prefer tomato or mint. Skip vada and ghee pongal."
+   }
   ],
-  "everyday": {
-    "wake": "Water + psyllium",
-    "mid": "1 fruit + 15 almonds",
-    "tea": "Unsweetened tea + 30 g roasted chana or sprouts",
-    "pre": "1 banana or 2 dates"
-  },
-  "days": {
-    "mon": {
-      "breakfast": {
-        "veg": "Vegetable oats upma + buttermilk",
-        "nonveg": "Vegetable oats upma + 2 eggs"
-      },
-      "lunch": {
-        "veg": "1 cup brown rice, rajma, salad, curd"
-      },
-      "dinner": {
-        "veg": "2 jowar rotis, palak paneer, sabzi",
-        "nonveg": "2 jowar rotis, chicken curry, sabzi"
-      }
-    },
-    "tue": {
-      "breakfast": {
-        "veg": "2 moong dal chillas + curd"
-      },
-      "lunch": {
-        "veg": "2 phulkas, chana masala, beans poriyal, salad"
-      },
-      "dinner": {
-        "veg": "1 cup rice, grilled tofu, stir-fried vegetables",
-        "nonveg": "1 cup rice, grilled fish, stir-fried vegetables"
-      }
-    },
-    "wed": {
-      "breakfast": {
-        "veg": "2 ragi dosas, sambar + paneer bhurji",
-        "nonveg": "2 ragi dosas, sambar + 2 eggs"
-      },
-      "lunch": {
-        "veg": "1 cup rice, sambar, cabbage poriyal, curd"
-      },
-      "dinner": {
-        "veg": "2 phulkas, soya chunk curry, salad",
-        "nonveg": "2 phulkas, chicken curry, salad"
-      }
-    },
-    "thu": {
-      "breakfast": {
-        "veg": "Vegetable poha with peanuts + sprouts",
-        "nonveg": "Vegetable poha with peanuts + 2 boiled eggs"
-      },
-      "lunch": {
-        "veg": "Millet bisi bele bath, raita, salad"
-      },
-      "dinner": {
-        "veg": "2 phulkas, dal, paneer tikka, sabzi",
-        "nonveg": "2 phulkas, dal, grilled chicken, sabzi"
-      }
-    },
-    "fri": {
-      "breakfast": {
-        "veg": "2 besan chillas with vegetables + curd"
-      },
-      "lunch": {
-        "veg": "1 cup rice, dal tadka, sabzi",
-        "nonveg": "1 cup rice, mackerel curry, sabzi"
-      },
-      "dinner": {
-        "veg": "2 multigrain rotis, tofu bhurji, salad",
-        "nonveg": "2 multigrain rotis, egg bhurji, salad"
-      }
-    },
-    "sat": {
-      "breakfast": {
-        "veg": "3 idlis, sambar + sprouts",
-        "nonveg": "3 idlis, sambar + 2 eggs"
-      },
-      "lunch": {
-        "veg": "2 phulkas, chole, salad, curd",
-        "nonveg": "2 phulkas, chicken, salad, curd"
-      },
-      "pre": null,
-      "dinner": {
-        "veg": "Vegetable soup, grilled paneer, sauteed greens",
-        "nonveg": "Vegetable soup, grilled chicken, sauteed greens"
-      }
-    },
-    "sun": {
-      "breakfast": {
-        "veg": "Overnight oats with curd, chia, apple, walnuts"
-      },
-      "lunch": {
-        "veg": "Brown rice vegetable pulao, dal, raita"
-      },
-      "pre": null,
-      "dinner": {
-        "veg": "Dal khichdi (more dal than rice), sabzi, salad"
-      }
-    }
-  },
-  "dayNotes": {
-    "weekday": "Eat dinner within 1 hour of finishing badminton.",
-    "weekend": "No pre-badminton snack today. Use the smaller rice or roti portion at dinner."
-  },
-  "office": {
-    "intro": "Canteen breakfast and lunch replace the home ones. Keep the 7:00 AM, 11:00 AM, 4:30 PM and 5:45 PM items the same, and carry the nuts, fruit and roasted chana from home.",
-    "breakfast": [
-      {
-        "pick": "Best pick: non-veg combo of omelette, 1 toast, grilled tomato, sauteed vegetables, salad, fruit bowl",
-        "tip": "Skip the jam and the juice. The fruit bowl counts as your 11:00 AM fruit, so have only the nuts then."
-      },
-      {
-        "pick": "Other days: 2 idlis, 2 bowls of sambar, chutney",
-        "tip": "Add protein from home: 2 boiled eggs, sprouts or 50 g paneer. 1 to 2 tbsp coconut chutney, or prefer tomato or mint. Skip vada and ghee pongal."
-      }
-    ],
-    "lunch": [
-      {
-        "pick": "2 plain rotis, dal, a protein item, salad, mint-curd chutney",
-        "tip": "Protein: tandoori or grilled chicken, egg curry, paneer, chana or rajma. Plain roti, not paratha or butter naan. Salad first. If you take rice, 1 cup and 1 roti, not both in full. Skip fried sides, sweets and soft drinks."
-      },
-      {
-        "pick": "Continental: grilled chicken, sauteed vegetables or bean salad, 1 small starch",
-        "tip": "Skip the bread roll or garlic bread. One starch only. Sauce on the side. Clear or lentil soup, not cream soup."
-      }
-    ],
-    "tea": "Without sugar. Skip canteen biscuits and samosas."
-  },
-  "rules": [
-    {
-      "id": "nosugar",
-      "text": "No added sugar, sweets, juice, soft drinks or bakery items"
-    },
-    {
-      "id": "nomaida",
-      "text": "No maida and no deep-fried food"
-    },
-    {
-      "id": "grains",
-      "text": "Max 1 cup rice or 2 phulkas per meal"
-    },
-    {
-      "id": "protein",
-      "text": "Protein at every meal"
-    },
-    {
-      "id": "nuts",
-      "text": "30 g nuts"
-    },
-    {
-      "id": "flax",
-      "text": "1 tbsp ground flaxseed"
-    },
-    {
-      "id": "psyllium",
-      "text": "1 tsp psyllium in water"
-    },
-    {
-      "id": "fruits",
-      "text": "2 whole fruits"
-    },
-    {
-      "id": "oil",
-      "text": "Oil 3 to 4 tsp, ghee max 1 tsp"
-    },
-    {
-      "id": "tea",
-      "text": "Tea or coffee without sugar, max 2 cups"
-    }
+  "lunch": [
+   {
+    "pick": "2 plain rotis, dal, a protein item, salad, mint-curd chutney",
+    "tip": "Protein: tandoori or grilled chicken, egg curry, paneer, chana or rajma. Plain roti, not paratha or butter naan. Salad first. If you take rice, 1 cup and 1 roti, not both in full. Skip fried sides, sweets and soft drinks."
+   },
+   {
+    "pick": "Continental: grilled chicken, sauteed vegetables or bean salad, 1 small starch",
+    "tip": "Skip the bread roll or garlic bread. One starch only. Sauce on the side. Clear or lentil soup, not cream soup."
+   }
   ],
-  "activities": {
-    "mon": [
-      {
-        "time": "08:50",
-        "title": "10 min walk",
-        "kind": "walk"
-      },
-      {
-        "time": "18:30",
-        "title": "Badminton, 1 hr",
-        "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
-        "kind": "badminton"
-      }
-    ],
-    "tue": [
-      {
-        "time": "08:50",
-        "title": "10 min walk",
-        "kind": "walk"
-      },
-      {
-        "time": "18:30",
-        "title": "Badminton, 1 hr",
-        "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
-        "kind": "badminton"
-      }
-    ],
-    "wed": [
-      {
-        "time": "07:15",
-        "title": "Strength training, 25 to 30 min",
-        "detail": "Squat, push, pull and core only",
-        "kind": "strength"
-      },
-      {
-        "time": "18:30",
-        "title": "Badminton, 1 hr",
-        "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
-        "kind": "badminton"
-      }
-    ],
-    "thu": [
-      {
-        "time": "08:50",
-        "title": "10 min walk",
-        "kind": "walk"
-      },
-      {
-        "time": "18:30",
-        "title": "Badminton, 1 hr",
-        "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
-        "kind": "badminton"
-      }
-    ],
-    "fri": [
-      {
-        "time": "08:50",
-        "title": "10 min walk",
-        "kind": "walk"
-      },
-      {
-        "time": "18:30",
-        "title": "Badminton, 1 hr",
-        "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
-        "kind": "badminton"
-      }
-    ],
-    "sat": [
-      {
-        "time": "07:15",
-        "title": "Strength training, 40 to 45 min",
-        "detail": "All 9 exercises, 3 sets each",
-        "kind": "strength"
-      }
-    ],
-    "sun": [
-      {
-        "time": "07:15",
-        "title": "Brisk walk 30 to 45 min + 10 min stretching",
-        "kind": "walk"
-      }
-    ]
+  "tea": "Without sugar. Skip canteen biscuits and samosas."
+ },
+ "rules": [
+  {
+   "id": "nosugar",
+   "text": "No added sugar, sweets, juice, soft drinks or bakery items"
   },
-  "afterMealWalk": "Add a 10 minute walk after lunch and dinner every day.",
-  "nightly": {
-    "sun": {
-      "do": "Move Monday's chicken to the fridge (non-veg). Wash and blanch spinach (veg).",
-      "for": "Mon dinner"
-    },
-    "mon": {
-      "do": "Soak 60 g yellow moong dal. Marinate tofu, or move Tuesday's fish to the fridge.",
-      "for": "Tue breakfast, Tue dinner"
-    },
-    "tue": {
-      "do": "Cook sambar for 2 meals. Move Wednesday's chicken to the fridge.",
-      "for": "Wed breakfast and lunch, Wed dinner"
-    },
-    "wed": {
-      "do": "Marinate paneer for tikka, or move Thursday's chicken to the fridge.",
-      "for": "Thu dinner"
-    },
-    "thu": {
-      "do": "Move mackerel to the fridge (non-veg).",
-      "for": "Fri lunch"
-    },
-    "fri": {
-      "do": "Cook the chole. Check idli batter. Move 2 chicken portions to the fridge.",
-      "for": "Sat breakfast, lunch and dinner"
-    },
-    "sat": {
-      "do": "Make overnight oats. Soak rajma and chana for next week.",
-      "for": "Sun breakfast, next Mon and Tue"
-    }
+  {
+   "id": "nomaida",
+   "text": "No maida and no deep-fried food"
   },
-  "sundayPrep": [
-    "Set curd with 1.5 L toned milk (or buy curd)",
-    "Pressure cook the rajma (Mon lunch) and kabuli chana (Tue lunch), soaked Saturday night",
-    "Make the tomato-onion masala base and freeze it in ice-cube trays",
-    "Make ginger-garlic paste for the week",
-    "Wash and chop vegetables for Mon to Wed (beans, cabbage, carrots, capsicum)",
-    "Start sprouts: soak green moong in the morning, drain at night",
-    "Dry roast, cool and grind flaxseed",
-    "Portion nuts into 7 boxes and roasted chana into 5 boxes of 30 g",
-    "Non-veg: cut chicken into 120 g portions and freeze in labelled bags",
-    "Cook Sunday lunch (pulao) and dinner (khichdi)"
-  ],
-  "weekdayMorning": "About 30 minutes: cook breakfast, then lunch on the same stove. Pack lunch if eating away. Pressure cook rice and dal together (pot-in-pot) to save time.",
-  "recipeLinks": [
-    [
-      "oats upma",
-      "vegetable-oats-upma"
-    ],
-    [
-      "overnight oats",
-      "overnight-oats-with-curd-chia-apple-and-walnuts"
-    ],
-    [
-      "buttermilk",
-      "buttermilk"
-    ],
-    [
-      "\\beggs\\b",
-      "eggs"
-    ],
-    [
-      "egg bhurji",
-      "egg-bhurji"
-    ],
-    [
-      "brown rice vegetable pulao",
-      "brown-rice-vegetable-pulao"
-    ],
-    [
-      "brown rice(?! vegetable)",
-      "brown-rice"
-    ],
-    [
-      "\\b1 cup rice",
-      "white-rice"
-    ],
-    [
-      "rajma",
-      "rajma"
-    ],
-    [
-      "chana masala|\\bchole\\b",
-      "chana-masala-and-chole"
-    ],
-    [
-      "moong dal chilla",
-      "moong-dal-chilla"
-    ],
-    [
-      "besan chilla",
-      "besan-chilla"
-    ],
-    [
-      "ragi dosa",
-      "ragi-dosa"
-    ],
-    [
-      "\\bidli",
-      "idli"
-    ],
-    [
-      "\\bsambar\\b",
-      "sambar"
-    ],
-    [
-      "paneer bhurji",
-      "paneer-bhurji"
-    ],
-    [
-      "tofu bhurji",
-      "tofu-bhurji"
-    ],
-    [
-      "poha",
-      "vegetable-poha-with-peanuts"
-    ],
-    [
-      "sprouts",
-      "sprouts"
-    ],
-    [
-      "phulka|multigrain roti",
-      "phulka"
-    ],
-    [
-      "jowar roti",
-      "jowar-roti"
-    ],
-    [
-      "dal tadka|(?<!moong )\\bdal\\b(?! (tadka|khichdi|chilla))",
-      "dal-tadka"
-    ],
-    [
-      "dal khichdi",
-      "dal-khichdi"
-    ],
-    [
-      "bisi bele bath",
-      "millet-bisi-bele-bath"
-    ],
-    [
-      "beans poriyal",
-      "beans-poriyal"
-    ],
-    [
-      "cabbage poriyal",
-      "cabbage-poriyal"
-    ],
-    [
-      "\\bsabzi\\b",
-      "everyday-dry-sabzi"
-    ],
-    [
-      "stir-fried vegetables",
-      "stir-fried-vegetables"
-    ],
-    [
-      "sauteed greens",
-      "sauteed-greens"
-    ],
-    [
-      "\\bsalad\\b",
-      "salad"
-    ],
-    [
-      "\\braita\\b",
-      "raita"
-    ],
-    [
-      "vegetable soup",
-      "vegetable-soup"
-    ],
-    [
-      "palak paneer",
-      "palak-paneer"
-    ],
-    [
-      "chicken curry|(?<!grilled )\\bchicken,",
-      "chicken-curry"
-    ],
-    [
-      "soya chunk",
-      "soya-chunk-curry"
-    ],
-    [
-      "grilled (tofu|paneer|chicken|fish)",
-      "grilled-tofu-paneer-chicken-or-fish"
-    ],
-    [
-      "tikka",
-      "paneer-tikka-or-chicken-tikka"
-    ],
-    [
-      "mackerel curry",
-      "mackerel-curry"
-    ],
-    [
-      "\\bcurd\\b",
-      "homemade-curd"
-    ]
-  ],
-  "fridgeQuick": [
-    {
-      "name": "Masala cubes",
-      "days": 30,
-      "where": "freezer"
-    },
-    {
-      "name": "Ginger-garlic paste",
-      "days": 7
-    },
-    {
-      "name": "Curd",
-      "days": 4
-    },
-    {
-      "name": "Sambar",
-      "days": 3
-    },
-    {
-      "name": "Rajma",
-      "days": 3
-    },
-    {
-      "name": "Chana or chole",
-      "days": 3
-    },
-    {
-      "name": "Cooked dal",
-      "days": 3
-    },
-    {
-      "name": "Sprouts",
-      "days": 3
-    },
-    {
-      "name": "Ground flaxseed",
-      "days": 7
-    },
-    {
-      "name": "Idli batter",
-      "days": 4
-    },
-    {
-      "name": "Chopped vegetables",
-      "days": 3
-    },
-    {
-      "name": "Cooked rice",
-      "days": 1
-    },
-    {
-      "name": "Overnight oats",
-      "days": 1
-    },
-    {
-      "name": "Marinated chicken or fish",
-      "days": 1
-    }
-  ],
-  "groceries": {
-    "dry": [
-      {
-        "id": "rice",
-        "name": "White rice",
-        "qty": 250,
-        "unit": "g",
-        "tip": "Plain rice, any variety",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "brownrice",
-        "name": "Brown rice",
-        "qty": 150,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "atta",
-        "name": "Whole wheat atta",
-        "qty": 250,
-        "unit": "g",
-        "tip": "Label should say 100% whole wheat",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "multigrain",
-        "name": "Multigrain atta",
-        "qty": 75,
-        "unit": "g",
-        "tip": "First ingredient whole wheat, not maida",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "jowar",
-        "name": "Jowar flour",
-        "qty": 75,
-        "unit": "g",
-        "tip": "Keep in the fridge in summer",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "ragi",
-        "name": "Ragi flour",
-        "qty": 75,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "oats",
-        "name": "Rolled oats",
-        "qty": 120,
-        "unit": "g",
-        "tip": "Plain, not flavoured or instant masala oats",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "poha",
-        "name": "Thick poha",
-        "qty": 60,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "millet",
-        "name": "Foxtail or little millet",
-        "qty": 75,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "besan",
-        "name": "Besan",
-        "qty": 75,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "riceflour",
-        "name": "Rice flour",
-        "qty": 20,
-        "unit": "g",
-        "tip": "For ragi dosa",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "toor",
-        "name": "Toor dal",
-        "qty": 250,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "moong",
-        "name": "Yellow moong dal",
-        "qty": 150,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "greenmoong",
-        "name": "Whole green moong",
-        "qty": 150,
-        "unit": "g",
-        "tip": "For sprouts",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "rajma",
-        "name": "Rajma",
-        "qty": 60,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "kabuli",
-        "name": "Kabuli chana",
-        "qty": 120,
-        "unit": "g",
-        "diet": "all",
-        "qtyNonveg": 60,
-        "scale": true
-      },
-      {
-        "id": "roastedchana",
-        "name": "Roasted chana",
-        "qty": 150,
-        "unit": "g",
-        "tip": "Unsalted, not sugar-coated",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "soya",
-        "name": "Soya chunks",
-        "qty": 40,
-        "unit": "g",
-        "diet": "veg",
-        "scale": true
-      },
-      {
-        "id": "almonds",
-        "name": "Almonds",
-        "qty": 130,
-        "unit": "g",
-        "tip": "Unsalted, not roasted in oil",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "walnuts",
-        "name": "Walnuts",
-        "qty": 60,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "peanuts",
-        "name": "Peanuts",
-        "qty": 30,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "flax",
-        "name": "Flaxseed",
-        "qty": 50,
-        "unit": "g",
-        "tip": "Whole, grind at home",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "chia",
-        "name": "Chia seeds",
-        "qty": 15,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "psyllium",
-        "name": "Psyllium husk (isabgol)",
-        "qty": 35,
-        "unit": "g",
-        "tip": "Plain, no sugar or flavour",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "dates",
-        "name": "Dates",
-        "qty": 10,
-        "unit": "pcs",
-        "tip": "For pre-badminton days without a banana",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "oil",
-        "name": "Cooking oil",
-        "qty": 100,
-        "max": 140,
-        "unit": "ml",
-        "tip": "Rotate mustard, groundnut and rice bran. Avoid vanaspati and palm oil blends",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "ghee",
-        "name": "Ghee",
-        "qty": 35,
-        "unit": "g",
-        "tip": "Up to this much",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "tea",
-        "name": "Tea, coffee",
-        "qty": null,
-        "tip": "As used",
-        "diet": "all",
-        "scale": true
-      }
-    ],
-    "monthlyOnly": [
-      {
-        "id": "soysauce",
-        "name": "Soy sauce (optional)",
-        "qty": 1,
-        "unit": "small bottle",
-        "tip": "Lasts months. Use 1/2 tsp at a time",
-        "diet": "all",
-        "scale": false
-      },
-      {
-        "id": "idlibatter",
-        "name": "For homemade idli batter (optional)",
-        "qty": null,
-        "tip": "2 cups idli rice, 1/2 cup whole urad dal, 1/4 tsp methi seeds per batch. Skip if you buy batter",
-        "diet": "all",
-        "scale": true
-      }
-    ],
-    "spices": [
-      "Mustard seeds",
-      "Cumin seeds",
-      "Split urad dal",
-      "Ajwain",
-      "Turmeric",
-      "Kashmiri red chilli powder",
-      "Dried red chillies",
-      "Coriander powder",
-      "Garam masala",
-      "Sambar powder",
-      "Bisi bele bath powder",
-      "Chana or chole masala",
-      "Amchur",
-      "Chaat masala",
-      "Hing",
-      "Kasuri methi",
-      "Bay leaves",
-      "Cloves",
-      "Green cardamom",
-      "Cinnamon sticks",
-      "Black pepper",
-      "Tamarind",
-      "Salt",
-      "Black salt (kala namak)"
-    ],
-    "fresh": [
-      {
-        "id": "milk",
-        "name": "Toned milk",
-        "qty": 2.5,
-        "unit": "L",
-        "tip": "1.5 L to set curd, 1 L for tea. Or 1 L milk plus 1.5 kg curd",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "paneer",
-        "name": "Paneer",
-        "qty": 400,
-        "unit": "g",
-        "diet": "veg",
-        "scale": true
-      },
-      {
-        "id": "tofu",
-        "name": "Tofu",
-        "qty": 400,
-        "unit": "g",
-        "diet": "veg",
-        "scale": true
-      },
-      {
-        "id": "idli",
-        "name": "Fresh idli batter",
-        "qty": 300,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "onion",
-        "name": "Onions",
-        "qty": 1.5,
-        "unit": "kg",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "tomato",
-        "name": "Tomatoes",
-        "qty": 1.5,
-        "unit": "kg",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "spinach",
-        "name": "Spinach, amaranth or methi",
-        "qty": 2,
-        "unit": "bunches",
-        "tip": "About 500 g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "cabbage",
-        "name": "Cabbage",
-        "qty": 1,
-        "unit": "small",
-        "tip": "About 500 g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "beans",
-        "name": "French beans",
-        "qty": 400,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "carrot",
-        "name": "Carrots",
-        "qty": 1,
-        "unit": "kg",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "capsicum",
-        "name": "Capsicum",
-        "qty": 3,
-        "unit": "pcs",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "cucumber",
-        "name": "Cucumbers",
-        "qty": 8,
-        "unit": "pcs",
-        "tip": "Salads and raita",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "mixveg",
-        "name": "Mixed vegetables",
-        "qty": 1.5,
-        "unit": "kg",
-        "tip": "Bhindi, lauki, cauliflower, drumstick, pumpkin, brinjal, broccoli or mushroom",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "peas",
-        "name": "Green peas",
-        "qty": 200,
-        "unit": "g",
-        "tip": "Frozen is fine",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "ginger",
-        "name": "Ginger",
-        "qty": 100,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "garlic",
-        "name": "Garlic",
-        "qty": 2,
-        "unit": "bulbs",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "chilli",
-        "name": "Green chillies",
-        "qty": 50,
-        "unit": "g",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "coriander",
-        "name": "Coriander",
-        "qty": 2,
-        "unit": "bunches",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "mint",
-        "name": "Mint",
-        "qty": 1,
-        "unit": "bunches",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "curryleaves",
-        "name": "Curry leaves",
-        "qty": 1,
-        "unit": "bunches",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "lemon",
-        "name": "Lemons",
-        "qty": 8,
-        "unit": "pcs",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "coconut",
-        "name": "Grated coconut",
-        "qty": 50,
-        "unit": "g",
-        "tip": "Frozen is fine",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "fruit",
-        "name": "Whole fruits",
-        "qty": 14,
-        "unit": "pcs",
-        "tip": "Guava, apple, orange, pear, papaya. Include 1 apple for Sunday oats",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "banana",
-        "name": "Bananas",
-        "qty": 5,
-        "unit": "pcs",
-        "tip": "Pre-badminton",
-        "diet": "all",
-        "scale": true
-      },
-      {
-        "id": "eggs",
-        "name": "Eggs",
-        "qty": 12,
-        "unit": "pcs",
-        "diet": "nonveg",
-        "scale": true
-      },
-      {
-        "id": "chicken",
-        "name": "Chicken, boneless and skinless",
-        "qty": 600,
-        "unit": "g",
-        "tip": "5 meals of 120 g. Breast or thigh without skin",
-        "diet": "nonveg",
-        "scale": true
-      },
-      {
-        "id": "fish",
-        "name": "Fish for Tuesday",
-        "qty": 150,
-        "unit": "g",
-        "tip": "Clear eyes, firm flesh, no strong smell",
-        "diet": "nonveg",
-        "scale": true
-      },
-      {
-        "id": "mackerel",
-        "name": "Mackerel for Friday",
-        "qty": 2,
-        "unit": "medium",
-        "tip": "About 300 g. Ask the seller to clean it",
-        "diet": "nonveg",
-        "scale": true
-      }
-    ],
-    "labelRules": [
-      "Skip any packet with sugar, maida or refined wheat flour, or hydrogenated fat in the first 3 ingredients",
-      "Skip ready snacks, biscuits, and brown or multigrain bread that lists maida first",
-      "Prefer plain products and add your own spices"
-    ]
+  {
+   "id": "grains",
+   "text": "Max 1 cup rice or 2 phulkas per meal"
   },
-  "badminton": {
-    "pre": [
-      {
-        "text": "Skipping or light jog",
-        "secs": 180
-      },
-      {
-        "text": "Arm circles forward and back, 10 each"
-      },
-      {
-        "text": "Leg swings front-back and side-side, 10 each leg"
-      },
-      {
-        "text": "Walking lunges with a twist, 10 total"
-      },
-      {
-        "text": "Side shuffles and lateral hops",
-        "secs": 60
-      },
-      {
-        "text": "Shadow footwork to all 4 corners",
-        "secs": 120
-      },
-      {
-        "text": "Easy rallies before playing hard",
-        "secs": 120
-      }
-    ],
-    "preNote": "10 minutes, dynamic only. No holding stretches before play.",
-    "post": [
-      {
-        "text": "Slow walk",
-        "secs": 120
-      },
-      {
-        "text": "Calves, each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Hamstrings, each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Quads, each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Hip flexors, each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Glutes (figure-4), each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Chest (doorway)",
-        "secs": 30
-      },
-      {
-        "text": "Shoulder (arm across body), each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Triceps (overhead), each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Wrist and forearm, each side",
-        "secs": 30,
-        "sides": 2
-      },
-      {
-        "text": "Drink 500 ml water. Lemon, a pinch of salt and water on very sweaty days"
-      }
-    ],
-    "postNote": "10 minutes. Hold each stretch 30 seconds.",
-    "warning": "Stop and get urgent care for chest pain or fainting during play."
+  {
+   "id": "protein",
+   "text": "Protein at every meal"
   },
-  "strength": {
-    "note": "3 sets each, rest 60 to 90 seconds. Home: 12 to 15 reps. Gym: 8 to 12 reps with a weight that makes the last 2 reps hard. Add reps or weight each week.",
-    "exercises": [
-      {
-        "id": "squat",
-        "n": 1,
-        "move": "Squat",
-        "home": "Bodyweight squat (hold a filled backpack when easy)",
-        "gym": "Goblet squat or barbell squat"
-      },
-      {
-        "id": "lunge",
-        "n": 2,
-        "move": "Lunge",
-        "home": "Reverse lunge, each leg",
-        "gym": "Dumbbell walking lunge"
-      },
-      {
-        "id": "hinge",
-        "n": 3,
-        "move": "Hip hinge",
-        "home": "Single-leg glute bridge",
-        "gym": "Romanian deadlift"
-      },
-      {
-        "id": "push",
-        "n": 4,
-        "move": "Push",
-        "home": "Push-up (knees if needed)",
-        "gym": "Dumbbell bench press"
-      },
-      {
-        "id": "pull",
-        "n": 5,
-        "move": "Pull",
-        "home": "Doorway or table row, or band row",
-        "gym": "Lat pulldown + seated cable row"
-      },
-      {
-        "id": "shoulders",
-        "n": 6,
-        "move": "Shoulders",
-        "home": "Pike push-up",
-        "gym": "Dumbbell shoulder press"
-      },
-      {
-        "id": "calves",
-        "n": 7,
-        "move": "Calves",
-        "home": "Single-leg calf raise on a step",
-        "gym": "Calf raise machine"
-      },
-      {
-        "id": "core",
-        "n": 8,
-        "move": "Core",
-        "home": "Plank 30 to 45 s + side plank 20 to 30 s",
-        "gym": "Plank + cable woodchop",
-        "timed": true
-      },
-      {
-        "id": "shoulderhealth",
-        "n": 9,
-        "move": "Shoulder health",
-        "home": "Band external rotation (or towel version)",
-        "gym": "Cable external rotation"
-      }
-    ],
-    "short": [
-      "squat",
-      "push",
-      "pull",
-      "core"
-    ],
-    "schedule": {
-      "wed": "short",
-      "sat": "full"
-    }
+  {
+   "id": "nuts",
+   "text": "30 g nuts"
   },
-  "tests": [
-    {
-      "test": "Doctor visit, blood pressure, waist measurement",
-      "weeks": 0,
-      "why": "Review results and family history"
-    },
-    {
-      "test": "Fasting lipid profile",
-      "weeks": 6,
-      "why": "Triglycerides 450, HDL 24"
-    },
-    {
-      "test": "ApoB",
-      "weeks": 6,
-      "why": "Better heart risk marker when triglycerides are high"
-    },
-    {
-      "test": "Lipoprotein(a), once in a lifetime",
-      "weeks": 6,
-      "why": "Inherited heart risk"
-    },
-    {
-      "test": "Fasting glucose + fasting insulin (HOMA-IR)",
-      "weeks": 6,
-      "why": "Insulin resistance"
-    },
-    {
-      "test": "TSH, free T4, anti-TPO",
-      "weeks": 6,
-      "why": "TSH at the upper limit"
-    },
-    {
-      "test": "CBC with ESR",
-      "weeks": 6,
-      "why": "Confirm the cold caused high lymphocytes and ESR"
-    },
-    {
-      "test": "Total protein, albumin, globulin",
-      "weeks": 6,
-      "why": "Confirm the cold caused the high globulin"
-    },
-    {
-      "test": "HbA1c",
-      "weeks": 13,
-      "why": "5.6%, just below prediabetes"
-    },
-    {
-      "test": "Ultrasound abdomen, if your doctor agrees",
-      "weeks": 6,
-      "why": "Fatty liver check"
-    }
+  {
+   "id": "flax",
+   "text": "1 tbsp ground flaxseed"
+  },
+  {
+   "id": "psyllium",
+   "text": "1 tsp psyllium in water"
+  },
+  {
+   "id": "fruits",
+   "text": "2 whole fruits"
+  },
+  {
+   "id": "oil",
+   "text": "Oil 3 to 4 tsp, ghee max 1 tsp"
+  },
+  {
+   "id": "tea",
+   "text": "Tea or coffee without sugar, max 2 cups"
+  }
+ ],
+ "activities": {
+  "mon": [
+   {
+    "time": "08:50",
+    "title": "10 min walk",
+    "kind": "walk"
+   },
+   {
+    "time": "18:30",
+    "title": "Badminton, 1 hr",
+    "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
+    "kind": "badminton"
+   }
   ],
-  "retestPrep": [
-    "Light dinner by 8 PM, then fast 10 to 12 hours, water only",
-    "No hard exercise the day before, no illness in the past 2 weeks",
-    "Same lab, in the morning, for a fair comparison"
+  "tue": [
+   {
+    "time": "08:50",
+    "title": "10 min walk",
+    "kind": "walk"
+   },
+   {
+    "time": "18:30",
+    "title": "Badminton, 1 hr",
+    "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
+    "kind": "badminton"
+   }
   ],
-  "defaultHabits": [
-    {
-      "id": "nosugar",
-      "name": "No added sugar"
-    },
-    {
-      "id": "nuts",
-      "name": "30 g nuts"
-    },
-    {
-      "id": "flax",
-      "name": "Flax + psyllium"
-    },
-    {
-      "id": "fruits",
-      "name": "2 fruits"
-    },
-    {
-      "id": "walk",
-      "name": "10 min walk after meals"
-    },
-    {
-      "id": "sleep",
-      "name": "8 hours sleep"
-    },
-    {
-      "id": "tea",
-      "name": "Tea limit, 2 cups"
-    },
-    {
-      "id": "screen",
-      "name": "No screen 30 min before bed"
-    }
+  "wed": [
+   {
+    "time": "07:15",
+    "title": "Strength training, 25 to 30 min",
+    "detail": "Squat, push, pull and core only",
+    "kind": "strength"
+   },
+   {
+    "time": "18:30",
+    "title": "Badminton, 1 hr",
+    "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
+    "kind": "badminton"
+   }
   ],
-  "labParams": [
-    {
-      "id": "tg",
-      "name": "Triglycerides",
-      "unit": "mg/dL",
-      "re": "triglycerides?|\\bTG\\b",
-      "target": {
-        "lt": 150
-      },
-      "group": "Lipids"
-    },
-    {
-      "id": "hdl",
-      "name": "HDL cholesterol",
-      "unit": "mg/dL",
-      "re": "\\bHDL\\b(?![- ]?ratio)|high density lipoprotein",
-      "target": {
-        "gt": 40
-      },
-      "group": "Lipids"
-    },
-    {
-      "id": "ldl",
-      "name": "LDL cholesterol",
-      "unit": "mg/dL",
-      "re": "(?<!V)\\bLDL\\b(?![- ]?ratio|[- ]?/)|low density lipoprotein",
-      "group": "Lipids"
-    },
-    {
-      "id": "vldl",
-      "name": "VLDL cholesterol",
-      "unit": "mg/dL",
-      "re": "\\bVLDL\\b|very low density",
-      "group": "Lipids"
-    },
-    {
-      "id": "tc",
-      "name": "Total cholesterol",
-      "unit": "mg/dL",
-      "re": "total cholesterol|cholesterol,? total|^\\s*cholesterol\\b(?!.*(hdl|ldl|ratio))",
-      "group": "Lipids"
-    },
-    {
-      "id": "nonhdl",
-      "name": "Non-HDL cholesterol",
-      "unit": "mg/dL",
-      "re": "non[- ]?hdl",
-      "group": "Lipids"
-    },
-    {
-      "id": "apob",
-      "name": "ApoB",
-      "unit": "mg/dL",
-      "re": "apo(lipoprotein)?[- ]?b\\b",
-      "group": "Lipids"
-    },
-    {
-      "id": "lpa",
-      "name": "Lipoprotein(a)",
-      "unit": "nmol/L",
-      "re": "lipoprotein\\s*\\(?a\\)?|\\bLp\\s*\\(a\\)",
-      "group": "Lipids"
-    },
-    {
-      "id": "hba1c",
-      "name": "HbA1c",
-      "unit": "%",
-      "re": "hba1c|glycated|glycosylated",
-      "target": {
-        "lt": 5.7
-      },
-      "group": "Sugar"
-    },
-    {
-      "id": "fbs",
-      "name": "Fasting glucose",
-      "unit": "mg/dL",
-      "re": "fasting (blood )?(glucose|sugar)|glucose,? fasting|\\bFBS\\b|\\bFPG\\b",
-      "target": {
-        "lt": 100
-      },
-      "group": "Sugar"
-    },
-    {
-      "id": "insulin",
-      "name": "Fasting insulin",
-      "unit": "µIU/mL",
-      "re": "insulin",
-      "group": "Sugar"
-    },
-    {
-      "id": "tsh",
-      "name": "TSH",
-      "unit": "µIU/mL",
-      "re": "\\bTSH\\b|thyroid stimulating",
-      "group": "Thyroid"
-    },
-    {
-      "id": "ft4",
-      "name": "Free T4",
-      "unit": "ng/dL",
-      "re": "free t4|\\bFT4\\b|free thyroxine",
-      "group": "Thyroid"
-    },
-    {
-      "id": "tpo",
-      "name": "Anti-TPO",
-      "unit": "IU/mL",
-      "re": "anti[- ]?tpo|thyroid peroxidase",
-      "group": "Thyroid"
-    },
-    {
-      "id": "hb",
-      "name": "Haemoglobin",
-      "unit": "g/dL",
-      "re": "ha?emoglobin(?! a1c)|\\bHb\\b(?!a1c)",
-      "group": "Blood count"
-    },
-    {
-      "id": "wbc",
-      "name": "Total WBC count",
-      "unit": "/µL",
-      "re": "total (wbc|leu[ck]ocyte)|\\bWBC\\b|\\bTLC\\b",
-      "group": "Blood count"
-    },
-    {
-      "id": "lymph",
-      "name": "Lymphocytes",
-      "unit": "%",
-      "re": "lymphocytes?(?! abs)",
-      "group": "Blood count"
-    },
-    {
-      "id": "plt",
-      "name": "Platelets",
-      "unit": "/µL",
-      "re": "platelet",
-      "group": "Blood count"
-    },
-    {
-      "id": "esr",
-      "name": "ESR",
-      "unit": "mm/hr",
-      "re": "\\bESR\\b|erythrocyte sedimentation",
-      "group": "Blood count"
-    },
-    {
-      "id": "tp",
-      "name": "Total protein",
-      "unit": "g/dL",
-      "re": "total protein|protein,? total",
-      "group": "Proteins"
-    },
-    {
-      "id": "alb",
-      "name": "Albumin",
-      "unit": "g/dL",
-      "re": "albumin(?!\\s*/)",
-      "group": "Proteins"
-    },
-    {
-      "id": "glob",
-      "name": "Globulin",
-      "unit": "g/dL",
-      "re": "globulin(?!\\s*ratio)",
-      "group": "Proteins"
-    },
-    {
-      "id": "alt",
-      "name": "ALT (SGPT)",
-      "unit": "U/L",
-      "re": "\\bALT\\b|SGPT",
-      "group": "Liver and kidney"
-    },
-    {
-      "id": "ast",
-      "name": "AST (SGOT)",
-      "unit": "U/L",
-      "re": "\\bAST\\b|SGOT",
-      "group": "Liver and kidney"
-    },
-    {
-      "id": "creat",
-      "name": "Creatinine",
-      "unit": "mg/dL",
-      "re": "creatinine",
-      "group": "Liver and kidney"
-    },
-    {
-      "id": "ua",
-      "name": "Uric acid",
-      "unit": "mg/dL",
-      "re": "uric acid",
-      "group": "Liver and kidney"
-    },
-    {
-      "id": "vitd",
-      "name": "Vitamin D",
-      "unit": "ng/mL",
-      "re": "vitamin d|25[- ]?oh|25[- ]?hydroxy",
-      "group": "Vitamins"
-    },
-    {
-      "id": "b12",
-      "name": "Vitamin B12",
-      "unit": "pg/mL",
-      "re": "vitamin b ?12|cobalamin",
-      "group": "Vitamins"
-    }
+  "thu": [
+   {
+    "time": "08:50",
+    "title": "10 min walk",
+    "kind": "walk"
+   },
+   {
+    "time": "18:30",
+    "title": "Badminton, 1 hr",
+    "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
+    "kind": "badminton"
+   }
+  ],
+  "fri": [
+   {
+    "time": "08:50",
+    "title": "10 min walk",
+    "kind": "walk"
+   },
+   {
+    "time": "18:30",
+    "title": "Badminton, 1 hr",
+    "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after",
+    "kind": "badminton"
+   }
+  ],
+  "sat": [
+   {
+    "time": "07:15",
+    "title": "Strength training, 40 to 45 min",
+    "detail": "All 9 exercises, 3 sets each",
+    "kind": "strength"
+   }
+  ],
+  "sun": [
+   {
+    "time": "07:15",
+    "title": "Brisk walk 30 to 45 min + 10 min stretching",
+    "kind": "walk"
+   }
   ]
+ },
+ "afterMealWalk": "Add a 10 minute walk after lunch and dinner every day.",
+ "nightly": {
+  "sun": {
+   "do": "Move Monday's chicken to the fridge (non-veg). Wash and blanch spinach (veg).",
+   "for": "Mon dinner"
+  },
+  "mon": {
+   "do": "Soak 60 g yellow moong dal. Marinate tofu, or move Tuesday's fish to the fridge.",
+   "for": "Tue breakfast, Tue dinner"
+  },
+  "tue": {
+   "do": "Cook sambar for 2 meals. Move Wednesday's chicken to the fridge.",
+   "for": "Wed breakfast and lunch, Wed dinner"
+  },
+  "wed": {
+   "do": "Marinate paneer for tikka, or move Thursday's chicken to the fridge.",
+   "for": "Thu dinner"
+  },
+  "thu": {
+   "do": "Move mackerel to the fridge (non-veg).",
+   "for": "Fri lunch"
+  },
+  "fri": {
+   "do": "Cook the chole. Check idli batter. Move 2 chicken portions to the fridge.",
+   "for": "Sat breakfast, lunch and dinner"
+  },
+  "sat": {
+   "do": "Make overnight oats. Soak rajma and chana for next week.",
+   "for": "Sun breakfast, next Mon and Tue"
+  }
+ },
+ "sundayPrep": [
+  "Set curd with 1.5 L toned milk (or buy curd)",
+  "Pressure cook the rajma (Mon lunch) and kabuli chana (Tue lunch), soaked Saturday night",
+  "Make the tomato-onion masala base and freeze it in ice-cube trays",
+  "Make ginger-garlic paste for the week",
+  "Wash and chop vegetables for Mon to Wed (beans, cabbage, carrots, capsicum)",
+  "Start sprouts: soak green moong in the morning, drain at night",
+  "Dry roast, cool and grind flaxseed",
+  "Portion nuts into 7 boxes and roasted chana into 5 boxes of 30 g",
+  "Non-veg: cut chicken into 120 g portions and freeze in labelled bags",
+  "Cook Sunday lunch (pulao) and dinner (khichdi)"
+ ],
+ "weekdayMorning": "About 30 minutes: cook breakfast, then lunch on the same stove. Pack lunch if eating away. Pressure cook rice and dal together (pot-in-pot) to save time.",
+ "recipeLinks": [
+  [
+   "oats upma",
+   "vegetable-oats-upma"
+  ],
+  [
+   "overnight oats",
+   "overnight-oats-with-curd-chia-apple-and-walnuts"
+  ],
+  [
+   "buttermilk",
+   "buttermilk"
+  ],
+  [
+   "\\beggs\\b",
+   "eggs"
+  ],
+  [
+   "egg bhurji",
+   "egg-bhurji"
+  ],
+  [
+   "brown rice vegetable pulao",
+   "brown-rice-vegetable-pulao"
+  ],
+  [
+   "brown rice(?! vegetable)",
+   "brown-rice"
+  ],
+  [
+   "\\b1 cup rice",
+   "white-rice"
+  ],
+  [
+   "rajma",
+   "rajma"
+  ],
+  [
+   "chana masala|\\bchole\\b",
+   "chana-masala-and-chole"
+  ],
+  [
+   "moong dal chilla",
+   "moong-dal-chilla"
+  ],
+  [
+   "besan chilla",
+   "besan-chilla"
+  ],
+  [
+   "ragi dosa",
+   "ragi-dosa"
+  ],
+  [
+   "\\bidli",
+   "idli"
+  ],
+  [
+   "\\bsambar\\b",
+   "sambar"
+  ],
+  [
+   "paneer bhurji",
+   "paneer-bhurji"
+  ],
+  [
+   "tofu bhurji",
+   "tofu-bhurji"
+  ],
+  [
+   "poha",
+   "vegetable-poha-with-peanuts"
+  ],
+  [
+   "sprouts",
+   "sprouts"
+  ],
+  [
+   "phulka|multigrain roti",
+   "phulka"
+  ],
+  [
+   "jowar roti",
+   "jowar-roti"
+  ],
+  [
+   "dal tadka|(?<!moong )\\bdal\\b(?! (tadka|khichdi|chilla))",
+   "dal-tadka"
+  ],
+  [
+   "dal khichdi",
+   "dal-khichdi"
+  ],
+  [
+   "bisi bele bath",
+   "millet-bisi-bele-bath"
+  ],
+  [
+   "beans poriyal",
+   "beans-poriyal"
+  ],
+  [
+   "cabbage poriyal",
+   "cabbage-poriyal"
+  ],
+  [
+   "\\bsabzi\\b",
+   "everyday-dry-sabzi"
+  ],
+  [
+   "stir-fried vegetables",
+   "stir-fried-vegetables"
+  ],
+  [
+   "sauteed greens",
+   "sauteed-greens"
+  ],
+  [
+   "\\bsalad\\b",
+   "salad"
+  ],
+  [
+   "\\braita\\b",
+   "raita"
+  ],
+  [
+   "vegetable soup",
+   "vegetable-soup"
+  ],
+  [
+   "palak paneer",
+   "palak-paneer"
+  ],
+  [
+   "chicken curry|(?<!grilled )\\bchicken,",
+   "chicken-curry"
+  ],
+  [
+   "soya chunk",
+   "soya-chunk-curry"
+  ],
+  [
+   "grilled (tofu|paneer|chicken|fish)",
+   "grilled-tofu-paneer-chicken-or-fish"
+  ],
+  [
+   "tikka",
+   "paneer-tikka-or-chicken-tikka"
+  ],
+  [
+   "mackerel curry",
+   "mackerel-curry"
+  ],
+  [
+   "\\bcurd\\b",
+   "homemade-curd"
+  ]
+ ],
+ "fridgeQuick": [
+  {
+   "name": "Masala cubes",
+   "days": 30,
+   "where": "freezer"
+  },
+  {
+   "name": "Ginger-garlic paste",
+   "days": 7
+  },
+  {
+   "name": "Curd",
+   "days": 4
+  },
+  {
+   "name": "Sambar",
+   "days": 3
+  },
+  {
+   "name": "Rajma",
+   "days": 3
+  },
+  {
+   "name": "Chana or chole",
+   "days": 3
+  },
+  {
+   "name": "Cooked dal",
+   "days": 3
+  },
+  {
+   "name": "Sprouts",
+   "days": 3
+  },
+  {
+   "name": "Ground flaxseed",
+   "days": 7
+  },
+  {
+   "name": "Idli batter",
+   "days": 4
+  },
+  {
+   "name": "Chopped vegetables",
+   "days": 3
+  },
+  {
+   "name": "Cooked rice",
+   "days": 1
+  },
+  {
+   "name": "Overnight oats",
+   "days": 1
+  },
+  {
+   "name": "Marinated chicken or fish",
+   "days": 1
+  }
+ ],
+ "groceries": {
+  "dry": [
+   {
+    "id": "rice",
+    "name": "White rice",
+    "qty": 250,
+    "unit": "g",
+    "tip": "Plain rice, any variety",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "brownrice",
+    "name": "Brown rice",
+    "qty": 150,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "atta",
+    "name": "Whole wheat atta",
+    "qty": 250,
+    "unit": "g",
+    "tip": "Label should say 100% whole wheat",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "multigrain",
+    "name": "Multigrain atta",
+    "qty": 75,
+    "unit": "g",
+    "tip": "First ingredient whole wheat, not maida",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "jowar",
+    "name": "Jowar flour",
+    "qty": 75,
+    "unit": "g",
+    "tip": "Keep in the fridge in summer",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "ragi",
+    "name": "Ragi flour",
+    "qty": 75,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "oats",
+    "name": "Rolled oats",
+    "qty": 120,
+    "unit": "g",
+    "tip": "Plain, not flavoured or instant masala oats",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "poha",
+    "name": "Thick poha",
+    "qty": 60,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "millet",
+    "name": "Foxtail or little millet",
+    "qty": 75,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "besan",
+    "name": "Besan",
+    "qty": 75,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "riceflour",
+    "name": "Rice flour",
+    "qty": 20,
+    "unit": "g",
+    "tip": "For ragi dosa",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "toor",
+    "name": "Toor dal",
+    "qty": 250,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "moong",
+    "name": "Yellow moong dal",
+    "qty": 150,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "greenmoong",
+    "name": "Whole green moong",
+    "qty": 150,
+    "unit": "g",
+    "tip": "For sprouts",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "rajma",
+    "name": "Rajma",
+    "qty": 60,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "kabuli",
+    "name": "Kabuli chana",
+    "qty": 120,
+    "unit": "g",
+    "diet": "all",
+    "qtyNonveg": 60,
+    "scale": true
+   },
+   {
+    "id": "roastedchana",
+    "name": "Roasted chana",
+    "qty": 150,
+    "unit": "g",
+    "tip": "Unsalted, not sugar-coated",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "soya",
+    "name": "Soya chunks",
+    "qty": 40,
+    "unit": "g",
+    "diet": "veg",
+    "scale": true
+   },
+   {
+    "id": "almonds",
+    "name": "Almonds",
+    "qty": 130,
+    "unit": "g",
+    "tip": "Unsalted, not roasted in oil",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "walnuts",
+    "name": "Walnuts",
+    "qty": 60,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "peanuts",
+    "name": "Peanuts",
+    "qty": 30,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "flax",
+    "name": "Flaxseed",
+    "qty": 50,
+    "unit": "g",
+    "tip": "Whole, grind at home",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "chia",
+    "name": "Chia seeds",
+    "qty": 15,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "psyllium",
+    "name": "Psyllium husk (isabgol)",
+    "qty": 35,
+    "unit": "g",
+    "tip": "Plain, no sugar or flavour",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "dates",
+    "name": "Dates",
+    "qty": 10,
+    "unit": "pcs",
+    "tip": "For pre-badminton days without a banana",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "oil",
+    "name": "Cooking oil",
+    "qty": 100,
+    "max": 140,
+    "unit": "ml",
+    "tip": "Rotate mustard, groundnut and rice bran. Avoid vanaspati and palm oil blends",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "ghee",
+    "name": "Ghee",
+    "qty": 35,
+    "unit": "g",
+    "tip": "Up to this much",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "tea",
+    "name": "Tea, coffee",
+    "qty": null,
+    "tip": "As used",
+    "diet": "all",
+    "scale": true
+   }
+  ],
+  "monthlyOnly": [
+   {
+    "id": "soysauce",
+    "name": "Soy sauce (optional)",
+    "qty": 1,
+    "unit": "small bottle",
+    "tip": "Lasts months. Use 1/2 tsp at a time",
+    "diet": "all",
+    "scale": false
+   },
+   {
+    "id": "idlibatter",
+    "name": "For homemade idli batter (optional)",
+    "qty": null,
+    "tip": "2 cups idli rice, 1/2 cup whole urad dal, 1/4 tsp methi seeds per batch. Skip if you buy batter",
+    "diet": "all",
+    "scale": true
+   }
+  ],
+  "spices": [
+   "Mustard seeds",
+   "Cumin seeds",
+   "Split urad dal",
+   "Ajwain",
+   "Turmeric",
+   "Kashmiri red chilli powder",
+   "Dried red chillies",
+   "Coriander powder",
+   "Garam masala",
+   "Sambar powder",
+   "Bisi bele bath powder",
+   "Chana or chole masala",
+   "Amchur",
+   "Chaat masala",
+   "Hing",
+   "Kasuri methi",
+   "Bay leaves",
+   "Cloves",
+   "Green cardamom",
+   "Cinnamon sticks",
+   "Black pepper",
+   "Tamarind",
+   "Salt",
+   "Black salt (kala namak)"
+  ],
+  "fresh": [
+   {
+    "id": "milk",
+    "name": "Toned milk",
+    "qty": 2.5,
+    "unit": "L",
+    "tip": "1.5 L to set curd, 1 L for tea. Or 1 L milk plus 1.5 kg curd",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "paneer",
+    "name": "Paneer",
+    "qty": 400,
+    "unit": "g",
+    "diet": "veg",
+    "scale": true
+   },
+   {
+    "id": "tofu",
+    "name": "Tofu",
+    "qty": 400,
+    "unit": "g",
+    "diet": "veg",
+    "scale": true
+   },
+   {
+    "id": "idli",
+    "name": "Fresh idli batter",
+    "qty": 300,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "onion",
+    "name": "Onions",
+    "qty": 1.5,
+    "unit": "kg",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "tomato",
+    "name": "Tomatoes",
+    "qty": 1.5,
+    "unit": "kg",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "spinach",
+    "name": "Spinach, amaranth or methi",
+    "qty": 2,
+    "unit": "bunches",
+    "tip": "About 500 g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "qty": 1,
+    "unit": "small",
+    "tip": "About 500 g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "beans",
+    "name": "French beans",
+    "qty": 400,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "carrot",
+    "name": "Carrots",
+    "qty": 1,
+    "unit": "kg",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "capsicum",
+    "name": "Capsicum",
+    "qty": 3,
+    "unit": "pcs",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "cucumber",
+    "name": "Cucumbers",
+    "qty": 8,
+    "unit": "pcs",
+    "tip": "Salads and raita",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "mixveg",
+    "name": "Mixed vegetables",
+    "qty": 1.5,
+    "unit": "kg",
+    "tip": "Bhindi, lauki, cauliflower, drumstick, pumpkin, brinjal, broccoli or mushroom",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "peas",
+    "name": "Green peas",
+    "qty": 200,
+    "unit": "g",
+    "tip": "Frozen is fine",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "ginger",
+    "name": "Ginger",
+    "qty": 100,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "garlic",
+    "name": "Garlic",
+    "qty": 2,
+    "unit": "bulbs",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "chilli",
+    "name": "Green chillies",
+    "qty": 50,
+    "unit": "g",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "coriander",
+    "name": "Coriander",
+    "qty": 2,
+    "unit": "bunches",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "mint",
+    "name": "Mint",
+    "qty": 1,
+    "unit": "bunches",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "curryleaves",
+    "name": "Curry leaves",
+    "qty": 1,
+    "unit": "bunches",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "lemon",
+    "name": "Lemons",
+    "qty": 8,
+    "unit": "pcs",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "coconut",
+    "name": "Grated coconut",
+    "qty": 50,
+    "unit": "g",
+    "tip": "Frozen is fine",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "fruit",
+    "name": "Whole fruits",
+    "qty": 14,
+    "unit": "pcs",
+    "tip": "Guava, apple, orange, pear, papaya. Include 1 apple for Sunday oats",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "banana",
+    "name": "Bananas",
+    "qty": 5,
+    "unit": "pcs",
+    "tip": "Pre-badminton",
+    "diet": "all",
+    "scale": true
+   },
+   {
+    "id": "eggs",
+    "name": "Eggs",
+    "qty": 12,
+    "unit": "pcs",
+    "diet": "nonveg",
+    "scale": true
+   },
+   {
+    "id": "chicken",
+    "name": "Chicken, boneless and skinless",
+    "qty": 600,
+    "unit": "g",
+    "tip": "5 meals of 120 g. Breast or thigh without skin",
+    "diet": "nonveg",
+    "scale": true
+   },
+   {
+    "id": "fish",
+    "name": "Fish for Tuesday",
+    "qty": 150,
+    "unit": "g",
+    "tip": "Clear eyes, firm flesh, no strong smell",
+    "diet": "nonveg",
+    "scale": true
+   },
+   {
+    "id": "mackerel",
+    "name": "Mackerel for Friday",
+    "qty": 2,
+    "unit": "medium",
+    "tip": "About 300 g. Ask the seller to clean it",
+    "diet": "nonveg",
+    "scale": true
+   }
+  ],
+  "labelRules": [
+   "Skip any packet with sugar, maida or refined wheat flour, or hydrogenated fat in the first 3 ingredients",
+   "Skip ready snacks, biscuits, and brown or multigrain bread that lists maida first",
+   "Prefer plain products and add your own spices"
+  ]
+ },
+ "badminton": {
+  "pre": [
+   {
+    "text": "Skipping or light jog",
+    "secs": 180,
+    "guide": "jog"
+   },
+   {
+    "text": "Arm circles forward and back, 10 each",
+    "guide": "armcircles"
+   },
+   {
+    "text": "Leg swings front-back and side-side, 10 each leg",
+    "guide": "legswings"
+   },
+   {
+    "text": "Walking lunges with a twist, 10 total",
+    "guide": "lungetwist"
+   },
+   {
+    "text": "Side shuffles and lateral hops",
+    "secs": 60,
+    "guide": "shuffle"
+   },
+   {
+    "text": "Shadow footwork to all 4 corners",
+    "secs": 120,
+    "guide": "footwork"
+   },
+   {
+    "text": "Easy rallies before playing hard",
+    "secs": 120,
+    "guide": "rally"
+   }
+  ],
+  "preNote": "10 minutes, dynamic only. No holding stretches before play.",
+  "post": [
+   {
+    "text": "Slow walk",
+    "secs": 120,
+    "guide": "walk"
+   },
+   {
+    "text": "Calves, each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "calf"
+   },
+   {
+    "text": "Hamstrings, each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "hamstring"
+   },
+   {
+    "text": "Quads, each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "quad"
+   },
+   {
+    "text": "Hip flexors, each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "hipflexor"
+   },
+   {
+    "text": "Glutes (figure-4), each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "figure4"
+   },
+   {
+    "text": "Chest (doorway)",
+    "secs": 30,
+    "guide": "chest"
+   },
+   {
+    "text": "Shoulder (arm across body), each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "crossbody"
+   },
+   {
+    "text": "Triceps (overhead), each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "triceps"
+   },
+   {
+    "text": "Wrist and forearm, each side",
+    "secs": 30,
+    "sides": 2,
+    "guide": "wrist"
+   },
+   {
+    "text": "Drink 500 ml water. Lemon, a pinch of salt and water on very sweaty days"
+   }
+  ],
+  "postNote": "10 minutes. Hold each stretch 30 seconds.",
+  "warning": "Stop and get urgent care for chest pain or fainting during play."
+ },
+ "strength": {
+  "note": "3 sets each, rest 60 to 90 seconds. Home: 12 to 15 reps. Gym: 8 to 12 reps with a weight that makes the last 2 reps hard. Add reps or weight each week.",
+  "exercises": [
+   {
+    "id": "squat",
+    "n": 1,
+    "move": "Squat",
+    "home": "Bodyweight squat (hold a filled backpack when easy)",
+    "gym": "Goblet squat or barbell squat",
+    "guideHome": "squat",
+    "guideGym": "gobletsquat"
+   },
+   {
+    "id": "lunge",
+    "n": 2,
+    "move": "Lunge",
+    "home": "Reverse lunge, each leg",
+    "gym": "Dumbbell walking lunge",
+    "guideHome": "revlunge",
+    "guideGym": "dblunge"
+   },
+   {
+    "id": "hinge",
+    "n": 3,
+    "move": "Hip hinge",
+    "home": "Single-leg glute bridge",
+    "gym": "Romanian deadlift",
+    "guideHome": "bridge",
+    "guideGym": "rdl"
+   },
+   {
+    "id": "push",
+    "n": 4,
+    "move": "Push",
+    "home": "Push-up (knees if needed)",
+    "gym": "Dumbbell bench press",
+    "guideHome": "pushup",
+    "guideGym": "bench"
+   },
+   {
+    "id": "pull",
+    "n": 5,
+    "move": "Pull",
+    "home": "Doorway or table row, or band row",
+    "gym": "Lat pulldown + seated cable row",
+    "guideHome": "tablerow",
+    "guideGym": "pulldown"
+   },
+   {
+    "id": "shoulders",
+    "n": 6,
+    "move": "Shoulders",
+    "home": "Pike push-up",
+    "gym": "Dumbbell shoulder press",
+    "guideHome": "pike",
+    "guideGym": "dbpress"
+   },
+   {
+    "id": "calves",
+    "n": 7,
+    "move": "Calves",
+    "home": "Single-leg calf raise on a step",
+    "gym": "Calf raise machine",
+    "guideHome": "calfstep",
+    "guideGym": "calfmachine"
+   },
+   {
+    "id": "core",
+    "n": 8,
+    "move": "Core",
+    "home": "Plank 30 to 45 s + side plank 20 to 30 s",
+    "gym": "Plank + cable woodchop",
+    "timed": true,
+    "guideHome": "plank",
+    "guideGym": "woodchop"
+   },
+   {
+    "id": "shoulderhealth",
+    "n": 9,
+    "move": "Shoulder health",
+    "home": "Band external rotation (or towel version)",
+    "gym": "Cable external rotation",
+    "guideHome": "extrot",
+    "guideGym": "cableextrot"
+   }
+  ],
+  "short": [
+   "squat",
+   "push",
+   "pull",
+   "core"
+  ],
+  "schedule": {
+   "wed": "short",
+   "sat": "full"
+  }
+ },
+ "tests": [
+  {
+   "test": "Doctor visit, blood pressure, waist measurement",
+   "weeks": 0,
+   "why": "Review results and family history"
+  },
+  {
+   "test": "Fasting lipid profile",
+   "weeks": 6,
+   "why": "Triglycerides 450, HDL 24"
+  },
+  {
+   "test": "ApoB",
+   "weeks": 6,
+   "why": "Better heart risk marker when triglycerides are high"
+  },
+  {
+   "test": "Lipoprotein(a), once in a lifetime",
+   "weeks": 6,
+   "why": "Inherited heart risk"
+  },
+  {
+   "test": "Fasting glucose + fasting insulin (HOMA-IR)",
+   "weeks": 6,
+   "why": "Insulin resistance"
+  },
+  {
+   "test": "TSH, free T4, anti-TPO",
+   "weeks": 6,
+   "why": "TSH at the upper limit"
+  },
+  {
+   "test": "CBC with ESR",
+   "weeks": 6,
+   "why": "Confirm the cold caused high lymphocytes and ESR"
+  },
+  {
+   "test": "Total protein, albumin, globulin",
+   "weeks": 6,
+   "why": "Confirm the cold caused the high globulin"
+  },
+  {
+   "test": "HbA1c",
+   "weeks": 13,
+   "why": "5.6%, just below prediabetes"
+  },
+  {
+   "test": "Ultrasound abdomen, if your doctor agrees",
+   "weeks": 6,
+   "why": "Fatty liver check"
+  }
+ ],
+ "retestPrep": [
+  "Light dinner by 8 PM, then fast 10 to 12 hours, water only",
+  "No hard exercise the day before, no illness in the past 2 weeks",
+  "Same lab, in the morning, for a fair comparison"
+ ],
+ "defaultHabits": [
+  {
+   "id": "nosugar",
+   "name": "No added sugar"
+  },
+  {
+   "id": "nuts",
+   "name": "30 g nuts"
+  },
+  {
+   "id": "flax",
+   "name": "Flax + psyllium"
+  },
+  {
+   "id": "fruits",
+   "name": "2 fruits"
+  },
+  {
+   "id": "walk",
+   "name": "10 min walk after meals"
+  },
+  {
+   "id": "sleep",
+   "name": "8 hours sleep"
+  },
+  {
+   "id": "tea",
+   "name": "Tea limit, 2 cups"
+  },
+  {
+   "id": "screen",
+   "name": "No screen 30 min before bed"
+  }
+ ],
+ "labParams": [
+  {
+   "id": "tg",
+   "name": "Triglycerides",
+   "unit": "mg/dL",
+   "re": "triglycerides?|\\bTG\\b",
+   "target": {
+    "lt": 150
+   },
+   "group": "Lipids"
+  },
+  {
+   "id": "hdl",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "re": "\\bHDL\\b(?![- ]?ratio)|high density lipoprotein",
+   "target": {
+    "gt": 40
+   },
+   "group": "Lipids"
+  },
+  {
+   "id": "ldl",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "re": "(?<!V)\\bLDL\\b(?![- ]?ratio|[- ]?/)|low density lipoprotein",
+   "group": "Lipids"
+  },
+  {
+   "id": "vldl",
+   "name": "VLDL cholesterol",
+   "unit": "mg/dL",
+   "re": "\\bVLDL\\b|very low density",
+   "group": "Lipids"
+  },
+  {
+   "id": "tc",
+   "name": "Total cholesterol",
+   "unit": "mg/dL",
+   "re": "total cholesterol|cholesterol,? total|^\\s*cholesterol\\b(?!.*(hdl|ldl|ratio))",
+   "group": "Lipids"
+  },
+  {
+   "id": "nonhdl",
+   "name": "Non-HDL cholesterol",
+   "unit": "mg/dL",
+   "re": "non[- ]?hdl",
+   "group": "Lipids"
+  },
+  {
+   "id": "apob",
+   "name": "ApoB",
+   "unit": "mg/dL",
+   "re": "apo(lipoprotein)?[- ]?b\\b",
+   "group": "Lipids"
+  },
+  {
+   "id": "lpa",
+   "name": "Lipoprotein(a)",
+   "unit": "nmol/L",
+   "re": "lipoprotein\\s*\\(?a\\)?|\\bLp\\s*\\(a\\)",
+   "group": "Lipids"
+  },
+  {
+   "id": "hba1c",
+   "name": "HbA1c",
+   "unit": "%",
+   "re": "hba1c|glycated|glycosylated",
+   "target": {
+    "lt": 5.7
+   },
+   "group": "Sugar"
+  },
+  {
+   "id": "fbs",
+   "name": "Fasting glucose",
+   "unit": "mg/dL",
+   "re": "fasting (blood )?(glucose|sugar)|glucose,? fasting|\\bFBS\\b|\\bFPG\\b",
+   "target": {
+    "lt": 100
+   },
+   "group": "Sugar"
+  },
+  {
+   "id": "insulin",
+   "name": "Fasting insulin",
+   "unit": "µIU/mL",
+   "re": "insulin",
+   "group": "Sugar"
+  },
+  {
+   "id": "tsh",
+   "name": "TSH",
+   "unit": "µIU/mL",
+   "re": "\\bTSH\\b|thyroid stimulating",
+   "group": "Thyroid"
+  },
+  {
+   "id": "ft4",
+   "name": "Free T4",
+   "unit": "ng/dL",
+   "re": "free t4|\\bFT4\\b|free thyroxine",
+   "group": "Thyroid"
+  },
+  {
+   "id": "tpo",
+   "name": "Anti-TPO",
+   "unit": "IU/mL",
+   "re": "anti[- ]?tpo|thyroid peroxidase",
+   "group": "Thyroid"
+  },
+  {
+   "id": "hb",
+   "name": "Haemoglobin",
+   "unit": "g/dL",
+   "re": "ha?emoglobin(?! a1c)|\\bHb\\b(?!a1c)",
+   "group": "Blood count"
+  },
+  {
+   "id": "wbc",
+   "name": "Total WBC count",
+   "unit": "/µL",
+   "re": "total (wbc|leu[ck]ocyte)|\\bWBC\\b|\\bTLC\\b",
+   "group": "Blood count"
+  },
+  {
+   "id": "lymph",
+   "name": "Lymphocytes",
+   "unit": "%",
+   "re": "lymphocytes?(?! abs)",
+   "group": "Blood count"
+  },
+  {
+   "id": "plt",
+   "name": "Platelets",
+   "unit": "/µL",
+   "re": "platelet",
+   "group": "Blood count"
+  },
+  {
+   "id": "esr",
+   "name": "ESR",
+   "unit": "mm/hr",
+   "re": "\\bESR\\b|erythrocyte sedimentation",
+   "group": "Blood count"
+  },
+  {
+   "id": "tp",
+   "name": "Total protein",
+   "unit": "g/dL",
+   "re": "total protein|protein,? total",
+   "group": "Proteins"
+  },
+  {
+   "id": "alb",
+   "name": "Albumin",
+   "unit": "g/dL",
+   "re": "albumin(?!\\s*/)",
+   "group": "Proteins"
+  },
+  {
+   "id": "glob",
+   "name": "Globulin",
+   "unit": "g/dL",
+   "re": "globulin(?!\\s*ratio)",
+   "group": "Proteins"
+  },
+  {
+   "id": "alt",
+   "name": "ALT (SGPT)",
+   "unit": "U/L",
+   "re": "\\bALT\\b|SGPT",
+   "group": "Liver and kidney"
+  },
+  {
+   "id": "ast",
+   "name": "AST (SGOT)",
+   "unit": "U/L",
+   "re": "\\bAST\\b|SGOT",
+   "group": "Liver and kidney"
+  },
+  {
+   "id": "creat",
+   "name": "Creatinine",
+   "unit": "mg/dL",
+   "re": "creatinine",
+   "group": "Liver and kidney"
+  },
+  {
+   "id": "ua",
+   "name": "Uric acid",
+   "unit": "mg/dL",
+   "re": "uric acid",
+   "group": "Liver and kidney"
+  },
+  {
+   "id": "vitd",
+   "name": "Vitamin D",
+   "unit": "ng/mL",
+   "re": "vitamin d|25[- ]?oh|25[- ]?hydroxy",
+   "group": "Vitamins"
+  },
+  {
+   "id": "b12",
+   "name": "Vitamin B12",
+   "unit": "pg/mL",
+   "re": "vitamin b ?12|cobalamin",
+   "group": "Vitamins"
+  }
+ ]
 }
