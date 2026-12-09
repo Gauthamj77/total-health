@@ -9,6 +9,7 @@ import * as kitchen from './kitchen.js';
 import * as move from './move.js';
 import * as health from './health.js';
 import * as exporter from './exporter.js';
+import { applyTheme, themePickerHtml, currentTheme, DEFAULT_THEME } from './theme.js';
 
 const DEFAULT_SETTINGS = { diet: 'nonveg', people: 1, reminderMinutes: 10 };
 const STATUS_MARK = { done: '✓', swapped: '⇄', skipped: '✕' };
@@ -255,6 +256,12 @@ const renderSettings = async () => {
     <h2>Settings</h2>
 
     <section class="card">
+      <h3>Theme</h3>
+      <p class="small muted" style="margin-top:0">Changes only how the app looks. Your data stays the same.</p>
+      ${themePickerHtml(currentTheme(), h)}
+    </section>
+
+    <section class="card">
       <h3>Diet</h3>
       <div class="seg" role="radiogroup" aria-label="Diet type">
         <label><input type="radio" name="diet" value="nonveg" ${s.diet === 'nonveg' ? 'checked' : ''}><span>Non-veg</span></label>
@@ -369,6 +376,7 @@ const restore = async (file) => {
   try {
     const n = await exporter.restoreBackup(file);
     state.settings = { ...DEFAULT_SETTINGS, ...((await db.get('settings', 'main')) ?? {}) };
+    if (state.settings.theme) applyTheme(state.settings.theme);
     toast(`Restored ${n} records`);
     render();
   } catch (err) {
@@ -512,6 +520,11 @@ view.addEventListener('change', async (e) => {
     if (r === 'quiet') return;
     if (r) return render();
   }
+  if (t.name === 'theme') {
+    const id = applyTheme(t.value);
+    await saveSettings({ theme: id });
+    return toast('Theme changed');
+  }
   if (t.id === 'restore' && t.files?.[0]) return restore(t.files[0]);
   if (t.id === 'plan-start') { await saveSettings({ planStart: t.value }); return toast('Saved'); }
   if (t.dataset.office) {
@@ -619,6 +632,9 @@ try {
   initTimer();
   state.plan = await loadPlan();
   state.settings = { ...DEFAULT_SETTINGS, ...((await db.get('settings', 'main')) ?? {}) };
+  let saved = null;
+  try { saved = localStorage.getItem('th-theme'); } catch { /* private mode */ }
+  applyTheme(saved ?? state.settings.theme ?? DEFAULT_THEME);
   if (!location.hash) history.replaceState(null, '', '#today');
   await render();
   db.requestPersist();

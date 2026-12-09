@@ -15,7 +15,18 @@
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <script>
+    // Apply the saved theme before first paint (see js/theme.js).
+    (() => {
+      let t = 'cloud';
+      try { t = localStorage.getItem('th-theme') || t; } catch {}
+      const r = document.documentElement;
+      r.dataset.theme = t;
+      r.dataset.look = t === 'classic' ? 'classic' : 'plain';
+    })();
+  </script>
   <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/themes.css">
   <script type="module" src="./js/app.js"></script>
 </head>
 <body>

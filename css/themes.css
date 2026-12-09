@@ -1,0 +1,176 @@
+/* Themes. "classic" is the original look (app.css alone).
+   Every other theme uses the Plain tools look: Red Hat type, notebook cards with
+   a gradient head, thin outlines and square-ish keys, plus its own palette. */
+
+@font-face { font-family: "Red Hat Display"; src: url("../vendor/fonts/redhat-display-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("../vendor/fonts/redhat-text.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Red Hat Mono"; src: url("../vendor/fonts/redhat-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+/* ---------- palettes (light only, like Plain tools) ---------- */
+
+html[data-theme="cloud"] {
+  --bg: #F0EEE9; --card: #FAF9F6; --ink: #2E2420; --muted: #74675F; --line: #DDD6CC;
+  --brand: #4A3A33; --brand-2: #C99A6B; --brand-ink: #FFFFFF;
+  --head-1: #C99A6B; --head-2: #F0EEE9; --head-ink: #2E2420; --accent: #F28A5B;
+  --soft: #EADFD3; --done: #5E7D4F; --swap: #C98A2E; --skip: #C2453A;
+}
+html[data-theme="luxury"] {
+  --bg: #F0EEE9; --card: #FAF9F6; --ink: #1A1817; --muted: #6B655F; --line: #DCD8D0;
+  --brand: #1A1817; --brand-2: #1A1817; --brand-ink: #F0EEE9;
+  --head-1: #1A1817; --head-2: #4A3F33; --head-ink: #F0EEE9; --accent: #C9A227;
+  --soft: #E8E2D4; --done: #5E7D4F; --swap: #B8860B; --skip: #B23A2E;
+}
+html[data-theme="aqua"] {
+  --bg: #F5F0E6; --card: #FFFDF9; --ink: #16243A; --muted: #5E6776; --line: #DED8CB;
+  --brand: #1F3A5F; --brand-2: #1F3A5F; --brand-ink: #FFFFFF;
+  --head-1: #1F3A5F; --head-2: #85CED1; --head-ink: #FFFFFF; --accent: #F2A541;
+  --soft: #E2EEF0; --done: #2E7D6B; --swap: #C98A2E; --skip: #C2453A;
+}
+html[data-theme="mocha"] {
+  --bg: #F7F1EA; --card: #FFFCF8; --ink: #2A1D17; --muted: #73645B; --line: #E3D8CC;
+  --brand: #5C4033; --brand-2: #A47864; --brand-ink: #FFFFFF;
+  --head-1: #A47864; --head-2: #F1E3D6; --head-ink: #2A1D17; --accent: #E39B7B;
+  --soft: #EFE2D6; --done: #5E7D4F; --swap: #C98A2E; --skip: #B23A2E;
+}
+html[data-theme="indigo"] {
+  --bg: #F6F1E9; --card: #FFFDF9; --ink: #1E1B3A; --muted: #66627A; --line: #E0D8CB;
+  --brand: #312E81; --brand-2: #3730A3; --brand-ink: #FFFFFF;
+  --head-1: #3730A3; --head-2: #EDE3D2; --head-ink: #FFFFFF; --accent: #E8A33D;
+  --soft: #E8E5F3; --done: #3F7D58; --swap: #C98A2E; --skip: #C2453A;
+}
+html[data-theme="endurance"] {
+  --bg: #F4F6F9; --card: #FFFFFF; --ink: #13233A; --muted: #586377; --line: #DCE1E9;
+  --brand: #1D3557; --brand-2: #1D3557; --brand-ink: #FFFFFF;
+  --head-1: #1D3557; --head-2: #3A6EA5; --head-ink: #FFFFFF; --accent: #FF7B00;
+  --soft: #E4EBF4; --done: #2B8A3E; --swap: #D9730D; --skip: #C92A2A;
+}
+
+/* ---------- the Plain tools look ---------- */
+
+html[data-look="plain"] {
+  color-scheme: light;
+  --radius: 14px;
+  --key: 6px;
+  --disp: "Red Hat Display", "Red Hat Text", system-ui, sans-serif;
+  --mono: "Red Hat Mono", ui-monospace, monospace;
+  --lift: 0 1px 1px color-mix(in srgb, var(--ink) 10%, transparent), 0 2px 4px -1px color-mix(in srgb, var(--ink) 10%, transparent), 0 24px 44px -24px color-mix(in srgb, var(--ink) 38%, transparent);
+  font-family: "Red Hat Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html[data-look="plain"] body {
+  background:
+    radial-gradient(ellipse 70% 32rem at 100% 0%, color-mix(in srgb, var(--head-1) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 28rem at 0% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    var(--bg) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header: wordmark with an accent dot over a hairline */
+[data-look="plain"] .top { background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom-color: var(--brand); }
+[data-look="plain"] .top img { display: none; }
+[data-look="plain"] .top h1 { font: 600 20px/1.2 var(--disp); letter-spacing: -0.035em; display: flex; align-items: center; gap: 8px; }
+[data-look="plain"] .top h1::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+[data-look="plain"] .clock { font: 500 13px var(--mono); }
+
+/* Type */
+[data-look="plain"] h2 { font: 600 30px/1.05 var(--disp); letter-spacing: -0.035em; margin: 6px 0 8px; }
+[data-look="plain"] h3 { font-weight: 600; }
+[data-look="plain"] .item .t, [data-look="plain"] .menu th, [data-look="plain"] .num,
+[data-look="plain"] .progress b, [data-look="plain"] .week button b, [data-look="plain"] .glist .qty,
+[data-look="plain"] .timerbar b, [data-look="plain"] .results .rval b { font-family: var(--mono); font-weight: 500; }
+
+/* Cards: notebook style, the first heading becomes a gradient head */
+[data-look="plain"] .card { border: 0; box-shadow: 0 0 0 1px var(--line); background: var(--card); }
+[data-look="plain"] .card > h3:first-child {
+  margin: -16px -16px 14px; padding: 13px 16px 11px;
+  background: linear-gradient(135deg in oklab, var(--head-1) 10%, var(--head-2) 100%);
+  color: var(--head-ink); border-radius: var(--radius) var(--radius) 0 0;
+  display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; line-height: 1.3;
+}
+[data-look="plain"] .card > h3:first-child::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--card) 70%, transparent); }
+[data-look="plain"] .card:has(> h3:first-child) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent), var(--lift); overflow: hidden; }
+[data-look="plain"] .card.hi { box-shadow: 0 0 0 2px var(--accent), var(--lift); }
+
+/* Next-up hero */
+[data-look="plain"] .hero {
+  background: linear-gradient(135deg in oklab, var(--head-1) 10%, var(--head-2) 100%);
+  color: var(--head-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent), var(--lift);
+}
+[data-look="plain"] .hero .label { display: flex; align-items: center; gap: 8px; font-weight: 500; opacity: 1; }
+[data-look="plain"] .hero .label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+[data-look="plain"] .hero .what { font: 600 22px/1.15 var(--disp); letter-spacing: -0.02em; }
+[data-look="plain"] .hero .count { font: 600 44px/1 var(--disp); letter-spacing: -0.035em; }
+
+/* Progress */
+[data-look="plain"] .bar { height: 6px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+[data-look="plain"] .bar > i { background: var(--accent); }
+
+/* Timeline */
+[data-look="plain"] .item { border-radius: 10px; border-color: var(--line); }
+[data-look="plain"] .item.now { border-color: var(--line); border-left: 3px solid var(--accent); box-shadow: none; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, var(--card)), var(--card) 70%); }
+[data-look="plain"] .item .t { color: var(--muted); font-size: 14px; }
+[data-look="plain"] .kind-badminton .t, [data-look="plain"] .kind-strength .t, [data-look="plain"] .kind-walk .t { color: var(--brand); }
+[data-look="plain"] .mark { border-radius: var(--key); border-width: 1px; border-color: var(--muted); }
+[data-look="plain"] .item[data-status="done"] .mark { background: var(--brand); border-color: var(--brand); }
+
+/* Segmented controls: the chosen one ringed */
+[data-look="plain"] .seg { background: transparent; padding: 0; gap: 4px; border-radius: 0; }
+[data-look="plain"] .seg span { border-radius: var(--key); border: 1px solid transparent; color: var(--muted); font-weight: 500; }
+[data-look="plain"] .seg input:checked + span { background: var(--card); box-shadow: none; border-color: var(--brand); color: var(--ink); }
+
+/* Keys */
+[data-look="plain"] :is(button.primary, button.ghost, button.danger, a.button, label.button, label.ghostbtn) { border-radius: var(--key); font-weight: 500; min-height: 46px; }
+[data-look="plain"] :is(button.ghost, label.ghostbtn) { background: var(--card); border-color: var(--line); box-shadow: inset 0 1px 0 #fff8, 0 1px 1px var(--line); }
+[data-look="plain"] .chip { border-radius: var(--key); background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
+[data-look="plain"] .tag { border-radius: var(--key); }
+[data-look="plain"] .flag { border-radius: var(--key); border: 1px solid currentColor; }
+[data-look="plain"] .week button { border-radius: 8px; }
+[data-look="plain"] .week button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); }
+[data-look="plain"] .feel span { border-radius: var(--key); }
+[data-look="plain"] .choice span { border-radius: var(--key); border-width: 1px; }
+
+/* Fields */
+[data-look="plain"] :is(input[type="number"], input[type="date"], input[type="text"], input[type="search"], select, textarea, .addrow input[type="text"]) { border-radius: var(--key); border-color: color-mix(in srgb, var(--muted) 60%, transparent); background: color-mix(in srgb, var(--card) 70%, #fff); }
+[data-look="plain"] :is(input, select, textarea):focus { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 0; }
+[data-look="plain"] .setrow input, [data-look="plain"] .rv input { font-family: var(--mono); }
+
+/* Switches: brand track, accent knob */
+[data-look="plain"] .toggle input { border-radius: 13px; width: 46px; height: 28px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--muted); }
+[data-look="plain"] .toggle input::after { width: 20px; height: 20px; top: 4px; left: 4px; background: var(--muted); box-shadow: none; }
+[data-look="plain"] .toggle input:checked { background: var(--brand); box-shadow: none; }
+[data-look="plain"] .toggle input:checked::after { background: var(--accent); transform: translateX(18px); }
+
+/* Bottom tabs */
+[data-look="plain"] .tabs { background: var(--card); border-top-color: var(--brand); }
+[data-look="plain"] .tabs svg { stroke-width: 1.7; }
+[data-look="plain"] .tabs a[aria-current="page"] { color: var(--ink); }
+[data-look="plain"] .tabs a[aria-current="page"] span { text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }
+
+/* Timer bar and sheets */
+[data-look="plain"] .timerbar { background: linear-gradient(135deg in oklab, var(--head-1) 10%, var(--head-2) 100%); color: var(--head-ink); border-radius: var(--radius); box-shadow: 0 0 0 1px var(--brand), var(--lift); }
+[data-look="plain"] .timerbar b { font: 600 28px var(--disp); }
+[data-look="plain"] .timerbar button { color: var(--ink); background: var(--card); border-color: var(--line); }
+[data-look="plain"] .sheet { border-radius: var(--radius); box-shadow: 0 0 0 1px var(--brand), var(--lift); }
+[data-look="plain"] .toast { border-radius: var(--key); }
+
+/* Charts and results */
+[data-look="plain"] .chart .line, [data-look="plain"] .spark polyline { stroke: var(--brand); }
+[data-look="plain"] .chart .pt, [data-look="plain"] .spark circle { fill: var(--accent); }
+[data-look="plain"] .dot.on { background: var(--brand); }
+[data-look="plain"] .exn { border-radius: var(--key); }
+[data-look="plain"] .recipe .ing { border-radius: 10px; }
+[data-look="plain"] .recipe ol.steps > li::marker { font-family: var(--mono); color: var(--accent); }
+
+/* ---------- theme picker in Settings ---------- */
+
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 4px; }
+.themes label { position: relative; cursor: pointer; }
+.themes input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.themes .tp { display: grid; gap: 6px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.themes .tp i { display: block; height: 34px; border-radius: 8px; }
+.themes .tp b { font-size: 14px; font-weight: 600; }
+.themes .tp small { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.themes .sw { display: flex; gap: 4px; }
+.themes .sw u { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); }
+.themes input:checked + .tp { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+.themes input:focus-visible + .tp { outline: 3px solid var(--brand-2); outline-offset: 2px; }
