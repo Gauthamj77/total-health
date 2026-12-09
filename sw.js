@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell so Total Health works fully offline.
 // Bump VERSION whenever any file below changes, so phones pick up the update.
-const VERSION = 'th-v4';
+const VERSION = 'th-v5';
 const SHELL = [
   './',
   './index.html',
