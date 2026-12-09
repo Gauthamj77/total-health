@@ -184,15 +184,12 @@ const renderTodayPlain = async ({ date, key, day, statuses, items, meals, doneMe
 
     ${backupNudge}
 
-    <section class="entry">
-      <div class="entry-head"><p class="kind">Today's plan</p></div>
-      <ol class="timeline">
-        ${items.map((it) => {
-          const cls = [it === next ? 'now' : '', minutesOf(it.time) < mins - 15 ? 'past' : ''].join(' ');
-          return itemButton(it, statuses[itemKey(it)], key, cls);
-        }).join('')}
-      </ol>
-    </section>
+    <ol class="timeline">
+      ${items.map((it) => {
+        const cls = [it === next ? 'now' : '', minutesOf(it.time) < mins - 15 ? 'past' : ''].join(' ');
+        return itemButton(it, statuses[itemKey(it)], key, cls);
+      }).join('')}
+    </ol>
     <p class="muted small">Tap any item to mark it done, swapped or skipped, or add a note.</p>`;
 };
 
