@@ -4,8 +4,11 @@ import {
   loadPlan, mealFor, timelineFor, itemKey, minutesOf
 } from './plan.js';
 import { buildIcs } from './ics.js';
-import { $, h, toast } from './ui.js';
+import { $, h, toast, initTimer } from './ui.js';
 import * as kitchen from './kitchen.js';
+import * as move from './move.js';
+import * as health from './health.js';
+import * as exporter from './exporter.js';
 
 const DEFAULT_SETTINGS = { diet: 'nonveg', people: 1, reminderMinutes: 10 };
 const STATUS_MARK = { done: '✓', swapped: '⇄', skipped: '✕' };
@@ -125,6 +128,19 @@ const renderToday = async () => {
   const mins = nowMinutes();
   const next = nextUp(items, statuses, mins);
   const note = isWeekend(date) ? state.plan.dayNotes.weekend : state.plan.dayNotes.weekday;
+  const habits = await health.getHabits(state.plan);
+  const habDone = (await db.get('lists', `hab:${key}`)) ?? {};
+  const habCount = habits.filter((x) => habDone[x.id]).length;
+  const habitsCard = habits.length ? `
+    <details class="card habits-today" ${habCount < habits.length ? 'open' : ''}>
+      <summary><b>Habits</b> <span class="tag">${habCount}/${habits.length}</span></summary>
+      ${health.habitChecklist(habits, habDone, key, true)}
+    </details>` : '';
+  const last = state.settings.lastBackup;
+  const backupNudge = date.getDay() === 0 && (!last || (date - parseKey(last)) / 86_400_000 >= 7) ? `
+    <section class="card nudge"><b>Sunday backup</b>
+      <p class="small" style="margin:4px 0 10px">Save a copy of your data in case this phone is lost or reset.</p>
+      <button type="button" class="primary" id="backup">Back up now</button></section>` : '';
 
   view.innerHTML = `
     <h2>${h(fmtDate(date))}</h2>
@@ -138,6 +154,8 @@ const renderToday = async () => {
         <b>${doneMeals}/${meals.length}</b>
       </div>
     </section>
+    ${habitsCard}
+    ${backupNudge}
     <ol class="timeline">
       ${items.map((it) => {
         const cls = [it === next ? 'now' : '', minutesOf(it.time) < mins - 15 ? 'past' : ''].join(' ');
@@ -269,27 +287,107 @@ const renderSettings = async () => {
     </section>
 
     <section class="card">
+      <h3>Plan</h3>
+      <label class="field"><span>Plan start date (sets when tests are due)</span>
+        <input type="date" id="plan-start" value="${h(s.planStart ?? dateKey(new Date()))}"></label>
+    </section>
+
+    <section class="card">
+      <h3>Export</h3>
+      <label class="field"><span>Date range</span>
+        <select id="export-range">
+          <option value="all">All time</option><option value="week">Last 7 days</option>
+          <option value="month">This month</option><option value="90">Last 90 days</option>
+        </select></label>
+      <ul class="plain exports">
+        ${Object.entries(exporter.SECTIONS).map(([id, sec]) => `<li><span>${h(sec.label)}</span><button type="button" class="ghost" data-export="${id}">CSV</button></li>`).join('')}
+      </ul>
+      <div class="row">
+        <button type="button" class="primary" id="export-all-csv">All sections as CSV</button>
+      </div>
+      <p class="muted small">CSV files open in Excel or Google Sheets.</p>
+    </section>
+
+    <section class="card">
+      <h3>Backup and restore</h3>
+      <p class="small" style="margin-top:0">A backup is one file with everything. Keep it in Drive or email it to yourself, then restore it on a new phone.
+        ${s.lastBackup ? `Last backup: ${h(fmtDate(parseKey(s.lastBackup), { day: 'numeric', month: 'short', year: 'numeric' }))}.` : 'No backup yet.'}</p>
+      <div class="row">
+        <button type="button" class="primary" id="backup">Back up now</button>
+        <label class="button ghostbtn">Restore from file<input type="file" id="restore" accept="application/json,.json" hidden></label>
+      </div>
+    </section>
+
+    <section class="card">
       <h3>Your data</h3>
       <p class="small" style="margin-top:0">Everything you record stays on this phone. Nothing is sent anywhere.
         ${persisted ? 'Storage is protected from automatic clearing.' : 'Install the app to protect storage from being cleared.'}</p>
       <div class="row">
         <button type="button" class="danger" id="erase">Erase all data</button>
       </div>
-      <p class="small muted">Export and backup arrive in phase 3.</p>
     </section>
 
-    <p class="small muted">Total Health, phase 2. Plan data from ${h(state.plan.version)}.</p>`;
+    <p class="small muted">Total Health, phase 3. Plan data from ${h(state.plan.version)}.</p>`;
+};
+
+/* ---------- export ---------- */
+
+const exportRange = () => {
+  const r = $('#export-range')?.value ?? 'all';
+  const now = new Date();
+  if (r === 'week') return [dateKey(addDays(now, -6)), dateKey(now)];
+  if (r === 'month') return [dateKey(new Date(now.getFullYear(), now.getMonth(), 1)), dateKey(now)];
+  if (r === '90') return [dateKey(addDays(now, -89)), dateKey(now)];
+  return [null, null];
+};
+
+const exportSection = async (id) => {
+  const [from, to] = exportRange();
+  const file = await exporter.csvFile(state.plan, id, from, to);
+  const res = await exporter.deliver([file]);
+  if (res !== 'cancelled') toast(`${exporter.SECTIONS[id].label} exported`);
+};
+
+const exportAllCsv = async () => {
+  const [from, to] = exportRange();
+  const files = await Promise.all(Object.keys(exporter.SECTIONS).map((id) => exporter.csvFile(state.plan, id, from, to)));
+  const res = await exporter.deliver(files);
+  if (res !== 'cancelled') toast(`${files.length} CSV files exported`);
+};
+
+const exportBackup = async () => {
+  const { file, skippedPdfs } = await exporter.backupFile();
+  const res = await exporter.deliver([file]);
+  if (res === 'cancelled') return;
+  await saveSettings({ lastBackup: dateKey(new Date()) });
+  toast(skippedPdfs ? `Backup ready. ${skippedPdfs} original PDF${skippedPdfs > 1 ? 's are' : ' is'} not included, values are.` : 'Backup ready');
+  if (state.route === 'settings') render();
+};
+
+const restore = async (file) => {
+  if (!(await confirmDialog('Restore this backup?', 'Everything on this phone is replaced by the backup. This cannot be undone.', 'Restore'))) return;
+  try {
+    const n = await exporter.restoreBackup(file);
+    state.settings = { ...DEFAULT_SETTINGS, ...((await db.get('settings', 'main')) ?? {}) };
+    toast(`Restored ${n} records`);
+    render();
+  } catch (err) {
+    toast(err.message || 'Could not restore that file');
+  }
 };
 
 /* ---------- router ---------- */
 
-const ctx = () => ({ plan: state.plan, settings: state.settings, toast });
+const ctx = () => ({ plan: state.plan, settings: state.settings, toast, saveSettings, confirm: confirmDialog, rerender: () => render() });
+const MODULES = [kitchen, move, health];
 
 const ROUTES = {
   today: renderToday,
   diet: renderDiet,
   cook: () => kitchen.renderCook(view, ctx()),
   shop: () => kitchen.renderShop(view, ctx()),
+  move: () => move.renderMove(view, ctx()),
+  health: () => health.renderHealth(view, ctx()),
   settings: renderSettings
 };
 
@@ -362,10 +460,11 @@ $('#sheet-clear').addEventListener('click', async () => {
 $('#sheet-cancel').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 
-const confirmDialog = (title, text) => new Promise((resolve) => {
+const confirmDialog = (title, text, okLabel = 'Yes, erase') => new Promise((resolve) => {
   const dlg = $('#confirm');
   $('#confirm-title').textContent = title;
   $('#confirm-text').textContent = text;
+  $('#confirm-ok').textContent = okLabel;
   dlg.returnValue = '';
   dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once: true });
   dlg.showModal();
@@ -376,7 +475,10 @@ const confirmDialog = (title, text) => new Promise((resolve) => {
 view.addEventListener('click', async (e) => {
   const t = e.target.closest('button, [role="button"]');
   if (!t) return;
-  if (await kitchen.onClick(t, ctx())) return render();
+  for (const m of MODULES) if (await m.onClick(t, ctx())) return render();
+  if (t.dataset.export) return exportSection(t.dataset.export);
+  if (t.id === 'export-all-csv') return exportAllCsv();
+  if (t.id === 'backup') return exportBackup();
   if (t.dataset.open) return openSheet(t.dataset.date, t.dataset.open);
   if (t.dataset.pick) { state.dietDate = t.dataset.pick; return render(); }
   if (t.dataset.week) {
@@ -405,7 +507,13 @@ view.addEventListener('click', async (e) => {
 
 view.addEventListener('change', async (e) => {
   const t = e.target;
-  if (await kitchen.onChange(t, ctx())) return render();
+  for (const m of MODULES) {
+    const r = await m.onChange(t, ctx());
+    if (r === 'quiet') return;
+    if (r) return render();
+  }
+  if (t.id === 'restore' && t.files?.[0]) return restore(t.files[0]);
+  if (t.id === 'plan-start') { await saveSettings({ planStart: t.value }); return toast('Saved'); }
   if (t.dataset.office) {
     const day = await getDay(t.dataset.office);
     await saveDay(t.dataset.office, { ...day, office: t.checked });
@@ -429,7 +537,9 @@ view.addEventListener('change', async (e) => {
 
 view.addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (await kitchen.onSubmit(e.target, ctx())) {
+  let changed = false;
+  for (const m of [kitchen, health]) if (!changed) changed = await m.onSubmit(e.target, ctx());
+  if (changed) {
     await render();
     view.querySelector(`#${e.target.id} input[name="name"]`)?.focus();
   }
@@ -504,6 +614,7 @@ const registerSw = async () => {
 /* ---------- start ---------- */
 
 try {
+  initTimer();
   state.plan = await loadPlan();
   state.settings = { ...DEFAULT_SETTINGS, ...((await db.get('settings', 'main')) ?? {}) };
   if (!location.hash) history.replaceState(null, '', '#today');

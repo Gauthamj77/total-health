@@ -380,6 +380,7 @@ export const onClick = async (t, ctx) => {
 };
 
 export const onSubmit = async (form, ctx) => {
+  if (!['fridge-form', 'extra-form'].includes(form.id)) return false;
   const name = form.elements.name.value.trim();
   if (!name) return false;
   if (form.id === 'fridge-form') {

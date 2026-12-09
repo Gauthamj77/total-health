@@ -1,8 +1,8 @@
 # Total Health
 
-Installable PWA for the Lipid Reset Plan. Today timeline, Diet plan with office-day canteen picks, daily rules, Cooking planner with recipes and fridge tracker, Groceries (weekly fresh, monthly dry), Settings, calendar reminders file, offline support.
+Installable PWA for the Lipid Reset Plan. Today timeline, Diet plan with office-day canteen picks, daily rules, Cooking planner with recipes and fridge tracker, Groceries (weekly fresh, monthly dry), Move (badminton pre and post routines with timers, home or gym strength log), Health (habit tracker with streaks, body log with weight chart, lab reports read from PDF on the phone), exports (CSV per section, JSON backup and restore), calendar reminders file, offline support.
 
-All recorded data stays on the phone (IndexedDB). No server, no tracking.
+All recorded data stays on the phone (IndexedDB). No server, no tracking. Lab PDFs are read on the phone with pdf.js (vendor/pdfjs, Apache 2.0).
 
 ## Put it online with GitHub Pages
 
@@ -23,4 +23,5 @@ When files change, bump `VERSION` in `sw.js` so phones fetch the new version.
 ## Files
 
 - `data/plan.json`: the meal plan, office-day picks, rules, activities and nightly prep, taken from the Lipid Reset Plan md file.
+- `js/move.js`: badminton and strength. `js/health.js`: habits and body log. `js/reports.js`: lab report reading and results. `js/exporter.js`: CSV, backup and restore. `js/kitchen.js`: cooking and groceries. `js/ui.js`: shared helpers and the timer.
 - `js/app.js`: views and events. `js/plan.js`: date and menu helpers. `js/db.js`: on-device storage. `js/ics.js`: calendar reminders file.

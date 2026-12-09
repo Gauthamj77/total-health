@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell so Total Health works fully offline.
 // Bump VERSION whenever any file below changes, so phones pick up the update.
-const VERSION = 'th-v3';
+const VERSION = 'th-v4';
 const SHELL = [
   './',
   './index.html',
@@ -12,6 +12,10 @@ const SHELL = [
   './js/ics.js',
   './js/ui.js',
   './js/kitchen.js',
+  './js/move.js',
+  './js/health.js',
+  './js/reports.js',
+  './js/exporter.js',
   './data/plan.json',
   './data/recipes.json',
   './icons/icon.svg',
@@ -49,7 +53,13 @@ self.addEventListener('fetch', (event) => {
       const cached = await caches.match(request, { ignoreSearch: true });
       if (cached) return cached;
       try {
-        return await fetch(request);
+        const res = await fetch(request);
+        // Keep files loaded on demand (like the PDF reader) for offline use.
+        if (res.ok && new URL(request.url).pathname.includes('/vendor/')) {
+          const cache = await caches.open(VERSION);
+          cache.put(request, res.clone());
+        }
+        return res;
       } catch {
         if (request.mode === 'navigate') return (await caches.match('./index.html')) ?? Response.error();
         return Response.error();

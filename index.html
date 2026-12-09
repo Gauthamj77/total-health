@@ -23,6 +23,9 @@
     <img src="./icons/icon.svg" alt="" width="32" height="32">
     <h1>Total Health</h1>
     <span id="clock" class="clock" aria-live="off"></span>
+    <a href="#settings" class="gear" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </a>
   </header>
 
   <main id="view" tabindex="-1">
@@ -46,9 +49,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
       <span>Shop</span>
     </a>
-    <a href="#settings" data-tab="settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
-      <span>Settings</span>
+    <a href="#move" data-tab="move">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m7 21 3-6 3 2v5M10 15l1-5 4 2 3-1M11 10 8 9l-3 3"/></svg>
+      <span>Move</span>
+    </a>
+    <a href="#health" data-tab="health">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg>
+      <span>Health</span>
     </a>
   </nav>
 
@@ -80,10 +87,16 @@
       <p id="confirm-text" class="muted"></p>
       <div class="row end">
         <button value="cancel" class="ghost">Cancel</button>
-        <button value="ok" class="danger">Yes, erase</button>
+        <button value="ok" class="danger" id="confirm-ok">Yes, erase</button>
       </div>
     </form>
   </dialog>
+
+  <div id="timerbar" class="timerbar" hidden>
+    <span id="timer-label"></span>
+    <b id="timer-left">0:00</b>
+    <button type="button" id="timer-stop" class="ghost">Stop</button>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
