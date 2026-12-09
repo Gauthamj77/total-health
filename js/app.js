@@ -1,0 +1,501 @@
+import * as db from './db.js';
+import {
+  DAY_KEYS, DAY_NAMES, dateKey, parseKey, addDays, isWeekend, fmtTime, fmtDate,
+  loadPlan, mealFor, timelineFor, itemKey, minutesOf
+} from './plan.js';
+import { buildIcs } from './ics.js';
+
+const DEFAULT_SETTINGS = { diet: 'nonveg', people: 1, reminderMinutes: 10 };
+const STATUS_MARK = { done: '✓', swapped: '⇄', skipped: '✕' };
+const STATUS_LABEL = { done: 'Done', swapped: 'Swapped', skipped: 'Skipped' };
+
+const state = {
+  plan: null,
+  settings: { ...DEFAULT_SETTINGS },
+  route: 'today',
+  dietDate: dateKey(new Date()),
+  today: dateKey(new Date()),
+  sheetCtx: null
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const view = $('#view');
+
+// Escape text before it goes into an HTML string.
+const h = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const toast = (msg) => {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 2600);
+};
+
+/* ---------- data access ---------- */
+
+const getDay = async (key) => (await db.get('days', key)) ?? { office: false, rules: {} };
+const saveDay = (key, value) => db.put('days', key, value);
+
+const getStatuses = async (key) => {
+  const rows = await db.entriesWithPrefix('items', `${key}|`);
+  return Object.fromEntries(rows.map(([k, v]) => [k.slice(key.length + 1), v]));
+};
+
+const saveSettings = async (patch) => {
+  state.settings = { ...state.settings, ...patch };
+  await db.put('settings', 'main', state.settings);
+};
+
+/* ---------- shared pieces ---------- */
+
+const nowMinutes = () => {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+};
+
+const fmtCountdown = (mins) => {
+  if (mins < 1) return 'now';
+  const hrs = Math.floor(mins / 60);
+  const m = mins % 60;
+  return hrs ? `${hrs}h ${m}m` : `${m} min`;
+};
+
+const officeToggle = (key, day, date) => {
+  if (isWeekend(date)) return '';
+  return `
+    <label class="toggle card">
+      <span><b>Office day</b><br><span class="muted small">Use the canteen breakfast and lunch picks</span></span>
+      <input type="checkbox" data-office="${key}" ${day.office ? 'checked' : ''} aria-label="Office day">
+    </label>`;
+};
+
+const officeOptions = (opts) => `
+  <ul class="opts">
+    ${opts.map((o) => `<li><b>${h(o.pick)}</b><span>${h(o.tip)}</span></li>`).join('')}
+  </ul>`;
+
+const itemButton = (item, status, key, cls = '') => `
+  <li>
+    <div role="button" tabindex="0" class="item kind-${h(item.kind)} ${cls} ${status ? 'has-status' : ''}"
+      data-open="${h(itemKey(item))}" data-date="${key}" ${status ? `data-status="${h(status.status)}"` : ''}>
+      <span class="t">${h(fmtTime(item.time))}<small>${item.kind === 'meal' ? '' : h(item.kind)}</small></span>
+      <span>
+        <p class="name">${h(item.title)}</p>
+        <p class="desc">${h(item.detail)}</p>
+        ${item.office ? officeOptions(item.office) : ''}
+        ${item.tip ? `<p class="desc">${h(item.tip)}</p>` : ''}
+        ${status?.note ? `<p class="note">${h(status.note)}</p>` : ''}
+      </span>
+      <span class="mark" aria-label="${status ? STATUS_LABEL[status.status] : 'Not marked'}">${status ? STATUS_MARK[status.status] : ''}</span>
+    </div>
+  </li>`;
+
+/* ---------- Today ---------- */
+
+const nextUp = (items, statuses, mins) =>
+  items.find((it) => minutesOf(it.time) >= mins - 15 && !statuses[itemKey(it)]) ?? null;
+
+const heroHtml = (items, statuses) => {
+  const mins = nowMinutes();
+  const next = nextUp(items, statuses, mins);
+  if (!next) {
+    const tomorrow = addDays(new Date(), 1);
+    const first = timelineFor(state.plan, tomorrow, { diet: state.settings.diet, office: false })[0];
+    return `
+      <section class="card hero" aria-live="polite">
+        <div>
+          <p class="label">All done for today</p>
+          <p class="what">Tomorrow starts at ${h(fmtTime(first.time))}</p>
+          <p class="detail">${h(first.detail)}</p>
+        </div>
+        <div class="count">✓</div>
+      </section>`;
+  }
+  const diff = minutesOf(next.time) - mins;
+  return `
+    <section class="card hero" aria-live="polite">
+      <div>
+        <p class="label">Next up at ${h(fmtTime(next.time))}</p>
+        <p class="what">${h(next.title)}</p>
+        <p class="detail">${h(next.office ? 'Canteen today' : next.detail)}</p>
+      </div>
+      <div class="count">${diff < 0 ? 'now' : h(fmtCountdown(diff))}<small>${diff < 0 ? `${-diff} min ago` : 'to go'}</small></div>
+    </section>`;
+};
+
+const renderToday = async () => {
+  const date = new Date();
+  const key = dateKey(date);
+  const day = await getDay(key);
+  const statuses = await getStatuses(key);
+  const items = timelineFor(state.plan, date, { diet: state.settings.diet, office: day.office });
+  const meals = items.filter((i) => i.kind === 'meal');
+  const doneMeals = meals.filter((i) => statuses[itemKey(i)]?.status === 'done').length;
+  const mins = nowMinutes();
+  const next = nextUp(items, statuses, mins);
+  const note = isWeekend(date) ? state.plan.dayNotes.weekend : state.plan.dayNotes.weekday;
+
+  view.innerHTML = `
+    <h2>${h(fmtDate(date))}</h2>
+    <p class="muted small">${h(note)} ${h(state.plan.afterMealWalk)}</p>
+    <div id="hero">${heroHtml(items, statuses)}</div>
+    ${officeToggle(key, day, date)}
+    <section class="card">
+      <div class="progress">
+        <span class="small">Meals on plan</span>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${meals.length}" aria-valuenow="${doneMeals}"><i style="width:${meals.length ? (doneMeals / meals.length) * 100 : 0}%"></i></div>
+        <b>${doneMeals}/${meals.length}</b>
+      </div>
+    </section>
+    <ol class="timeline">
+      ${items.map((it) => {
+        const cls = [it === next ? 'now' : '', minutesOf(it.time) < mins - 15 ? 'past' : ''].join(' ');
+        return itemButton(it, statuses[itemKey(it)], key, cls);
+      }).join('')}
+    </ol>
+    <p class="muted small">Tap any item to mark it done, swapped or skipped.</p>`;
+};
+
+/* ---------- Diet plan ---------- */
+
+const weekStart = (d) => addDays(d, -((d.getDay() + 6) % 7)); // Monday
+
+const renderDiet = async () => {
+  const sel = parseKey(state.dietDate);
+  const key = state.dietDate;
+  const start = weekStart(sel);
+  const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
+  const dayRecs = await Promise.all(days.map((d) => getDay(dateKey(d))));
+  const day = dayRecs[days.findIndex((d) => dateKey(d) === key)];
+  const statuses = await getStatuses(key);
+  const dk = DAY_KEYS[sel.getDay()];
+  const plan = state.plan;
+  const rules = plan.rules;
+  const ticked = rules.filter((r) => day.rules?.[r.id]).length;
+
+  const rows = plan.slots.map((slot) => {
+    const text = mealFor(plan, dk, slot.id, state.settings.diet);
+    if (!text) return '';
+    const st = statuses[slot.id];
+    const office = day.office && !isWeekend(sel) && Array.isArray(plan.office[slot.id]);
+    return `
+      <tr>
+        <th scope="row">${h(fmtTime(slot.time))}<small>${h(slot.name)}</small></th>
+        <td>
+          <button type="button" class="linklike" data-open="${slot.id}" data-date="${key}">
+            ${office ? `<span class="tag office">Canteen</span> <span class="muted small">Home menu: ${h(text)}</span>` : h(text)}
+          </button>
+          ${office ? officeOptions(plan.office[slot.id]) : ''}
+        </td>
+        <td class="st ${st ? `st-${h(st.status)}` : ''}">${st ? h(STATUS_LABEL[st.status]) : ''}</td>
+      </tr>`;
+  }).join('');
+
+  view.innerHTML = `
+    <div class="week" role="group" aria-label="Pick a day">
+      <button type="button" class="nav" data-week="-1" aria-label="Previous week">‹</button>
+      ${days.map((d, i) => `
+        <button type="button" data-pick="${dateKey(d)}" aria-pressed="${dateKey(d) === key}"
+          class="${dateKey(d) === state.today ? 'is-today' : ''} ${dayRecs[i].office ? 'office' : ''}">
+          <small>${h(DAY_NAMES[d.getDay()].slice(0, 3))}</small><b>${d.getDate()}</b>
+        </button>`).join('')}
+      <button type="button" class="nav" data-week="1" aria-label="Next week">›</button>
+    </div>
+
+    <h2 style="margin-top:16px">${h(fmtDate(sel, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</h2>
+    <p class="muted small">${h(isWeekend(sel) ? plan.dayNotes.weekend : plan.dayNotes.weekday)}
+      ${key !== state.today ? ' <button type="button" class="linklike" data-pick="' + state.today + '">Back to today</button>' : ''}</p>
+
+    ${officeToggle(key, day, sel)}
+
+    <section class="card">
+      <h3>Menu, ${state.settings.diet === 'veg' ? 'veg' : 'non-veg'}</h3>
+      <table class="menu"><tbody>${rows}</tbody></table>
+    </section>
+
+    <section class="card">
+      <h3>Daily rules <span class="tag">${ticked}/${rules.length}</span></h3>
+      <ul class="checks">
+        ${rules.map((r) => `
+          <li><label><input type="checkbox" data-rule="${r.id}" data-date="${key}" ${day.rules?.[r.id] ? 'checked' : ''}><span>${h(r.text)}</span></label></li>`).join('')}
+      </ul>
+    </section>
+
+    <section class="card small muted">
+      <p style="margin:0 0 6px"><b>Targets:</b> ${h(plan.targets)}</p>
+      <p style="margin:0">${h(plan.calories)}</p>
+    </section>`;
+};
+
+/* ---------- Settings ---------- */
+
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+const renderSettings = async () => {
+  const s = state.settings;
+  const persisted = (await navigator.storage?.persisted?.()) ?? false;
+  const install = isStandalone()
+    ? '<p class="small muted" style="margin:0">Installed on this device.</p>'
+    : isIos()
+      ? '<p class="small" style="margin:0">In Safari, tap the Share button, then <b>Add to Home Screen</b>. Reminders on iPhone only work from the Home Screen app.</p>'
+      : '<p class="small" style="margin:0">In Chrome, open the menu and tap <b>Install app</b> or <b>Add to Home screen</b>.</p>';
+
+  view.innerHTML = `
+    <h2>Settings</h2>
+
+    <section class="card">
+      <h3>Diet</h3>
+      <div class="seg" role="radiogroup" aria-label="Diet type">
+        <label><input type="radio" name="diet" value="nonveg" ${s.diet === 'nonveg' ? 'checked' : ''}><span>Non-veg</span></label>
+        <label><input type="radio" name="diet" value="veg" ${s.diet === 'veg' ? 'checked' : ''}><span>Veg</span></label>
+      </div>
+      <label class="field">
+        <span>People eating these meals (sets grocery amounts)</span>
+        <input type="number" id="people" min="1" max="10" step="1" inputmode="numeric" value="${h(s.people)}">
+      </label>
+    </section>
+
+    <section class="card">
+      <h3>Meal reminders</h3>
+      <label class="field">
+        <span>Remind me before each meal</span>
+        <select id="lead">
+          ${[5, 10, 15, 20, 30].map((m) => `<option value="${m}" ${Number(s.reminderMinutes) === m ? 'selected' : ''}>${m} minutes</option>`).join('')}
+        </select>
+      </label>
+      <p class="small">Add every meal to your phone calendar as a weekly event with an alarm. This works even when the app is closed.</p>
+      <div class="row">
+        <button type="button" class="primary" id="ics">Download calendar file</button>
+      </div>
+      <p class="small muted">iPhone: open the file and tap <b>Add All</b>. Android: import it once at calendar.google.com (Settings, Import), and it syncs to your phone. Push notifications from the app itself come in phase 4.</p>
+    </section>
+
+    <section class="card">
+      <h3>Install</h3>
+      ${install}
+    </section>
+
+    <section class="card">
+      <h3>Your data</h3>
+      <p class="small" style="margin-top:0">Everything you record stays on this phone. Nothing is sent anywhere.
+        ${persisted ? 'Storage is protected from automatic clearing.' : 'Install the app to protect storage from being cleared.'}</p>
+      <div class="row">
+        <button type="button" class="danger" id="erase">Erase all data</button>
+      </div>
+      <p class="small muted">Export and backup arrive in phase 3.</p>
+    </section>
+
+    <p class="small muted">Total Health, phase 1. Plan data from ${h(state.plan.version)}.</p>`;
+};
+
+/* ---------- router ---------- */
+
+const ROUTES = { today: renderToday, diet: renderDiet, settings: renderSettings };
+
+const render = async () => {
+  const route = location.hash.slice(1);
+  state.route = route in ROUTES ? route : 'today';
+  for (const a of document.querySelectorAll('.tabs a')) {
+    if (a.dataset.tab === state.route) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  await ROUTES[state.route]();
+};
+
+const go = async () => {
+  await render();
+  view.focus({ preventScroll: true });
+  scrollTo(0, 0);
+};
+
+/* ---------- sheet (mark an item) ---------- */
+
+const sheet = $('#sheet');
+const sheetForm = $('#sheet-form');
+
+const findItem = async (date, key) => {
+  const d = parseKey(date);
+  const day = await getDay(date);
+  return timelineFor(state.plan, d, { diet: state.settings.diet, office: day.office }).find((i) => itemKey(i) === key);
+};
+
+const openSheet = async (date, key) => {
+  const item = await findItem(date, key);
+  if (!item) return;
+  const current = (await getStatuses(date))[key];
+  state.sheetCtx = { date, key };
+  $('#sheet-time').textContent = `${fmtTime(item.time)}, ${fmtDate(parseKey(date))}`;
+  $('#sheet-title').textContent = item.title;
+  $('#sheet-detail').textContent = item.detail;
+  sheetForm.reset();
+  if (current) {
+    sheetForm.elements.status.value = current.status;
+    sheetForm.elements.note.value = current.note ?? '';
+  } else {
+    sheetForm.elements.status.value = 'done';
+  }
+  sheet.showModal();
+};
+
+sheetForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { date, key } = state.sheetCtx ?? {};
+  if (!date) return;
+  const status = sheetForm.elements.status.value || 'done';
+  const note = sheetForm.elements.note.value.trim();
+  await db.put('items', `${date}|${key}`, { status, note, at: new Date().toISOString() });
+  sheet.close();
+  toast(`Marked ${STATUS_LABEL[status].toLowerCase()}`);
+  await render();
+});
+
+$('#sheet-clear').addEventListener('click', async () => {
+  const { date, key } = state.sheetCtx ?? {};
+  if (date) await db.del('items', `${date}|${key}`);
+  sheet.close();
+  await render();
+});
+$('#sheet-cancel').addEventListener('click', () => sheet.close());
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+
+const confirmDialog = (title, text) => new Promise((resolve) => {
+  const dlg = $('#confirm');
+  $('#confirm-title').textContent = title;
+  $('#confirm-text').textContent = text;
+  dlg.returnValue = '';
+  dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once: true });
+  dlg.showModal();
+});
+
+/* ---------- events ---------- */
+
+view.addEventListener('click', async (e) => {
+  const t = e.target.closest('button, [role="button"]');
+  if (!t) return;
+  if (t.dataset.open) return openSheet(t.dataset.date, t.dataset.open);
+  if (t.dataset.pick) { state.dietDate = t.dataset.pick; return render(); }
+  if (t.dataset.week) {
+    state.dietDate = dateKey(addDays(parseKey(state.dietDate), Number(t.dataset.week) * 7));
+    return render();
+  }
+  if (t.id === 'ics') {
+    const blob = new Blob([buildIcs(state.plan, state.settings)], { type: 'text/calendar' });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'total-health-meals.ics' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    return toast('Calendar file ready');
+  }
+  if (t.id === 'erase') {
+    if (await confirmDialog('Erase all data?', 'This deletes every meal mark, office day and setting on this phone. It cannot be undone.')) {
+      await db.clearAll();
+      state.settings = { ...DEFAULT_SETTINGS };
+      toast('All data erased');
+      await render();
+    }
+  }
+});
+
+view.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.dataset.office) {
+    const day = await getDay(t.dataset.office);
+    await saveDay(t.dataset.office, { ...day, office: t.checked });
+    toast(t.checked ? 'Office day: canteen picks shown' : 'Home menu shown');
+    return render();
+  }
+  if (t.dataset.rule) {
+    const day = await getDay(t.dataset.date);
+    await saveDay(t.dataset.date, { ...day, rules: { ...day.rules, [t.dataset.rule]: t.checked } });
+    return render();
+  }
+  if (t.name === 'diet') { await saveSettings({ diet: t.value }); return toast(`Menu set to ${t.value === 'veg' ? 'veg' : 'non-veg'}`); }
+  if (t.id === 'people') {
+    const n = Math.min(10, Math.max(1, Math.round(Number(t.value)) || 1));
+    t.value = n;
+    await saveSettings({ people: n });
+    return toast(`Cooking for ${n}`);
+  }
+  if (t.id === 'lead') { await saveSettings({ reminderMinutes: Number(t.value) }); return toast('Saved. Download the calendar file again to update alarms.'); }
+});
+
+view.addEventListener('keydown', (e) => {
+  const t = e.target.closest('[role="button"][data-open]');
+  if (t && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    openSheet(t.dataset.date, t.dataset.open);
+  }
+});
+
+addEventListener('hashchange', go);
+
+/* ---------- clock: refresh countdown and roll over at midnight ---------- */
+
+const tick = async () => {
+  const now = new Date();
+  $('#clock').textContent = now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  const key = dateKey(now);
+  if (key !== state.today) {
+    if (state.dietDate === state.today) state.dietDate = key;
+    state.today = key;
+    return render();
+  }
+  if (state.route === 'today' && !sheet.open) await refreshHero();
+};
+
+const refreshHero = async () => {
+  const hero = $('#hero');
+  if (!hero) return;
+  const date = new Date();
+  const key = dateKey(date);
+  const day = await getDay(key);
+  const items = timelineFor(state.plan, date, { diet: state.settings.diet, office: day.office });
+  hero.innerHTML = heroHtml(items, await getStatuses(key));
+};
+
+/* ---------- service worker ---------- */
+
+const registerSw = async () => {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    const reg = await navigator.serviceWorker.register('./sw.js');
+    reg.addEventListener('updatefound', () => {
+      const sw = reg.installing;
+      sw?.addEventListener('statechange', () => {
+        if (sw.state === 'installed' && navigator.serviceWorker.controller) {
+          toast('Updating Total Health…');
+          sw.postMessage('skip-waiting');
+        }
+      });
+    });
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+  } catch (err) {
+    console.warn('Service worker failed', err);
+  }
+};
+
+/* ---------- start ---------- */
+
+try {
+  state.plan = await loadPlan();
+  state.settings = { ...DEFAULT_SETTINGS, ...((await db.get('settings', 'main')) ?? {}) };
+  if (!location.hash) history.replaceState(null, '', '#today');
+  await render();
+  db.requestPersist();
+  setInterval(tick, 30_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !sheet.open) render(); });
+  tick();
+} catch (err) {
+  view.innerHTML = `<div class="card"><h2>Could not start</h2><p>${h(err.message)}</p></div>`;
+  console.error(err);
+}
+registerSw();

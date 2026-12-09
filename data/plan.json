@@ -1,0 +1,126 @@
+{
+  "version": "2026-12-09",
+  "source": "Lipid Reset Plan Diet, Badminton and Tests.md",
+  "targets": "Fasting triglycerides under 150 mg/dL, HDL above 40 mg/dL, steady weight of 60 to 62 kg.",
+  "calories": "About 2,300 kcal on badminton days and 2,100 kcal on weekends, with 80 to 95 g of protein and 30 g or more of fiber daily.",
+  "slots": [
+    { "id": "wake", "time": "07:00", "name": "Morning" },
+    { "id": "breakfast", "time": "08:30", "name": "Breakfast" },
+    { "id": "mid", "time": "11:00", "name": "Mid-morning" },
+    { "id": "lunch", "time": "13:30", "name": "Lunch" },
+    { "id": "tea", "time": "16:30", "name": "Evening tea" },
+    { "id": "pre", "time": "17:45", "name": "Pre-badminton" },
+    { "id": "dinner", "time": "20:15", "name": "Dinner" }
+  ],
+  "everyday": {
+    "wake": "Water + psyllium",
+    "mid": "1 fruit + 15 almonds",
+    "tea": "Unsweetened tea + 30 g roasted chana or sprouts",
+    "pre": "1 banana or 2 dates"
+  },
+  "days": {
+    "mon": {
+      "breakfast": { "veg": "Vegetable oats upma + buttermilk", "nonveg": "Vegetable oats upma + 2 eggs" },
+      "lunch": { "veg": "1 cup brown rice, rajma, salad, curd" },
+      "dinner": { "veg": "2 jowar rotis, palak paneer, sabzi", "nonveg": "2 jowar rotis, chicken curry, sabzi" }
+    },
+    "tue": {
+      "breakfast": { "veg": "2 moong dal chillas + curd" },
+      "lunch": { "veg": "2 phulkas, chana masala, beans poriyal, salad" },
+      "dinner": { "veg": "1 cup rice, grilled tofu, stir-fried vegetables", "nonveg": "1 cup rice, grilled fish, stir-fried vegetables" }
+    },
+    "wed": {
+      "breakfast": { "veg": "2 ragi dosas, sambar + paneer bhurji", "nonveg": "2 ragi dosas, sambar + 2 eggs" },
+      "lunch": { "veg": "1 cup rice, sambar, cabbage poriyal, curd" },
+      "dinner": { "veg": "2 phulkas, soya chunk curry, salad", "nonveg": "2 phulkas, chicken curry, salad" }
+    },
+    "thu": {
+      "breakfast": { "veg": "Vegetable poha with peanuts + sprouts", "nonveg": "Vegetable poha with peanuts + 2 boiled eggs" },
+      "lunch": { "veg": "Millet bisi bele bath, raita, salad" },
+      "dinner": { "veg": "2 phulkas, dal, paneer tikka, sabzi", "nonveg": "2 phulkas, dal, grilled chicken, sabzi" }
+    },
+    "fri": {
+      "breakfast": { "veg": "2 besan chillas with vegetables + curd" },
+      "lunch": { "veg": "1 cup rice, dal tadka, sabzi", "nonveg": "1 cup rice, mackerel curry, sabzi" },
+      "dinner": { "veg": "2 multigrain rotis, tofu bhurji, salad", "nonveg": "2 multigrain rotis, egg bhurji, salad" }
+    },
+    "sat": {
+      "breakfast": { "veg": "3 idlis, sambar + sprouts", "nonveg": "3 idlis, sambar + 2 eggs" },
+      "lunch": { "veg": "2 phulkas, chole, salad, curd", "nonveg": "2 phulkas, chicken, salad, curd" },
+      "pre": null,
+      "dinner": { "veg": "Vegetable soup, grilled paneer, sauteed greens", "nonveg": "Vegetable soup, grilled chicken, sauteed greens" }
+    },
+    "sun": {
+      "breakfast": { "veg": "Overnight oats with curd, chia, apple, walnuts" },
+      "lunch": { "veg": "Brown rice vegetable pulao, dal, raita" },
+      "pre": null,
+      "dinner": { "veg": "Dal khichdi (more dal than rice), sabzi, salad" }
+    }
+  },
+  "dayNotes": {
+    "weekday": "Eat dinner within 1 hour of finishing badminton.",
+    "weekend": "No pre-badminton snack today. Use the smaller rice or roti portion at dinner."
+  },
+  "office": {
+    "intro": "Canteen breakfast and lunch replace the home ones. Keep the 7:00 AM, 11:00 AM, 4:30 PM and 5:45 PM items the same, and carry the nuts, fruit and roasted chana from home.",
+    "breakfast": [
+      { "pick": "Best pick: non-veg combo of omelette, 1 toast, grilled tomato, sauteed vegetables, salad, fruit bowl", "tip": "Skip the jam and the juice. The fruit bowl counts as your 11:00 AM fruit, so have only the nuts then." },
+      { "pick": "Other days: 2 idlis, 2 bowls of sambar, chutney", "tip": "Add protein from home: 2 boiled eggs, sprouts or 50 g paneer. 1 to 2 tbsp coconut chutney, or prefer tomato or mint. Skip vada and ghee pongal." }
+    ],
+    "lunch": [
+      { "pick": "2 plain rotis, dal, a protein item, salad, mint-curd chutney", "tip": "Protein: tandoori or grilled chicken, egg curry, paneer, chana or rajma. Plain roti, not paratha or butter naan. Salad first. If you take rice, 1 cup and 1 roti, not both in full. Skip fried sides, sweets and soft drinks." },
+      { "pick": "Continental: grilled chicken, sauteed vegetables or bean salad, 1 small starch", "tip": "Skip the bread roll or garlic bread. One starch only. Sauce on the side. Clear or lentil soup, not cream soup." }
+    ],
+    "tea": "Without sugar. Skip canteen biscuits and samosas."
+  },
+  "rules": [
+    { "id": "nosugar", "text": "No added sugar, sweets, juice, soft drinks or bakery items" },
+    { "id": "nomaida", "text": "No maida and no deep-fried food" },
+    { "id": "grains", "text": "Max 1 cup rice or 2 phulkas per meal" },
+    { "id": "protein", "text": "Protein at every meal" },
+    { "id": "nuts", "text": "30 g nuts" },
+    { "id": "flax", "text": "1 tbsp ground flaxseed" },
+    { "id": "psyllium", "text": "1 tsp psyllium in water" },
+    { "id": "fruits", "text": "2 whole fruits" },
+    { "id": "oil", "text": "Oil 3 to 4 tsp, ghee max 1 tsp" },
+    { "id": "tea", "text": "Tea or coffee without sugar, max 2 cups" }
+  ],
+  "activities": {
+    "mon": [
+      { "time": "08:50", "title": "10 min walk", "kind": "walk" },
+      { "time": "18:30", "title": "Badminton, 1 hr", "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after", "kind": "badminton" }
+    ],
+    "tue": [
+      { "time": "08:50", "title": "10 min walk", "kind": "walk" },
+      { "time": "18:30", "title": "Badminton, 1 hr", "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after", "kind": "badminton" }
+    ],
+    "wed": [
+      { "time": "07:15", "title": "Strength training, 25 to 30 min", "detail": "Squat, push, pull and core only", "kind": "strength" },
+      { "time": "18:30", "title": "Badminton, 1 hr", "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after", "kind": "badminton" }
+    ],
+    "thu": [
+      { "time": "08:50", "title": "10 min walk", "kind": "walk" },
+      { "time": "18:30", "title": "Badminton, 1 hr", "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after", "kind": "badminton" }
+    ],
+    "fri": [
+      { "time": "08:50", "title": "10 min walk", "kind": "walk" },
+      { "time": "18:30", "title": "Badminton, 1 hr", "detail": "10 min dynamic warm-up before, 10 min stretches and 500 ml water after", "kind": "badminton" }
+    ],
+    "sat": [
+      { "time": "07:15", "title": "Strength training, 40 to 45 min", "detail": "All 9 exercises, 3 sets each", "kind": "strength" }
+    ],
+    "sun": [
+      { "time": "07:15", "title": "Brisk walk 30 to 45 min + 10 min stretching", "kind": "walk" }
+    ]
+  },
+  "afterMealWalk": "Add a 10 minute walk after lunch and dinner every day.",
+  "nightly": {
+    "sun": { "do": "Move Monday's chicken to the fridge (non-veg). Wash and blanch spinach (veg).", "for": "Mon dinner" },
+    "mon": { "do": "Soak 60 g yellow moong dal. Marinate tofu, or move Tuesday's fish to the fridge.", "for": "Tue breakfast, Tue dinner" },
+    "tue": { "do": "Cook sambar for 2 meals. Move Wednesday's chicken to the fridge.", "for": "Wed breakfast and lunch, Wed dinner" },
+    "wed": { "do": "Marinate paneer for tikka, or move Thursday's chicken to the fridge.", "for": "Thu dinner" },
+    "thu": { "do": "Move mackerel to the fridge (non-veg).", "for": "Fri lunch" },
+    "fri": { "do": "Cook the chole. Check idli batter. Move 2 chicken portions to the fridge.", "for": "Sat breakfast, lunch and dinner" },
+    "sat": { "do": "Make overnight oats. Soak rajma and chana for next week.", "for": "Sun breakfast, next Mon and Tue" }
+  }
+}
