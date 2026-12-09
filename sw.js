@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell so Total Health works fully offline.
 // Bump VERSION whenever any file below changes, so phones pick up the update.
-const VERSION = 'th-v8';
+const VERSION = 'th-v9';
 const SHELL = [
   './',
   './index.html',
@@ -33,7 +33,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)));
+  // cache: 'reload' skips the browser's HTTP cache so a new version never stores stale files.
+  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {
